@@ -4,7 +4,7 @@
 
 
 \begin{definition}[Siumatgwoon]\label{def:siumatgwoon}
-    A Siumatgwoon, or a Metaphysic, is a set $S$, paired with the binary relations \textit{composition} $* : S \times S \rightarrow S$ and \textit{constitution} $|:S\times S \rightarrow \{\text{True}, \text{False}\}$, such that the following axioms hold. 
+    A Siumatgwoon, or a Metaphysic, is a set $S$, paired with a partial operation \textit{composition} $* : D \rightarrow S$, where $D \subseteq S \times S$, and a binary relation \textit{constitution} $|:S\times S \rightarrow \{\text{True}, \text{False}\}$, such that the following axioms hold. We write ``$a*b$ exists'' to mean $(a,b)\in D$.
 
     \begin{axiom}[Reflexivity]\label{ax:reflex}
     For all $a \in S$, $a|a$.
@@ -19,9 +19,13 @@
     \end{axiom}
 
     \begin{axiom}[Composition Constitution]\label{ax:comp-const}
-    If $a*b=c$ for some $a,b,c\in S$, then $a|c$ and $b|c$.
+    If $a*b$ exists and $a*b=c$, then $a|c$ and $b|c$.
     \end{axiom}
 \end{definition}
+
+Composition is partial. If $*$ were a total function $S\times S\to S$, no finite simple siumatgwoon could exist. Take an element $m$ that nothing else sits above. Then $m*m$ has to equal something, and the only candidate left is $m$ itself, so $m=m*m=m*m*m=\cdots$, and there is no longest decomposition. Every finite example we actually write down, the one-stroke characters, the Roman numerals from $1$ to $10$, would be ruled out before it started. So we say $a*b$ when the composition is there, and we stay silent when it is not. Chapters on synonyms and on homomorphisms were already speaking this way.
+
+Axiom \ref{ax:total} stays, and it should be read for what it is. It is the law of excluded middle for the predicate $a|b$: the relation $|$ is two-valued. It constrains nothing. In particular it is not connexity. Connexity would say that for any $a,b$, either $a|b$ or $b|a$. Reflexivity and transitivity make $|$ a preorder. Totality does not make it a total preorder. $\text{日}$ and $\text{月}$ constitute neither each other, and a siumatgwoon is happy to contain both.
 
 $a * b$ should be read as "$a$ composing with $b$", and $a | b$ should be read as "$a$ constitutes $b$". You can also read $*$ as "and", "along with", "mixed with", "reacting with", "making love with", etc. You can also read $|$ as "is a part of", "composes", "is a constituent of", "is a component of", "is a sub-object of", etc. Because we are exploring, we will enable maximal leeway in the interpretation of $*$ and $|$, and this we will see, can yield some happy and interesting structures. 
 
@@ -35,13 +39,86 @@ The above 4 axioms are the core axioms of a Siumatgwoon. There are quite a lot o
 
 But to capture the logic inside the Sinoglyphs, which is where we are starting - and we are starting there because we believe there's an interesting logic that evolved in there - just like interesting creatures and biosphere usually evolve in isolated and unique environments. I'To specify certain more restrictive structures, we will now introduce some more axioms, that makes a siumatgwoon simple. They are "simple" because they conform to our mereological intuitions, of both the Sinoglyphs and of the world.
 
+Composition does not swear allegiance to associativity, so a string $y_1*y_2*\cdots*y_n$ does not yet name a decomposition. What names one is a bracketing: a tree.
+
+\begin{definition}[Decomposition]\label{def:decomposition}
+A decomposition of an object $x\in S$ is a finite binary tree, with leaves labelled by elements of $S$, such that the tree evaluates to $x$. A single leaf labelled $x$ evaluates to $x$. A tree whose two immediate subtrees evaluate to $a$ and to $b$ evaluates to $x$ when $a*b$ exists and $a*b=x$. The length of a decomposition is the number of its leaves. The factors of a decomposition are the labels of its leaves.
+\end{definition}
+
+The one-leaf tree is the trivial decomposition of $x$. Everything else is non-trivial. Since $*$ need not be associative, $a*(b*c)$ and $(a*b)*c$ are different decompositions whenever both products exist, and they may evaluate to different objects.
+
+A leaf is a tip of the tree: a node with nothing under it. The object being decomposed sits at the root, and each composition is a split into two branches. The factors are the tips, and the length is the number of tips. Here is $\text{盟}=\text{明}*\text{皿}$, and $\text{明}$ itself is $\text{日}*\text{月}$. Leaves are circled.
+
+\begin{center}
+\tikzset{
+  dectree/.style={
+    grow=down,
+    level distance=8mm,
+    level 1/.style={sibling distance=14mm},
+    level 2/.style={sibling distance=11mm},
+    every node/.style={inner sep=1pt},
+    leaf/.style={circle, draw, inner sep=0.5pt, minimum size=1.55em},
+    edge from parent/.style={draw}
+  }
+}
+\begin{tabular}{c@{\hspace{1.6em}}c@{\hspace{1.6em}}c@{\hspace{1.6em}}c}
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node[leaf] {盟};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {盟}
+    child {node[leaf] {明}}
+    child {node[leaf] {皿}};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {明}
+    child {node[leaf] {日}}
+    child {node[leaf] {月}};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {盟}
+    child {node {明}
+      child {node[leaf] {日}}
+      child {node[leaf] {月}}}
+    child {node[leaf] {皿}};
+\end{tikzpicture}
+\\[0.8em]
+\makecell{trivial\\ length $1$}
+&
+\makecell{$\text{盟}=\text{明}*\text{皿}$\\ length $2$}
+&
+\makecell{the tree grafted\\ in place of $\text{明}$}
+&
+\makecell{after grafting\\ length $2+2-1=3$}
+\end{tabular}
+\end{center}
+
+In the second tree $\text{明}$ is a leaf, even though $\text{明}$ can itself be split. Grafting is the decision to split it: lift out that circled $\text{明}$ and put the third tree there instead. The root is still $\text{盟}$. One tip was removed and two were put in, so the length rises by one. The leaves of the result are $\text{日}$, $\text{月}$, and $\text{皿}$. $\text{日}$ constitutes $\text{盟}$ by walking up the branches, even though $\text{日}$ is not a child of the root.
+
+\begin{lemma}[Factors constitute]\label{lem:factors-constitute}
+Every factor of a decomposition of $x$ constitutes $x$.
+\end{lemma}
+\begin{proof}
+Induction on the tree. A one-leaf tree has factor $x$, and $x|x$. Otherwise $x=a*b$, and any factor lies in the decomposition of $a$ or in the decomposition of $b$. Say it lies in $a$. By induction it constitutes $a$, and $a|x$ by Axiom \ref{ax:comp-const}, so it constitutes $x$ by transitivity.
+\end{proof}
+
+\begin{lemma}[Grafting]\label{lem:grafting}
+Let $T$ be a decomposition of $x$, with a leaf labelled $v$, and let $T'$ be a decomposition of $v$. Replacing that leaf by $T'$ yields a decomposition of $x$. Its length is the length of $T$ plus the length of $T'$, minus one.
+\end{lemma}
+\begin{proof}
+The subtree that evaluated to $v$ still evaluates to $v$, so the whole tree still evaluates to $x$. The leaf count changes by the leaf count of $T'$ minus the one leaf removed.
+\end{proof}
+
 \begin{definition}[Simple Siumatgwoon]\label{def:simple}
 A Simple Siumatgwoon $S$ is a siumatgwoon where:
 \begin{axiom}[Antisymmetry]\label{ax:antisymmetry}
     For all $a,b\in S$, if $a|b$ and $b|a$ then $a=b$.
 \end{axiom}
 \begin{axiom}[Finite composition]\label{ax:finite_composition} 
-    Every object is finitely composed. For any $x\in S$, $x = y_1 * y_2 * y_3 \cdots y_n$ for some finite number $n$.
+    Every object is finitely composed. For any $x\in S$, the lengths of the decompositions of $x$ are bounded.
     In other words, there is no object that is composed of infinitely many objects.
 \end{axiom}
     
@@ -50,7 +127,7 @@ For any $x \in S$, there are only finitely many objects $y_1, y_2, \ldots, y_n \
 \end{axiom}
 
 \begin{axiom}[Unique Decomposition]\label{ax:unique-decomposition} 
-    For any $x\in S$, the longest decomposition into objects of $S$ is unique. We can speak of the longest decomposition of an object, because we have axiom \ref{ax:finite_composition}, which says that every object is finitely composed.
+    For any $x\in S$, there is a unique decomposition of maximal length. We write it $\Delta(x)$. We can speak of a longest decomposition because Axiom \ref{ax:finite_composition} bounds the lengths, and the lengths are positive integers, so a greatest one exists.
 \end{axiom}
 \end{definition}
 
@@ -84,7 +161,69 @@ The uniqueness decomposition axiom, axiom \ref{ax:unique-decomposition}, is a un
 
 Antisymmetry doesn't regulate the structure of compositions—just the equality condition under mutual constitution. Even with antisymmetry, multiple maximal-length decompositions could exist, e.g., due to commutativity or ambiguity in decomposition paths, unless you restrict the structure of $*$.
 
+The simple axioms do pin down two things we will use constantly.
 
+\begin{lemma}[No self-factor]\label{lem:no-self-factor}
+In a simple siumatgwoon, no non-trivial decomposition of $x$ has a leaf labelled $x$.
+\end{lemma}
+\begin{proof}
+Suppose $T$ is a non-trivial decomposition of $x$ with a leaf labelled $x$. Graft $T$ into that leaf. Lemma \ref{lem:grafting} gives a decomposition of $x$ whose length is $\mathrm{length}(T)+\mathrm{length}(T)-1$, which is strictly larger, since $T$ has at least two leaves. Repeat. The lengths are unbounded, contradicting Axiom \ref{ax:finite_composition}.
+\end{proof}
+
+The forbidden pattern, drawn small. Suppose a non-trivial tree of $x$ has a tip labelled $x$ itself. Grafting that same tree into the tip grows a longer tree with the same root, and the tip labelled $x$ is still there, so the move can be repeated. This is not a character. It is the shape the axiom refuses.
+
+\begin{center}
+\tikzset{
+  dectree/.style={
+    grow=down,
+    level distance=8mm,
+    level 1/.style={sibling distance=12mm},
+    level 2/.style={sibling distance=9mm},
+    level 3/.style={sibling distance=8mm},
+    every node/.style={inner sep=1pt},
+    leaf/.style={circle, draw, inner sep=0.5pt, minimum size=1.35em},
+    edge from parent/.style={draw}
+  }
+}
+\begin{tabular}{c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c}
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {$x$}
+    child {node[leaf] {$x$}}
+    child {node[leaf] {$a$}};
+\end{tikzpicture}
+& $\longrightarrow$ &
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {$x$}
+    child {node {$x$}
+      child {node[leaf] {$x$}}
+      child {node[leaf] {$a$}}}
+    child {node[leaf] {$a$}};
+\end{tikzpicture}
+& $\longrightarrow$ &
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {$x$}
+    child {node {$x$}
+      child {node {$x$}
+        child {node[leaf] {$x$}}
+        child {node[leaf] {$a$}}}
+      child {node[leaf] {$a$}}}
+    child {node[leaf] {$a$}};
+\end{tikzpicture}
+\\[0.5em]
+length $2$ & & length $3$ & & length $4$
+\end{tabular}
+\end{center}
+
+Write $a\sqsubset b$ to mean $a|b$ and $a\neq b$. Write $\mathrm{Down}(x)=\{y\in S:y|x\}$.
+
+\begin{lemma}[Strict constitution]\label{lem:strict-order}
+In a simple siumatgwoon, $\sqsubset$ is a strict partial order. It is well-founded, and $\mathrm{Down}(x)$ is finite for every $x$.
+\end{lemma}
+\begin{proof}
+Irreflexivity is the clause $a\neq b$. If $a\sqsubset b$ and $b\sqsubset c$, then $a|c$ by transitivity. Were $a=c$, we would have $a|b$ and $b|a$, hence $a=b$ by antisymmetry, contradicting $a\sqsubset b$. So $a\sqsubset c$.
+
+$\mathrm{Down}(x)$ is finite by Axiom \ref{ax:finite_constitution}. An infinite descending chain $\cdots\sqsubset a_2\sqsubset a_1\sqsubset x$ would put infinitely many distinct constituents under $x$, since each $a_i|x$ by transitivity. So every non-empty subset of $\mathrm{Down}(x)$ has a $\sqsubset$-minimal element.
+\end{proof}
 
 These are some really weird objects indeed. But they are definitely not anything like the Sinoglyphs - at least not right now. 
 
@@ -125,13 +264,34 @@ What this immediately suggest is a 系 system. A 金木水火土系 system. A sy
 
 We want to capture this - the set of all objects exhibiting emergence from a certain "head". Let us call this set of head x the x-系. 
 
+Two sets sit underneath that definition, and it is worth naming them before we use them.
 
+\begin{definition}[Up-set]\label{def:up}
+The up-set of $x$ is $\mathrm{Up}(x)=\{s\in S:x|s\}$.
+\end{definition}
+
+Say that $a$ is an immediate factor of $b$ when $a*c=b$ or $c*a=b$ for some $c$. Write $x\mathrel{|_0}s$ when $x$ is a factor of some decomposition of $s$, the trivial decomposition included, so that $x\mathrel{|_0}x$ always.
+
+\begin{definition}[Factor relation]\label{def:factor-relation}
+$x\mathrel{|_0}s$ if and only if $x$ labels a leaf of some decomposition of $s$. Write $\mathrm{Up}_0(x)=\{s\in S:x\mathrel{|_0}s\}$.
+\end{definition}
+
+\begin{lemma}[The factor relation is the factor preorder]\label{lem:factor-preorder}
+$\mathrel{|_0}$ is the reflexive-transitive closure of the immediate-factor relation, and $\mathrel{|_0}$ is contained in $|$.
+\end{lemma}
+\begin{proof}
+A leaf of a decomposition of $s$ is joined to the root by a chain of immediate factors, one per internal node, so $\mathrel{|_0}$ is contained in that reflexive-transitive closure. In the other direction, $x\mathrel{|_0}x$ by the one-leaf tree. If $a$ is an immediate factor of $b$, the two-leaf tree exhibits $a\mathrel{|_0}b$. If $x\mathrel{|_0}y$ and $y\mathrel{|_0}s$, graft the decomposition of $y$ into the leaf labelled $y$ in a decomposition of $s$. So $\mathrel{|_0}$ is already a preorder containing the immediate-factor relation, and it coincides with the closure.
+
+Every factor constitutes its object, by Lemma \ref{lem:factors-constitute}, so $x\mathrel{|_0}s$ implies $x|s$.
+\end{proof}
 
 \begin{definition}[系 (Hai) Elements]\label{def:hai-elements}
-    The set x-系, written as $\langle x \rangle$ is defined to be 
-    
-    $$\langle x \rangle := \{ s\in S: x|s \text{ but } \not \exists y_1, y_2,\ldots, y_n \in S \text{ such that } s=x*y_1*y_2*\cdots*y_n\}$$. 
+    The set x-系, written as $\langle x \rangle$, is the set of objects that $x$ constitutes without $x$ being a factor of any non-trivial decomposition of them:
+    $$\langle x \rangle := \{ s\in S: x|s,\ \text{and no non-trivial decomposition of } s \text{ has a leaf labelled } x\}.$$
+    Under the tree reading, the old formula $s=x*y_1*\cdots*y_n$ means precisely that $x$ is a factor of some non-trivial decomposition of $s$.
     \end{definition}
+
+A left-associated reading, $s=((x*y_1)*y_2)*\cdots$, only notices $x$ when $x$ is the leftmost leaf. A product $a*x$, with $x$ sitting on the right, would then fall into $\langle x\rangle$. That is the wrong admission. $\text{林}$ and $\text{森}$ are kept out of $\langle\text{木}\rangle$ because $\text{木}$ is a factor of them, and the same refusal has to apply whichever side $\text{木}$ sits on. The tree counts every leaf.
 
     x-系 elements roughly correspond to the 形聲字 in Chinese characters - if you do not consider the phonetic component of a character to be full elements inside the Siumatgwoon but mere indices. In other words, one does not view 江、河、湖、海 as 水工、水可、水胡、水每 but as $\text{水}_\text{工}\text{、}\text{水}_\text{可}\text{、}\text{水}_\text{胡}\text{、}\text{水}_\text{每}$. In this sense, one can see there is no element $y \in S$ such that $\text{水}y=\text{水}_\text{工}=\text{江}$.
 
@@ -170,6 +330,8 @@ Let us now get some proper definitions.
     An element $e \in S$ is elemental if and only if for all $x_1, x_2, x_3, \ldots, x_n \in S$ where $x_1, x_2, x_3, \ldots, x_n | e$, we have cannot find a finite sequence drawn from $x_1, x_2, x_3,\ldots, x_n $ such that it composes $e$. In other words, an elemental has no non-trivial decomposition other than $e = e$. 
 \end{definition}
 
+Equivalently, by Lemma \ref{lem:factors-constitute}, $e$ is elemental if and only if $e$ has no non-trivial decomposition. Every factor of a decomposition is a constituent, so a non-trivial decomposition is exactly a composition of constituents.
+
 
 Note that Siumatgwoons do not swear allegiance to commutativity or associativity. $a*b$ might not equal to $b*a$ and $a*(b*c)$ might not equal to $(a*b)*c$. Both sucrose and fructose have the same molecular formula of $\text{C}_6\text{H}_{12}\text{O}_6$, and so $\text{C}, \text{H}, \text{O} | sucrose, fructose$, but sucrose and fructose are not the same object. Listing the constituents of an object also does not specify how those individual constituents are themselves composed to form components that form the object, which means we don't actually know how many times $C, H, O$ appear in sucrose or fructose. The point of the definition of the elemental, is to say, no matter how you arrange the constituents, no matter how many times each of the constituents appear in a composition, you cannot compose the object from those constituents alone. Again, emergence is at play here.
 
@@ -190,7 +352,7 @@ We quickly define the sets of atomics $A$ and the set of elementals $E$.
     All atomics are elementals in simple siumatgwoons. For all simple siumatgwoons $S$, $A \subseteq E$.
 \end{lemma}
 \begin{proof}
-    Let $a \in A$. $a$ clearly constitutes itself, so $a=a$. If $a$ is not an elemental, then there exists a decomposition $a=b*c$ for some $b,c \in S$. By atomicity, $b=a$ or $c=a$. But then we can apply the same argument again, so $a=a*a$. And we can go ad infinitum, so $a=a*a*\cdots$. But this contradicts \ref{ax:finite_composition}, which states every object in a simple siumatgwoon are composed by a finite number of objects. Therefore, $a$ cannot have any decomposition other than $a$. Therefore, $a$ is an elemental.
+    Let $a \in A$. Suppose $a$ is not elemental. Then $a$ has a non-trivial decomposition, and the two children of its root give $a=b*c$. By Axiom \ref{ax:comp-const}, $b|a$ and $c|a$, so atomicity forces $b=a$ and $c=a$. Thus $a=a*a$. The two-leaf tree is a decomposition of $a$. Graft it into one of its own leaves, and graft again: the lengths go $2,3,4,\ldots$, ad infinitum. This contradicts Axiom \ref{ax:finite_composition}. Therefore $a$ has no decomposition other than the one-leaf tree, and $a$ is elemental.
 \end{proof}
 
 
@@ -204,7 +366,7 @@ We quickly define the sets of atomics $A$ and the set of elementals $E$.
 
 
 \begin{definition}[Generators]\label{def:generators}
-    A set $G \subseteq S$ is a generator of $S$ if and only if every object $x \in S$ can be expressed as a composition (trivial or compound) of objects from $G$.
+    A set $G \subseteq S$ is a generator of $S$ if and only if every object $x \in S$ can be expressed as a composition (trivial or compound) of objects from $G$: every $x$ has a decomposition whose leaves all lie in $G$.
 \end{definition}
 
 \begin{theorem}[Generator sets exist in simple siumatgwoons]\label{thm:generator-sets-exist-in-simple-siumatgwoons}
@@ -219,7 +381,7 @@ We quickly define the sets of atomics $A$ and the set of elementals $E$.
     In a simple siumatgwoon, $E\subseteq G$ for any generator set $G$.
 \end{lemma}
 \begin{proof}
-    Since any generator set $G$ must generate all objects in $S$, the generator set $G$ must generate all elementals in $E$. But elementals have non-trivial decompositions, so they are generated only by themselves. Therefore, to generate the elementals, the generator set $G$ must contain all elementals. Therefore $E\subseteq G$. This also means no generator set can be smaller than $E$.
+    Since any generator set $G$ must generate all objects in $S$, the generator set $G$ must generate all elementals in $E$. But elementals have no non-trivial decompositions, so they are generated only by themselves. Therefore, to generate the elementals, the generator set $G$ must contain all elementals. Therefore $E\subseteq G$. This also means no generator set can be smaller than $E$.
 \end{proof}
 
 \begin{lemma}[All objects are either elementals or compounds]\label{lem:elementals-are-not-compounds}
@@ -235,8 +397,9 @@ We quickly define the sets of atomics $A$ and the set of elementals $E$.
     If an object $x\in S$ is a compound, then it is composed by elementals.
 \end{lemma}
 \begin{proof}
+    Work inside the finite set $\mathrm{Down}(x)$, and take a $\sqsubset$-minimal object $y\in\mathrm{Down}(x)$ that has no decomposition into elementals. Such a $y$ exists if $x$ itself has none. $y$ is not elemental, so some decomposition of $y$ is non-trivial, and the two children $b,c$ of its root satisfy $y=b*c$. By Lemma \ref{lem:no-self-factor} neither child is $y$, so $b\sqsubset y$ and $c\sqsubset y$. Both lie in $\mathrm{Down}(x)$, and minimality hands each of them a decomposition into elementals. Graft those two decompositions onto the root $b*c$. The result is a decomposition of $y$ into elementals, which is the contradiction.
 
-    If $x$ is a compound that cannot be decomposed into only elementals, then in any decomposition of $x$ you can always find a compound $c_1$ in the decomposition. Because $c_1$ is a compound, it can also be decomposed, and in any decomposition of $c_1$ you must always be able to find a compound $c_2$ in the decomposition, because if otherwise, $c_1$ will be composed entirely of elementals, and so will $x$. But the argument applies for $c_2$ as well, and you will be able to find a compound $c_3$. This can be done indefinitely and you will get a sequence of $c_1, c_2, c_3, \ldots$, and by their nature, we have  $\ldots, c_1|c_2|c_3|\cdots|x$, and they are all distinct. This means, for $x$, we can find an infinite set of $c_1, c_2, c_3, \ldots$, all constituents of $x$. But this is in violation of axiom \ref{ax:finite_constitution}, the finiteness of constitution. Therefore, by contradiction, there can be no compound that is composed of only compounds - therefore, all compounds are composed of elementals.
+    The same minimality is what the descending chain was reaching for. If you refuse to stop, each compound you meet contributes a strictly smaller compound under it, $\cdots\sqsubset c_3\sqsubset c_2\sqsubset c_1$, all distinct constituents of $x$, and Axiom \ref{ax:finite_constitution} forbids the chain. Therefore every compound is composed of elementals.
 \end{proof}
 
 
@@ -262,95 +425,101 @@ Now we move to a stronger theorem.
 \begin{proof}
     We have proven $E\subseteq G$ for all generator sets $G$ in $S$. Now we need to prove that for any $x\in S$, $x = e_1 * e_2 * \cdots * e_n$ for some $e_1, \dots, e_n \in E$.
 
-    From \ref{lem:compounds-are-composed-by-elementals}, we know that any compound $x$ is composed by elementals. So we can write $x = e_1 * e_2 * \cdots * e_n$ for some $e_1, \dots, e_n \in E$.
+    From \ref{lem:compounds-are-composed-by-elementals}, we know that any compound $x$ has a decomposition whose leaves are elementals.
 
-    But since every element in $S$ is either an elemental or a compound, and compounds are all composed by elementals, any element in $S$ is therefore a composition of elementals - in other words, generated by the elementals. Therefore $E$ is a generator set of $S$.
+    But since every element in $S$ is either an elemental or a compound, and compounds are all composed by elementals, any element in $S$ therefore has a decomposition into elementals. The one-leaf tree covers the elementals themselves. Therefore $E$ is a generator set of $S$.
 \end{proof}
 
 
 And now we can prove the following theorem.
     
-\begin{theorem}[Unique decomposition into elementals]\label{thm:elementals-unique-decomposition}
-    Let $S$ be a Simple Siumatgwoon, and let $E$ be the set of elementals in $S$. Then every object in $S$ has a unique decomposition into elementals (up to ordering if composition is commutative; otherwise, strictly unique).
+\begin{theorem}[The longest decomposition is into elementals]\label{thm:elementals-unique-decomposition}
+    Let $S$ be a simple siumatgwoon. For every $x\in S$, every leaf of $\Delta(x)$ is elemental, and $\Delta(x)$ is the unique longest decomposition of $x$. A decomposition into elementals need not otherwise be unique.
 \end{theorem}
     
 \begin{proof}
-    By Theorem~\ref{thm:elementals-are-a-generator-set-in-simple-siumatgwoons}, every object in $S$ can be written as a finite composition of elementals. That is, for any $x \in S$, there exists a decomposition:
-    
-    $$x = e_1 * e_2 * \cdots * e_n$$
-    
-    with each $e_i \in E$.
-    
-    Since elementals are by definition indecomposable, no further refinement of this decomposition is possible. Hence, such a decomposition into elementals must be a longest decomposition of $x$.
+    $\Delta(x)$ exists and is the unique decomposition of maximal length, by Axiom \ref{ax:unique-decomposition}. Suppose one of its leaves $v$ is not elemental. Then $v$ has a non-trivial decomposition. Graft it into that leaf. Lemma \ref{lem:grafting} produces a strictly longer decomposition of $x$, contradicting maximality. So every leaf of $\Delta(x)$ is elemental.
 
-    But by Axiom~\ref{ax:unique-decomposition}, every object in a Simple Siumatgwoon has a unique longest decomposition. Therefore, the decomposition of any object into elementals is unique.
+    Uniqueness among decompositions into elementals is too much to ask. Let $a,b,c,d,e$ be atomic, let $p=d*e$, and let $x=a*b=p*c$, with no further products. The two-leaf tree $a*b$ and the three-leaf tree $(d*e)*c$ are both decompositions of $x$ into elementals, and they are different trees. The three-leaf tree is the unique longest one, so the axiom holds, and still $x$ has two elemental decompositions.
 \end{proof}
     
 Now we let us return to x-系 sets, and begin with some simple properties
 
 \begin{lemma}[An object is in its own emergence set]\label{lem:an-object-is-in-its-own-emergence-set}
-    For any $x\in S$, $x \in \langle x \rangle$.
+    In a simple siumatgwoon, $x \in \langle x \rangle$ for every $x\in S$.
 \end{lemma}
 \begin{proof}
-    By definition, since $x$, and there is no $y_1$, $y_2$, $\ldots$, $y_n$ such that $x=x*y_1*y_2*\cdots*y_n$. Therefore $x \in \langle x \rangle$.
+    $x|x$. A non-trivial decomposition of $x$ has no leaf labelled $x$, by Lemma \ref{lem:no-self-factor}. So $x\in\langle x\rangle$.
 \end{proof}
 
 
 
 \begin{theorem}[Properties of emergence sets]\label{thm:properties-of-emergence-sets}
-    For any $x,y\in S$, we have:
-    \begin{itemize}
+    In a simple siumatgwoon, for any $x,y\in S$:
+    \begin{enumerate}
         \item $x \in \langle x \rangle$.
-        \item $x*y \in \langle xy \rangle \subseteq \langle x \rangle , \langle y \rangle \subseteq \langle x \rangle \cup \langle y \rangle$
-        \item if $x\in \langle y \rangle$, then $\langle x \rangle \subseteq \langle y \rangle$
-        \item $x|y$ iff $\langle y \rangle \subseteq \langle x \rangle$
-        \item $\langle x \rangle = \langle y \rangle$ iff $x =y$
-        
-                
-    \end{itemize}
-\end{theorem}
-
-
-
-\begin{theorem}[The emergence set of a set is a subset of the set]\label{thm:the-emergence-set-of-a-set-is-a-subset-of-the-set}
-    If $\langle x \rangle$ contains compounds if and only if $x$ is a compound. 
+        \item If $x*y$ exists, then $x*y\in\mathrm{Up}(x)\cap\mathrm{Up}(y)$, and $x*y\notin\langle x\rangle$, and $x*y\notin\langle y\rangle$.
+        \item $\langle x\rangle=\langle y\rangle$ if and only if $x=y$.
+        \item $x|y$ if and only if $\mathrm{Up}(y)\subseteq\mathrm{Up}(x)$.
+        \item If $\langle y\rangle\subseteq\langle x\rangle$, then $x|y$. The converse is false.
+    \end{enumerate}
 \end{theorem}
 \begin{proof}
-    We will prove the converse first, which is the obvious case. If $x$ is a compound, and given $x\in \langle x \rangle$, then $\langle x \rangle$ contains compounds. 
+    (1) is Lemma \ref{lem:an-object-is-in-its-own-emergence-set}.
 
-    Now suppose $c\in \langle x \rangle$ is an compound. And by definition $x|c$. But then since $c$ is a compound, $x$ 
+    (2) Axiom \ref{ax:comp-const} puts $x*y$ in both up-sets. The two-leaf tree is a non-trivial decomposition of $x*y$ with a leaf labelled $x$, and one labelled $y$, so $x*y$ lies in neither 系.
 
+    (3) If $x=y$ the sets agree. If $\langle x\rangle=\langle y\rangle$, then $x\in\langle y\rangle$, so $y|x$, and likewise $x|y$. Antisymmetry gives $x=y$.
 
+    (4) If $x|y$ and $y|s$, transitivity gives $x|s$, so $\mathrm{Up}(y)\subseteq\mathrm{Up}(x)$. If $\mathrm{Up}(y)\subseteq\mathrm{Up}(x)$, then $y\in\mathrm{Up}(y)$ gives $y\in\mathrm{Up}(x)$, that is $x|y$.
+
+    (5) If $\langle y\rangle\subseteq\langle x\rangle$, then $y\in\langle x\rangle$, so $x|y$. The converse fails on $\text{日}|\text{明}$. Here $\text{明}=\text{日}*\text{月}$, so the two-leaf tree witnesses that $\text{明}\notin\langle\text{日}\rangle$. But $\text{明}\in\langle\text{明}\rangle$, hence $\langle\text{明}\rangle\not\subseteq\langle\text{日}\rangle$.
 \end{proof}
 
 
-Then we can prove the following lemma. 
-\begin{lemma}[The emergence of a constituted is emergence of the constituent]\label{lem:emergence-of-a-constituted-is-emergence-of-the-constituent}
-    If $a|b$, then $ \langle b \rangle \subseteq \langle a \rangle$.
+
+\begin{theorem}[Compounds in a 系]\label{thm:the-emergence-set-of-a-set-is-a-subset-of-the-set}
+    In a simple siumatgwoon, if $x$ is a compound then $\langle x\rangle$ contains a compound. The converse is false.
+\end{theorem}
+\begin{proof}
+    If $x$ is a compound, then $x\in\langle x\rangle$ by Lemma \ref{lem:an-object-is-in-its-own-emergence-set}, and $x$ is a compound sitting in the 系.
+
+    The converse fails. Let $\text{雲}=\text{雨}*\text{云}$, and let $\text{水}|\text{雲}$ without $\text{水}$ being a factor of that decomposition. Then $\text{水}$ is atomic, hence not a compound, while $\text{雲}\in\langle\text{水}\rangle$ and $\text{雲}$ is a compound.
+\end{proof}
+
+
+The old form of the next lemma said that constitution pushes 系 sets inwards: if $a|b$ then $\langle b\rangle\subseteq\langle a\rangle$. That is false, and the proof used to claim that every member of $\langle b\rangle$ is elemental and therefore has no decomposition at all. Members of a 系 need not be elemental.
+
+\begin{lemma}[Constitution does not push 系 sets inwards]\label{lem:emergence-of-a-constituted-is-emergence-of-the-constituent}
+    It is not true that $a|b$ implies $\langle b\rangle\subseteq\langle a\rangle$. What is true, in any siumatgwoon, is that $a|b$ implies $\langle b\rangle\subseteq\mathrm{Up}(a)=\langle a\rangle\cup\mathrm{Up}_0(a)$.
 \end{lemma}
 \begin{proof}
-    If $a|b$, then for any $x\in \langle b \rangle$, because $a|b$ and $b|x$, we have $a|x$. And since $x$ is an elemental, it has no non-trivial decomposition. An object constituted by $a$ and has no non-trivial decomposition is an $a$-系 object, so $x \in \langle a \rangle$. Therefore, $\langle b \rangle \subseteq \langle a \rangle$
+    For the failure: $\text{日}|\text{明}$, since $\text{明}=\text{日}*\text{月}$. Let $\text{明}|\text{晶}$ hold semantically, while the decomposition of $\text{晶}$ is three $\text{日}$ and does not have $\text{明}$ as a leaf. Then $\text{晶}\in\langle\text{明}\rangle$. But $\text{日}$ is a leaf of that same decomposition, so $\text{晶}\notin\langle\text{日}\rangle$. Thus $\langle\text{明}\rangle\not\subseteq\langle\text{日}\rangle$.
+
+    For the replacement: if $x\in\langle b\rangle$, then $b|x$. Together with $a|b$ this yields $a|x$, so $x\in\mathrm{Up}(a)$. And $\mathrm{Up}(a)=\langle a\rangle\cup\mathrm{Up}_0(a)$, because an object that $a$ constitutes either has $a$ as a non-trivial factor, in which case it lies in $\mathrm{Up}_0(a)$, or it does not, in which case it lies in $\langle a\rangle$. The head $a$ itself lies in both.
 \end{proof}
 
-Indeed, to illustrate this, consider the following:
-$\langle \text{水}_\text{工} \rangle = \langle \text{江} \rangle \subseteq
-\langle \text{水} \rangle$. 
+The pictures we actually wanted were up-set pictures. $\langle\text{江}\rangle\subseteq\mathrm{Up}(\text{水})$, and likewise $\langle\text{河}\rangle\subseteq\mathrm{Up}(\text{水})$: a river is constituted by water whether or not water is a factor of the glyph. The inclusion into $\langle\text{水}\rangle$ is a further claim, and it holds only when water is not a factor.
 
-Indeed,$\langle \text{靉} \rangle, \langle \text{霴} \rangle, \langle \text{霕} \rangle, \langle \text{霒} \rangle \subseteq \langle \text{雲} \rangle \subseteq \langle \text{雨} \rangle$
+$\text{雲}=\text{雨}*\text{云}$ lies in $\mathrm{Up}(\text{雨})$ and not in $\langle\text{雨}\rangle$, because $\text{雨}$ is a factor. The emergences sit higher: $\langle\text{靉}\rangle,\langle\text{霴}\rangle,\langle\text{霕}\rangle,\langle\text{霒}\rangle\subseteq\mathrm{Up}(\text{雲})\subseteq\mathrm{Up}(\text{雨})$.
 
-Or to take more interesting example, if we take $\text{江湖}$ is an object itself of itself, then the set $\langle \text{江湖} \rangle = \{\text{江湖}_{1}, \text{江湖}_{2}, \ldots\}$ obeys the following 
-
-$\langle \text{江湖} \rangle \subseteq \langle \text{江} \rangle,  \langle \text{湖} \rangle \subseteq \langle \text{水} \rangle$
+And if $\text{江湖}$ is an object of its own, with $\text{江湖}_1,\text{江湖}_2,\ldots$ emerging from it, then
+$$\langle\text{江湖}\rangle\subseteq\mathrm{Up}(\text{江})\cap\mathrm{Up}(\text{湖})\subseteq\mathrm{Up}(\text{水}).$$
 
 \begin{lemma}[Every elemental has an atomic constituent]\label{lem:every-elemental-has-an-atomic-constituent}
-    Every elemental $e$ has an atomic constituent $a$ such that $e|a$. In other words, for any $e \in E$, there exists an $a \in A$ such that $e \in \langle a \rangle$.
+    In a simple siumatgwoon, every elemental $e$ has an atomic constituent $a$, that is $a|e$. Equivalently, for any $e \in E$ there exists an $a \in A$ such that $e \in \langle a \rangle$.
 \end{lemma}
 \begin{proof}
-    Assume for contradiction that $e$ has no atomic constituents. 
+    $\mathrm{Down}(e)$ is finite and contains $e$. Let $a$ be a $\sqsubset$-minimal element of it. If $x|a$, then $x|e$, so $x\in\mathrm{Down}(e)$, and minimality forces $x=a$. So $a$ is atomic, and $a|e$.
 
-    Then we know that there must be an $x$ such that $x$ is a constituent of $e$, and that $x\neq e$, because if for all $x$ such that $x|e$, $x=e$, then $e$ is atomic. 
+    Since $e$ is elemental it has no non-trivial decomposition, so $a$ is not a non-trivial factor of $e$. Combined with $a|e$ this is $e\in\langle a\rangle$.
+\end{proof}
 
-    So let us assume there is an $x$ such that $x|e$ and $x\neq e$. $x$ is either an elemental or a compound. We know all compounds are composed of elementals. So, regardless of whether $x$ is an elemental or a compound, there is going to be an elemental $f_1$ such that $f_1|x$. Per assumption, this elemental $f_1$ must not be an atomic, so another elemental $f_2\neq f_1$ such that $f_2|f_1$. But the argument can be applied again, indefinitely. But this means, we obtain an infinite set of $f_1, f_2, \ldots$ such that $f_i|f_{i+1}$ for all $i$. But this contradicts \ref{ax:finite_constitution}, which states every object in a simple siumatgwoon are composed by a finite number of objects. Therefore, every elemental has an atomic constituent.
+\begin{lemma}[An elemental lies in the 系 of each of its constituents]\label{lem:elemental-in-hai-of-constituents}
+    In a simple siumatgwoon, if $e$ is elemental and $x|e$, then $e\in\langle x\rangle$.
+\end{lemma}
+\begin{proof}
+    $x|e$, and $e$ has no non-trivial decomposition, so $x$ is not a non-trivial factor of $e$.
 \end{proof}
 
 
@@ -366,11 +535,11 @@ Clearly, for any $X\subseteq S$, $\langle X \rangle$ is a unique.
 
 The X-系 set we will be particularly interested in, will be the A-系 set. 
 
-\begin{axiom}[The emergence set of A]\label{ax:the emergence-set-of-A}
+\begin{definition}[The emergence set of A]\label{ax:the emergence-set-of-A}
     The A-系 set, $\langle A \rangle$ defined as
      $$\langle A \rangle := \cup_{a\in A} \langle a \rangle$$ 
-     is called the emergence set of $A$, or the set of emergences from $A$. 
-\end{axiom}
+     is called the emergence set of $A$, or the set of emergences from $A$. This is the special case $X=A$ of Definition \ref{def:hais-of-sets}. It is a definition, not an axiom.
+\end{definition}
 
 
 There are some interesting properties of an emergence set: 
@@ -395,48 +564,29 @@ There are some interesting properties of an emergence set:
 
 
 
-This also implies, the following theorem. 
-\begin{theorem}[Every 系 set is a subset of a 系 set whose head is atomic]\label{thm:every-hai-set-is-a-subset-of-a-hai-set-whose-head-is-atomic}
-    For any $x\in S$, $\langle x \rangle \subseteq \langle a \rangle$ for some $a\in A$.
+This also suggests the following, which does not hold as stated.
+
+\begin{theorem}[系 sets sit in atomic up-sets]\label{thm:every-hai-set-is-a-subset-of-a-hai-set-whose-head-is-atomic}
+    In a simple siumatgwoon it is false that every $\langle x\rangle$ is contained in $\langle a\rangle$ for some atomic $a$. What is true is that every $x$ has at least one atomic constituent, and that $\langle x\rangle\subseteq\mathrm{Up}(a)$ for every atomic $a$ with $a|x$.
 \end{theorem}
 \begin{proof}
-    Consider $\langle x \rangle$. $x$ is either an elemental or a compound. And every compound is made of elementals. So there exists an elemental $e$ such that $e|x$. Therefore $\langle x \rangle \subseteq \langle e \rangle$. 
-    
-    By \ref{lem:every-elemental-has-an-atomic-constituent}, we know that for any $e \in E$, there exists an $a \in A$ such that $a|e$, so we have $\langle e \rangle \subseteq \langle a \rangle$. Therefore, there is an atomic $a$ such that $\langle x \rangle \subseteq \langle a \rangle$
-    
+    The failure is $\text{明}=\text{日}*\text{月}$. The constituents of $\text{明}$ are $\text{日}$, $\text{月}$ and $\text{明}$. So $\langle\text{明}\rangle$ contains $\text{明}$. But $\text{明}\notin\langle\text{日}\rangle$ and $\text{明}\notin\langle\text{月}\rangle$, since each is a factor, and there is no other atomic under $\text{明}$.
+
+    For the true statement: $\mathrm{Down}(x)$ is finite and non-empty, so it has a $\sqsubset$-minimal element, and a minimal element is atomic. Thus some atomic constitutes $x$. Now let $a$ be any atomic with $a|x$, and let $s\in\langle x\rangle$. Then $x|s$, so $a|s$ by transitivity, and $s\in\mathrm{Up}(a)$.
 \end{proof}
 
 
 \begin{theorem}[Indempotence of emergence]\label{thm:indempotence-of-emergence}
-    For any $x\in S$, $\langle \langle x \rangle \rangle = \langle x \rangle$.
+    In a simple siumatgwoon, $\langle x\rangle\subseteq\langle\langle x\rangle\rangle$ for every $x$. The reverse inclusion is false. What is idempotent is the up-set: $\mathrm{Up}(\mathrm{Up}(x))=\mathrm{Up}(x)$.
 \end{theorem}
 \begin{proof}
-    To aid a sense of intuition, let us swap out $x$ with $\text{雲}$ for now. 
+    Since $s\in\langle s\rangle$ for every $s$, we have $\langle x\rangle=\bigcup_{s\in\langle x\rangle}\{s\}\subseteq\bigcup_{s\in\langle x\rangle}\langle s\rangle=\langle\langle x\rangle\rangle$.
 
-    Consider the definition, we have
-    
-    $$\langle \langle \text{雲} \rangle \rangle := \langle \{\text{雲}, \text{霒}, \text{霕}, \text{霴}, \text{靉}, \ldots, \text{雲}_{1}, \text{雲}_{2}, \ldots\} \rangle = \bigcup_{i} \langle \text{雲}_{i} \rangle$$ 
+    The reverse was the step in the $\text{雲}$ computation that does not survive. Writing $\langle\text{雲}\rangle=\{\text{雲},\text{霒},\text{霕},\text{霴},\text{靉},\ldots\}$ (and setting aside, for a moment, whether that set is countable), one expands
+    $$\langle\langle\text{雲}\rangle\rangle=\langle\text{雲}\rangle\cup\bigcup_{\text{雲}_i\in\langle\text{雲}\rangle\setminus\{\text{雲}\}}\langle\text{雲}_i\rangle.$$
+    From $\text{雲}|\text{雲}_i$ the old Lemma \ref{lem:emergence-of-a-constituted-is-emergence-of-the-constituent} concluded $\langle\text{雲}_i\rangle\subseteq\langle\text{雲}\rangle$. That implication is false, so the union need not collapse, and the computation stops there.
 
-    Here perhaps we assumed that $\langle \text{雲} \rangle$ is countable... (we will one day deal with this.)
-
-    Well, note that 
-
-    $$\langle \langle \text{雲} \rangle \rangle := \langle \{\text{雲}, \text{霒}, \text{霕}, \text{霴}, \text{靉}, \ldots, \text{雲}_{1}, \text{雲}_{2}, \ldots\} \rangle = \langle \text{雲} \rangle \cup \bigcup_{\text{雲}_{i}\in 
-    \langle \text{雲} \rangle - \{\text{雲}\}} 
-     \langle \text{雲}_{i} \rangle$$ 
-
-     And clearly, for every $\text{雲}_{i}$, we have $\text{雲}|\text{雲}_{i}$. Therefore, $\langle \text{雲}_{i} \rangle \subseteq \langle \text{雲} \rangle$. Therefore,$\cup_{\text{雲}_{i}\in 
-    \langle \text{雲} \rangle - \{\text{雲}\}} \subseteq \langle \text{雲} \rangle$.
-    
-And so, we have          
-     
-    $$\langle \langle \text{雲} \rangle \rangle = 
-     \langle \text{雲} \rangle \cup \bigcup_{\text{雲}_{i}\in 
-     \langle \text{雲} \rangle - \{\text{雲}\}} 
-      \langle \text{雲}_{i} \rangle
-       = \langle \text{雲} \rangle \cup \langle \text{雲} \rangle
-    =\langle \text{雲} \rangle$$
-
+    For up-sets the same computation is legitimate. $\mathrm{Up}(\mathrm{Up}(x))=\bigcup_{x|s}\mathrm{Up}(s)$. If $x|s$ and $s|t$ then $x|t$, so the union is contained in $\mathrm{Up}(x)$. The other way, $x|x$, so $\mathrm{Up}(x)\subseteq\mathrm{Up}(\mathrm{Up}(x))$.
 \end{proof}
 
 % Another point: 
@@ -459,7 +609,8 @@ Some properties of emergence sets:
     \end{itemize}
 \end{theorem}
 \begin{proof}
-    \relax
+    $$\langle X\cup Y\rangle=\bigcup_{z\in X\cup Y}\langle z\rangle=\langle X\rangle\cup\langle Y\rangle.$$
+    If $z\in X\cap Y$ then $\langle z\rangle\subseteq\langle X\rangle$ and $\langle z\rangle\subseteq\langle Y\rangle$, so $\langle X\cap Y\rangle\subseteq\langle X\rangle\cap\langle Y\rangle$.
 \end{proof}
 
 
@@ -468,17 +619,15 @@ Some properties of emergence sets:
 
 
 Now we can prove something even more interesting. 
-\begin{theorem}[The elementals is identical to A-系 in simple siumatgwoons]\label{thm:hais-of-sets-are-siumatgwoons}
-    In a simple siumatgwoon, $\langle A \rangle = E$ for any $A\subseteq S$.
+\begin{theorem}[Elementals and the A-系]\label{thm:hais-of-sets-are-siumatgwoons}
+    In a simple siumatgwoon, $E\subseteq\langle A\rangle$. Equality holds if and only if no compound has a hidden atom: an atomic constituent that is not a factor of any non-trivial decomposition of it.
 \end{theorem}
 \begin{proof}
-    We will first prove that $\langle A \rangle \subseteq E$, and then we will prove that $E \subseteq \langle A \rangle$.
+    Let $e\in E$. Lemma \ref{lem:every-elemental-has-an-atomic-constituent} gives an atomic $a$ with $e\in\langle a\rangle\subseteq\langle A\rangle$. So $E\subseteq\langle A\rangle$.
 
-    Let us prove that $\langle A \rangle \subseteq E$.  
+    Suppose some compound $c$ has an atomic constituent $a$ that factors no non-trivial decomposition of $c$. Then $a|c$ and $c\in\langle a\rangle\subseteq\langle A\rangle$, while $c\notin E$. So equality fails.
 
-    Well, clearly, for all $a$ where $a$ is an atomic, $a \in E$, because all atomics are elementals. Let us consider any $x\in \langle A \rangle$. By definition, $x$ is such that there is some atomic $a\in A$ such that $a|x$, but there is no way to decompose $x$ into a decomposition containing $a$. So $x$ is an elemental. 
+    Conversely, suppose equality fails. Then some $c\in\langle A\rangle$ is not elemental, hence a compound, and $c\in\langle a\rangle$ for some atomic $a$. By definition of the 系, $a|c$ and $a$ factors no non-trivial decomposition of $c$. That is a hidden atom.
 
-    Now let us prove that $E \subseteq \langle A \rangle$.
-
-Recall that for all elementals $e\in E$, there exists an atomic $a\in A$ such that $a|e$, by lemma \ref{lem:every-elemental-has-an-atomic-constituent}. Therefore, $e\in \langle a \rangle \subseteq \langle A \rangle$. Therefore, $E \subseteq \langle A \rangle$.
+    This is the same phenomenon as the variants of $\text{體}$ in the examples. $\text{体}=\text{人}*\text{本}$ can be held to be constituted by $\text{骨}$ without $\text{骨}$ appearing as a factor. If $\text{体}$ is admitted as a compound, then $\text{骨}$ is a hidden atom of it, and $\langle A\rangle$ properly contains $E$.
 \end{proof}

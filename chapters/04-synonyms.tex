@@ -135,39 +135,28 @@ Let's verify that the \textbf{quotient structure inherits} the original Siumatgw
     We want to prove that if $[a]*[b]=[c]$, then $[a],[b] | [c]$. By definition $[a]*[b]=[c]$ then $a*b\sim c$, and so $a|c$. By the definition of constitutiveness over synonym classes, $[a]|[c]$. The argument same goes for $[b]|[c]$.
 \end{itemize}
 
-Now come axioms 5 and axioms 6. Do they hold in $S/\sim$, even if they might not hold in $S$?
+\begin{proposition}[Synonymy under S6 collapses]\label{prop:s6-collapses}
+On a simple siumatgwoon, if $\sim$ satisfies S6, then $a\sim b$ implies $a=b$. The quotient $S/\sim$ is $S$.
+\end{proposition}
+\begin{proof}
+Suppose $a\sim b$. S6 with $x=a$ gives $a|a$ if and only if $a|b$, and $a|a$ holds, so $a|b$. S6 with $x=b$ gives $b|a$. Antisymmetry gives $a=b$. Every class is a singleton.
+\end{proof}
 
-\begin{itemize}
-\item Axiom 5 (Complete Constructibility and Generators): There exists a non-empty subset $G_{S} \subseteq S$ such that:
-    \begin{itemize}
-    \item (Generation) Every element $x \in S$ is a product of a finite sequence of elements from $G_S$, i.e., $x = g_1 * g_2 * \cdots * g_n$, where $g_1, \dots, g_n \in G_S$
-    \end{itemize}
+So on a simple siumatgwoon there is no non-trivial synonymy compatible with S6, and there is nothing for a quotient to identify. The rest of this section records what descends when the operations on classes are well-defined, which is a hypothesis one has only by restricting $\sim$, or by leaving the simple case.
 
-And a Simple Siumatgwoon is one where:
+Finite composition descends. A decomposition tree of $x$ has bounded length. Replacing each leaf $v$ by its class $[v]$, and each internal product by the product of classes, yields a decomposition of $[x]$ of the same length, once products of synonymous factors exist and are synonymous, as S4 and synonym-closure provide. The bound on lengths passes to the quotient.
 
-\begin{enumerate}
-\item $E$ is a generating set, and 
-\item that decompositions into elementals are unique.
-\end{enumerate}
+Finite constitution descends. If only $y_1,\ldots,y_n$ constitute $x$, then only $[y_1],\ldots,[y_n]$ constitute $[x]$, and if $y_i\sim y_j$ the list of classes is shorter rather than longer.
 
-\item Axiom 6. (Finite constitution). For any $x \in S$, there are only finitely many objects $y_1, y_2, \ldots, y_n \in S$ such that $y_1, y_2, \ldots, y_n | x$.
-\end{itemize}
+Generators descend. If $G\subseteq S$ generates $S$, then $[G]=\{[g]:g\in G\}$ generates $S/\sim$, because a decomposition of $x$ into leaves from $G$ becomes a decomposition of $[x]$ into leaves from $[G]$.
 
-Let's prove that axiom 5 holds first. And then axiom 6 holds. Then we prove that $S/\sim$ is a simple siumatgwoon.
+Hence, whenever $*$ and $|$ are well-defined on classes, $S/\sim$ is a siumatgwoon, and finite composition and finite constitution pass to it.
 
-Consider some element $[x] \in S/\sim$. Given $S$ is a siumatgwoon, we know that any $x$ has a finite decomposition $g_1 * g_2 * g_3 * \cdots g_n$. Given $x=g_1 * g_2 * g_3 * \cdots g_n$, we have $[x]=[g_1 * g_2 * g_3 * \cdots g_n]$, and by the definition of $[*]$ we have $[x]=[g_1 * g_2 * g_3 * \cdots g_n]=[g_1] * [g_2] * [g_3] * \cdots [g_n]$. Given this applies to every $x$ in $S$, it is true of every $[x]\in S/\sim$. 
+Simplicity does not. The argument just given never mentions antisymmetry or uniqueness of the longest decomposition. And the proposition says that the only simple case in which S6 holds is the case where $\sim$ is equality, so ``$S/\sim$ is simple'' is $S$ being simple, which we already knew.
 
-Note that some of the $[g_i]$ might be equal to some other $[g_j]$ if $g_i \sim g_j$.
+The variants $\text{體}$, $\text{骵}$, $\text{躰}$, $\text{体}$ from the examples are the cost of wanting a real collapse. Identifying them identifies objects with different constituents: $\text{骨}$ constitutes $\text{骵}$, and $\text{骨}$ does not constitute $\text{体}$. S6 forbids the identification. Drop S6, and $|$ on classes ceases to be well-defined, because whether $\text{骨}$ constitutes the class depends on the variant you picked.
 
-Now for axiom 6.
-
-Consider $[x]\in S/\sim$. By axiom 6, there only finitely many $y_1, y_2, \ldots, y_n | x.$ Therefore there are only finitely many $[y_1], [y_2], \ldots, [y_n] | [x].$ Note again, that because there could be $y_i \sim y_j$, then the most reduced list of constituents for $[x]$ might be shorter than $n$.
-
-\textbf{Axiom 5 (Generators)}:
-
-If $G\subseteq S$ is a generating set, then $[G]=\{[g]\mid g\in G\}\subseteq S/\sim$ generates all of $S/\sim$
-
-Hence, $S/\sim$ is a well-defined \textbf{quotient Siumatgwoon}.
+Which weakening of S6 leaves $|$ well-defined on classes and still permits $a\sim b$ with $a\neq b$? I do not know. The answer bears on the ateji, which are defined later as emergent objects synonymous with composites: a genuine ateji identification is a non-trivial $\sim$, and S6 says a simple siumatgwoon has none.
 
 \subsection{Interpretation of $S/\sim$}
 

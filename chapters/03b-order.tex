@@ -1,0 +1,187 @@
+\section{The constitution order}
+
+The relation $|$ is reflexive and transitive, so it is a preorder on $S$. Axiom \ref{ax:total} adds nothing to that. In the one-stroke set of the previous section, $\text{日}$ and $\text{月}$ are both present, and neither constitutes the other. A preorder with an incomparable pair is a partial order in the strict sense: it is not a total order, and passing to a quotient cannot manufacture totality out of pairs that were never related.
+
+\subsection{The quotient by mutual constitution}
+
+Define $a\equiv b$ to mean $a|b$ and $b|a$.
+
+\begin{lemma}[The constitution quotient is a partial order]\label{lem:quotient-poset}
+$\equiv$ is an equivalence relation. On $S/{\equiv}$, the relation $[a]\le[b]$ defined by $a|b$ is a partial order.
+\end{lemma}
+\begin{proof}
+Reflexivity, symmetry and transitivity of $\equiv$ are the corresponding properties of a preorder, read in both directions. If $a\equiv a'$, $b\equiv b'$ and $a|b$, then $a'|a|b|b'$, so $a'|b'$. The relation $\le$ does not depend on the representative. It is reflexive and transitive because $|$ is. If $[a]\le[b]$ and $[b]\le[a]$, then $a|b$ and $b|a$, so $a\equiv b$ and $[a]=[b]$.
+\end{proof}
+
+On a simple siumatgwoon, antisymmetry says that $a\equiv b$ already forces $a=b$. The quotient is $S$, and $|$ itself is the partial order. The quotient earns its keep only when antisymmetry is dropped, which is exactly the case of ``man constitutes nature and nature constitutes man'' from the definitions.
+
+Mutual constitution need not respect composition. Equivalence of heads is not equivalence of products.
+
+\begin{lemma}[Mutual constitution need not be a congruence]\label{lem:equiv-not-congruence}
+There is a siumatgwoon with $a\equiv a'$ in which $a*b$ and $a'*b$ both exist and are incomparable.
+\end{lemma}
+\begin{proof}
+Take $S=\{a,a',b,c,c'\}$, with $a|a'$, $a'|a$, $a*b=c$ and $a'*b=c'$, and with $|$ the smallest preorder containing those facts together with Axiom \ref{ax:comp-const}. Then $a|c$, $b|c$, $a'|c'$ and $b|c'$. Declare no further constitution. In particular neither $c|c'$ nor $c'|c$. Antisymmetry fails, since $a\neq a'$, so this is not a simple siumatgwoon, and the example is free to have a non-trivial $\equiv$. Here $[a]=[a']$, while $[a*b]=[c]\neq[c']=[a'*b]$. The product of classes $[a]*[b]$ has two values.
+\end{proof}
+
+\subsection{Height}
+
+In a simple siumatgwoon, $\sqsubset$ is well-founded, so the following number exists.
+
+\begin{definition}[Height]\label{def:height}
+The height $h(x)$ is the largest number of strict steps in a chain $a_0\sqsubset a_1\sqsubset\cdots\sqsubset a_n=x$.
+\end{definition}
+
+\begin{lemma}[Properties of height]\label{lem:height}
+In a simple siumatgwoon:
+\begin{enumerate}
+\item $h(x)=0$ if and only if $x$ is atomic.
+\item If $a\sqsubset b$, then $h(a)<h(b)$.
+\item If $a*b$ exists, then $h(a*b)>\max\bigl(h(a),h(b)\bigr)$.
+\end{enumerate}
+The order need not be graded. A covering relation may raise height by more than one.
+\end{lemma}
+\begin{proof}
+A chain of $n$ strict steps witnesses $h(x)\ge n$, and $h(x)=0$ means there is no $a\sqsubset x$. That is the definition of atomic.
+
+If $a\sqsubset b$, append $b$ to a longest chain ending at $a$. The result is a chain of $h(a)+1$ steps ending at $b$, so $h(b)\ge h(a)+1$.
+
+If $a*b$ exists, Axiom \ref{ax:comp-const} gives $a|(a*b)$, and Lemma \ref{lem:no-self-factor} gives $a\neq a*b$. So $a\sqsubset a*b$, and the previous item gives $h(a*b)>h(a)$. The same holds for $b$.
+
+For the failure of gradedness, return to $S=\{\text{日},\text{月},\text{皿},\text{明},\text{盟}\}$ with $\text{明}=\text{日}*\text{月}$, $\text{盟}=\text{明}*\text{皿}$, and with $|$ the factor preorder. Then $h(\text{日})=h(\text{月})=h(\text{皿})=0$, the chain $\text{日}\sqsubset\text{明}$ gives $h(\text{明})=1$, and $\text{日}\sqsubset\text{明}\sqsubset\text{盟}$ gives $h(\text{盟})=2$. Now $\text{皿}\sqsubset\text{盟}$, and nothing lies strictly between them: the objects strictly below $\text{盟}$ are $\text{日}$, $\text{月}$, $\text{明}$ and $\text{皿}$, and $\text{皿}$ constitutes none of the first three. So $\text{盟}$ covers $\text{皿}$, while the height rises from $0$ to $2$.
+\end{proof}
+
+A graded poset would ask a covering relation to raise height by exactly one. The example is a siumatgwoon in which a single composition jumps over a rank. Height is a rank function only along chains that happen to be saturated. I will not call $(S,|)$ graded.
+
+\subsection{The Alexandrov topology}
+
+Every preorder determines a topology, the Alexandrov topology, in which the open sets are the up-sets: a set $U\subseteq S$ is open when $x\in U$ and $x|y$ imply $y\in U$.
+
+\begin{lemma}[Principal up-sets]\label{lem:principal-up}
+$\mathrm{Up}(x)$ is open, and it is the smallest open set containing $x$.
+\end{lemma}
+\begin{proof}
+If $y\in\mathrm{Up}(x)$ and $y|z$, then $x|z$, so $z\in\mathrm{Up}(x)$. If $U$ is open and $x\in U$, the same clause forces $\mathrm{Up}(x)\subseteq U$.
+\end{proof}
+
+\begin{theorem}[Continuous maps are the monotone maps]\label{thm:alexandrov-continuous}
+Let $S$ and $T$ be siumatgwoons, each with its Alexandrov topology. A function $f:S\to T$ is continuous if and only if $a|b$ implies $f(a)|f(b)$.
+\end{theorem}
+\begin{proof}
+Suppose $f$ is continuous, and $a|b$. Then $b\in\mathrm{Up}(a)$. The preimage $f^{-1}\bigl(\mathrm{Up}(f(a))\bigr)$ is open and contains $a$, so it contains $\mathrm{Up}(a)$, hence contains $b$. Thus $f(b)\in\mathrm{Up}(f(a))$.
+
+Suppose $f$ is monotone, and $U\subseteq T$ is open. If $x\in f^{-1}(U)$ and $x|y$, then $f(x)|f(y)$ and $f(x)\in U$, so $f(y)\in U$ and $y\in f^{-1}(U)$. The preimage is an up-set.
+\end{proof}
+
+The 系 of $x$ is a different set from $\mathrm{Up}(x)$, and it is rarely open.
+
+\begin{lemma}[When a 系 is open]\label{lem:hai-open}
+In a simple siumatgwoon, $\langle x\rangle$ is open if and only if $\mathrm{Up}_0(x)=\{x\}$.
+\end{lemma}
+\begin{proof}
+If $\mathrm{Up}_0(x)=\{x\}$, the only object that has $x$ as a factor is $x$ itself, so $\langle x\rangle=\mathrm{Up}(x)$, which is open.
+
+If some $y\in\mathrm{Up}_0(x)$ is distinct from $x$, then $x|y$ and $y\notin\langle x\rangle$, while $x\in\langle x\rangle$. An open set containing $x$ would contain $y$. So $\langle x\rangle$ is not open.
+
+In particular $\langle\text{木}\rangle$ is not open in any siumatgwoon that contains $\text{林}=\text{木}*\text{木}$, since $\text{林}\in\mathrm{Up}_0(\text{木})$.
+\end{proof}
+
+\subsection{Joins}
+
+\begin{theorem}[Up-set intersections and least upper bounds]\label{thm:joins}
+In any siumatgwoon, $\mathrm{Up}(x)\cap\mathrm{Up}(y)=\mathrm{Up}(z)$ if and only if $z$ is a least upper bound of $x$ and $y$: $x|z$, $y|z$, and $z|w$ whenever $x|w$ and $y|w$.
+
+If $x*y$ exists, then $x*y$ is an upper bound of $x$ and $y$. It need not be the least one, and a least one need not exist.
+\end{theorem}
+\begin{proof}
+Suppose the up-sets agree. Then $z\in\mathrm{Up}(z)=\mathrm{Up}(x)\cap\mathrm{Up}(y)$, so $x|z$ and $y|z$. If $x|w$ and $y|w$, then $w$ lies in the intersection, hence in $\mathrm{Up}(z)$, so $z|w$.
+
+Suppose $z$ is a least upper bound. Anything above $z$ is above $x$ and above $y$, so $\mathrm{Up}(z)\subseteq\mathrm{Up}(x)\cap\mathrm{Up}(y)$. If $w$ lies in the intersection, then $w$ is an upper bound, so $z|w$ and $w\in\mathrm{Up}(z)$.
+
+Axiom \ref{ax:comp-const} makes $x*y$ an upper bound whenever the product exists. It is not forced to be least. Take $S=\{\text{木},\text{口},\text{杏},\text{呆}\}$ with $\text{杏}=\text{木}*\text{口}$, $\text{呆}=\text{口}*\text{木}$, and with $|$ the factor preorder. Both $\text{杏}$ and $\text{呆}$ are upper bounds of $\text{木}$ and $\text{口}$, and neither constitutes the other. An upper bound that constituted both would be a common upper bound sitting under both of them, and there is no such element. So $\text{木}$ and $\text{口}$ have no least upper bound, and no $z$ satisfies $\mathrm{Up}(\text{木})\cap\mathrm{Up}(\text{口})=\mathrm{Up}(z)$.
+\end{proof}
+
+\subsection{The free siumatgwoon}
+
+When there is no emergence, constitution is nothing over and above factorhood, and a simple siumatgwoon is a siumatgwoon of formal products.
+
+\begin{definition}[Free siumatgwoon]\label{def:free}
+Let $X$ be a set. The free siumatgwoon $\mathrm{F}(X)$ has as elements the binary terms over $X$: every element of $X$ is a term, and if $t$ and $u$ are terms then so is $(t*u)$. The product of two terms is the term $(t*u)$, which always exists. Constitution is the subterm relation, including equality.
+\end{definition}
+
+\begin{lemma}[The free siumatgwoon is simple and has no emergence]\label{lem:free-simple}
+$\mathrm{F}(X)$ is a simple siumatgwoon. In it, $|$ coincides with $\mathrel{|_0}$, every elemental is atomic, and the elementals are exactly the elements of $X$.
+\end{lemma}
+\begin{proof}
+A term has finitely many subterms, so constitution is finite. The subterm relation is a partial order on terms, so antisymmetry holds. The decomposition of a term is the term itself, read as a tree: its length is the number of leaves drawn from $X$, and there is no other decomposition of that length, because a term has a unique root splitting. Lengths are bounded by that number. So $\mathrm{F}(X)$ is simple.
+
+A compound term has a non-trivial decomposition, namely itself. An element of $X$, written as a leaf, has only the one-leaf decomposition. So the elementals are $X$, and they are atomic. A subterm is reached by a chain of immediate factors, so $|$ and $\mathrel{|_0}$ coincide, and $\mathrm{Em}$ as defined below is empty.
+\end{proof}
+
+Given a simple siumatgwoon $S$ with elemental set $E$, the longest decomposition $\Delta(x)$ is a binary tree with leaves in $E$. Read as a term, it is an element of $\mathrm{F}(E)$. This is a map $\Delta:S\to\mathrm{F}(E)$.
+
+\begin{definition}[Coherence]\label{def:coherence}
+$S$ is coherent when $a*b$ existing implies $\Delta(a*b)=\Delta(a)*\Delta(b)$ as terms of $\mathrm{F}(E)$.
+\end{definition}
+
+\begin{theorem}[Embedding into the free siumatgwoon]\label{thm:delta-embedding}
+Let $S$ be a simple siumatgwoon.
+\begin{enumerate}
+\item $\Delta:S\to\mathrm{F}(E)$ is injective. If $\Delta(x)$ is a subterm of $\Delta(y)$, then $x\mathrel{|_0}y$.
+\item If $S$ is coherent, then $x\mathrel{|_0}y$ if and only if $\Delta(x)$ is a subterm of $\Delta(y)$. In particular $\Delta$ preserves products and preserves and reflects $\mathrel{|_0}$.
+\item If $S$ is coherent and $|$ coincides with $\mathrel{|_0}$, then $\Delta$ is an embedding of siumatgwoons: it preserves products and constitution, and it is injective.
+\item Coherence can fail. If some elemental has a proper constituent, $\Delta$ does not preserve $|$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The tree $\Delta(x)$ evaluates to $x$. Equal terms are equal trees, so they evaluate to the same object, and $\Delta$ is injective. If $\Delta(x)$ occurs as a subtree of $\Delta(y)$, that subtree evaluates to $x$, and the path from the subtree up to the root of $\Delta(y)$ is a chain of immediate factors. So $x\mathrel{|_0}y$.
+
+(2) One direction is (1). For the other, first expand arbitrary decompositions. Claim: if $T$ is any decomposition of $y$, then replacing each leaf $v$ of $T$ by $\Delta(v)$ produces the term $\Delta(y)$. When $T$ is a single leaf, the leaf is $y$ and the claim is $\Delta(y)=\Delta(y)$. When $T$ has root $a*b$, the inductive hypothesis expands the two subtrees to $\Delta(a)$ and $\Delta(b)$, and coherence reassembles them as $\Delta(a)*\Delta(b)=\Delta(y)$.
+
+Now suppose $x$ is an immediate factor of $y$, say $y=x*c$. The two-leaf tree is a decomposition of $y$, and the claim gives $\Delta(y)=\Delta(x)*\Delta(c)$. So $\Delta(x)$ is a subterm of $\Delta(y)$. A general factor relation is a chain of immediate factors, and ``subterm'' is transitive along that chain.
+
+Thus $\Delta(a*b)=\Delta(a)*\Delta(b)$ by coherence, and $a\mathrel{|_0}b$ if and only if $\Delta(a)$ is a subterm of $\Delta(b)$, which is the constitution relation of $\mathrm{F}(E)$.
+
+(3) Lemma \ref{lem:factor-preorder} already has $\mathrel{|_0}$ contained in $|$. If the two relations are equal, then (2) says $\Delta$ preserves and reflects constitution, and it preserves products by coherence.
+
+(4) The counterexample of Theorem \ref{thm:elementals-unique-decomposition} is incoherent. There $x=a*b=(d*e)*c$ with $a,b,d,e,c$ atomic, and $\Delta(x)$ is the three-leaf tree $(d*e)*c$. Since $a$ and $b$ are atomic, $\Delta(a)$ and $\Delta(b)$ are leaves, and $\Delta(a)*\Delta(b)$ is the two-leaf tree. So $\Delta(a*b)\neq\Delta(a)*\Delta(b)$.
+
+Separately: suppose $\text{水}|\text{江}$ and $\text{江}$ is elemental, so $\Delta(\text{江})$ is the leaf $\text{江}$ and $\Delta(\text{水})$ is the leaf $\text{水}$. A leaf is a subterm only of terms that contain it, and $\text{江}$ does not contain $\text{水}$. So $\Delta(\text{水})$ does not constitute $\Delta(\text{江})$ in $\mathrm{F}(E)$, and $\Delta$ fails to preserve $|$. Emergence is exactly the obstruction. The embedding holds in the case where constitution is factorhood and the longest decomposition respects products, and in no wider case that this argument reaches.
+\end{proof}
+
+Unique decomposition supplies the tree $\Delta(x)$. It does not, by itself, supply a homomorphism. The homomorphism is the coherent case.
+
+\subsection{The emergence gap}
+
+Factorhood explains part of constitution and leaves a remainder. That remainder is the clean form of the 系.
+
+\begin{definition}[Emergence gap]\label{def:emergence-gap}
+$\mathrm{Em}(x)=\mathrm{Up}(x)\setminus\mathrm{Up}_0(x)$.
+\end{definition}
+
+\begin{lemma}[The 系 is the head plus the gap]\label{lem:hai-via-em}
+In a simple siumatgwoon, $\langle x\rangle=\{x\}\cup\mathrm{Em}(x)$.
+\end{lemma}
+\begin{proof}
+$x\in\langle x\rangle$ and $x\in\mathrm{Up}_0(x)$, so $x$ is not in the gap and has to be restored by hand. If $s\in\mathrm{Em}(x)$, then $x|s$ and $x$ is not a factor of $s$, so $s\in\langle x\rangle$ and $s\neq x$. If $s\in\langle x\rangle$ and $s\neq x$, then $x|s$ and no non-trivial decomposition of $s$ has $x$ as a leaf, so $s\notin\mathrm{Up}_0(x)$.
+\end{proof}
+
+\begin{lemma}[An empty gap collapses elementals to atomics]\label{lem:em-empty}
+In a simple siumatgwoon, if $\mathrm{Em}(x)$ is empty for every $x$, then $E=A$. The converse is false.
+\end{lemma}
+\begin{proof}
+Let $e$ be elemental, and let $a$ be an atomic constituent, as in Lemma \ref{lem:every-elemental-has-an-atomic-constituent}. If $a\neq e$, then $e\in\mathrm{Up}(a)$. There is no non-trivial decomposition of $e$ at all, so $a$ is not a factor of one, and $e\in\mathrm{Em}(a)$. An empty gap forbids $a\neq e$. Every elemental is atomic.
+
+The converse fails on $\text{雲}=\text{雨}*\text{云}$ together with an extra constitution $\text{水}|\text{雲}$ in which $\text{水}$ is not a factor. Then $\text{雲}$ is a compound, the elementals may be taken to be the atomics $\text{雨}$, $\text{云}$ and $\text{水}$, so $E=A$, and still $\text{雲}\in\mathrm{Em}(\text{水})$.
+\end{proof}
+
+\begin{lemma}[The gap form of constitution]\label{lem:em-push}
+If $a|b$, then $\mathrm{Em}(b)\subseteq\mathrm{Up}(a)=\mathrm{Em}(a)\cup\mathrm{Up}_0(a)$.
+\end{lemma}
+\begin{proof}
+Theorem \ref{thm:properties-of-emergence-sets} gives $\mathrm{Up}(b)\subseteq\mathrm{Up}(a)$, and $\mathrm{Em}(b)\subseteq\mathrm{Up}(b)$. The equality $\mathrm{Up}(a)=\mathrm{Em}(a)\cup\mathrm{Up}_0(a)$ is the partition of $\mathrm{Up}(a)$ into the objects that have $a$ as a factor and the objects that do not.
+\end{proof}
+
+This is the repaired form of the false inclusion $\langle b\rangle\subseteq\langle a\rangle$. The gap of $b$ lands in the up-set of $a$, and it may land in the factor part of that up-set rather than in the gap of $a$. The $\text{晶}$ counterexample is of that shape: $\text{晶}$ emerges from $\text{明}$, and relative to $\text{日}$ it is a factor, not a gap.
+
+One can compute $\mathrm{Em}$ without proving anything further. Read $\mathrel{|_0}$ off a table of character decompositions, read $|$ off whatever semantic constitution one is willing to assert, and subtract. A 形聲字 whose semantic radical is also a graphical factor lands in $\mathrm{Up}_0$ of that radical. The gap holds the residue: objects the radical constitutes which no decomposition accounts for. The 系 was built to name that residue, and $\mathrm{Em}(x)$ is the residue with the head itself set aside.

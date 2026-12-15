@@ -23,11 +23,11 @@ One might note there's something seemingly inherently linked to the behaviour of
 So does $S$ satisfy the axioms of a siumatgwoon? 
 
 Axiom \ref{ax:reflex} says any $s\in S$ satisfies $s|s$. This is clearly true. 
-Axiom \ref{ax:total} is clearly true as well. Since there is no character which is simultaneously constituted by two different sets of characters in $S$.
+Axiom \ref{ax:total} is true of any two-valued relation whatsoever. It says that for each pair we have decided whether $a|b$ or not. It does not say that the characters line up into one chain.
 
-Axiom \ref{ax:trans} says that for any $s_1, s_2, s_3 \in S$, if $s_1|s_2$ and $s_2|s_3$ then $s_1|s_3$. This is vacuously true, because ha! There are no such three characters in $S$! 
+Axiom \ref{ax:trans} says that for any $s_1, s_2, s_3 \in S$, if $s_1|s_2$ and $s_2|s_3$ then $s_1|s_3$. This is not vacuous here. $\text{日}|\text{明}$ and $\text{明}|\text{盟}$, since $\text{盟}=\text{明}*\text{皿}$, and indeed $\text{日}|\text{盟}$. The same holds with $\text{月}$ in place of $\text{日}$.
 
-Axiom \ref{ax:comp-const} says that for any $s_1, s_2 \in S$, $s_1*s_2 \in S$. This is also clearly true - by definition of $*$ and $|$.
+Axiom \ref{ax:comp-const} says that whenever $s_1*s_2$ exists and equals $s_3$, both $s_1$ and $s_2$ constitute $s_3$. This is how $|$ was read off the glyphs in the first place. Composition itself stays partial: $\text{皿}*\text{日}$ is not a character in $S$.
 
 So in this very boring example where all 4 axioms are trivially or vacuously true, let us now ask about its atomic set $A$, its elemental set $E$.
 
