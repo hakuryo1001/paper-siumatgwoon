@@ -18,16 +18,16 @@ $$S=\{\text{日},\text{月}  ,\text{皿},\text{明},\text{盟},\text{盥}\}$$
 
 Let us first verify that this is indeed a siumatgwoon. But here's now an interesting question, how are $*$ and $|$ defined? Well, intuitively, we can say a Chinese character $c = a *b$ if $c$ is made of $a$ and $b$. And we can say that $c|a$ if $c$ appears in the character $a$. Not terribly helpful or illuminating, perhaps - but is this any less illuminating than defining the valuation of $\phi \wedge \psi$ to be the "$0$ unless both the valuation of $\phi$ and the valuation of $\psi$ are $1$"? Tautology is where judgement, human intuition, and the exercise of the human choice to grant admission works, and must work - for logic and mathematics to start. 
 
-One might note there's something seemingly inherently linked to the behaviour of substrings here. If the logic of a siumatgwoon is merely a logic for substrings, which would be plausible since the project of the siumatgwoon appears to be fundemntally a merelogical project, then we might have been rather inflating the intellectual importance of the siumatgwoon. I shall sincerely pray this to not be the case; and I also don't believe this is the case.
+One might note there's something seemingly inherently linked to the behaviour of substrings here. If the logic of a siumatgwoon is merely a logic for substrings, which would be plausible since the project of the siumatgwoon appears to be fundamentally a mereological project, then we might have been rather inflating the intellectual importance of the siumatgwoon. I shall sincerely pray this to not be the case; and I also don't believe this is the case.
 
 So does $S$ satisfy the axioms of a siumatgwoon? 
 
-Axiom \ref{ax:reflexive} says any $s\in S$ satisfies $s|s$. This is clearly true. 
+Axiom \ref{ax:reflex} says any $s\in S$ satisfies $s|s$. This is clearly true. 
 Axiom \ref{ax:total} is clearly true as well. Since there is no character which is simultaneously constituted by two different sets of characters in $S$.
 
-Axiom \ref{ax:transitive} says that for any $s_1, s_2, s_3 \in S$, if $s_1|s_2$ and $s_2|s_3$ then $s_1|s_3$. This is vacuously true, because ha! There are no such three characters in $S$! 
+Axiom \ref{ax:trans} says that for any $s_1, s_2, s_3 \in S$, if $s_1|s_2$ and $s_2|s_3$ then $s_1|s_3$. This is vacuously true, because ha! There are no such three characters in $S$! 
 
-Axiom \ref{ax:composition} says that for any $s_1, s_2 \in S$, $s_1*s_2 \in S$. This is also clearly true - by definition of $*$ and $|$.
+Axiom \ref{ax:comp-const} says that for any $s_1, s_2 \in S$, $s_1*s_2 \in S$. This is also clearly true - by definition of $*$ and $|$.
 
 So in this very boring example where all 4 axioms are trivially or vacuously true, let us now ask about its atomic set $A$, its elemental set $E$.
 
@@ -90,7 +90,7 @@ $$\therefore \text{骨}, \text{人}, \text{本}, \text{身} \mid \text{骵}, \te
 
 Well the conclusion that "bone", "man", "base", "body", are all constituents of "body" is very intuitively compelling. It's not yet certain what the rules of reference are employed here, but whatever they are, if this derivation is admitted, then we can then work to formalize those rules of reference, and the logical structure of the mathematical object of Siumatgwoon would be richer for it. 
 
-But this introduces some very degenerate behaviiour into the Siumatgwoon object. The genie responsible is the $=$ relationship. It breaks our semantic definition of $*$ and $|$, as $*$ and $|$ are no longer matters of considering what the substrings of a Chinese character is, because a character like $\text{體}$ can now have "hidden" constituents $ \text{人}, \text{本}, \text{身}$. 
+But this introduces some very degenerate behaviour into the Siumatgwoon object. The genie responsible is the $=$ relationship. It breaks our semantic definition of $*$ and $|$, as $*$ and $|$ are no longer matters of considering what the substrings of a Chinese character is, because a character like $\text{體}$ can now have "hidden" constituents $ \text{人}, \text{本}, \text{身}$. 
 
 Also, to allow for $=$ in a siumatgwoon, it might introduce certain undesirable set theoretic behaviour. Not quite sure how to demonstrate this, but the potential for violation is intuitively plausible. Notationally, if we allow for $=$, in set theoretic language, the objects $\text{體}, \text{骵}, \text{躰}, \text{体}$ are all just the same object. So notationally, 
 
@@ -245,6 +245,7 @@ Ok, that is very impressive. But the problem is that the algorithm doesn't matte
 The fact that the Roman Numerals are a Siumatgwoon should intuitively suggest that any numeral system is a Siumatgwoon. In fact, let us consider the world's many numeral systems, and see if there is one where it is not a siumatgwoon. 
 
 \begin{center}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|}
 \hline
  & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
@@ -259,25 +260,26 @@ The fact that the Roman Numerals are a Siumatgwoon should intuitively suggest th
 \hline
 Roman Numerals &  & I & II & III & IV & V & VI & VII & VIII & IX \\
 \hline
-Eastern Arabic & ٠ & ١ & ٢ & ٣ & ٤ & ٥ & ٦ & ٧ & ٨ & ٩ \\
+Eastern Arabic & \ead{٠} & \ead{١} & \ead{٢} & \ead{٣} & \ead{٤} & \ead{٥} & \ead{٦} & \ead{٧} & \ead{٨} & \ead{٩} \\
 \hline
-Persian & ٠ & ۰ & ۱ & ۲ & ۳ & ۴ & ۵ & ۶ & ۷ & ۸ \\
+Persian & \ead{٠} & \ead{۰} & \ead{۱} & \ead{۲} & \ead{۳} & \ead{۴} & \ead{۵} & \ead{۶} & \ead{۷} & \ead{۸} \\
 \hline
-Devanagari & ० & १ & २ & ३ & ४ & ५ & ६ & ७ & ८ & ९ \\
+Devanagari & \deva{०} & \deva{१} & \deva{२} & \deva{३} & \deva{४} & \deva{५} & \deva{६} & \deva{७} & \deva{८} & \deva{९} \\
 \hline
-Gujarati & ૦ & ૧ & ૨ & ૩ & ૪ & ૫ & ૬ & ૭ & ૮ & ૯ \\
+Gujarati & \guj{૦} & \guj{૧} & \guj{૨} & \guj{૩} & \guj{૪} & \guj{૫} & \guj{૬} & \guj{૭} & \guj{૮} & \guj{૯} \\
 \hline
-Tibetan & ༠ & ༡ & ༢ & ༣ & ༤ & ༥ & ༦ & ༧ & ༨ & ༩ \\
+Tibetan & \tibt{༠} & \tibt{༡} & \tibt{༢} & \tibt{༣} & \tibt{༤} & \tibt{༥} & \tibt{༦} & \tibt{༧} & \tibt{༨} & \tibt{༩} \\
 \hline
-Hebrew &  & א & ב & ג & ד & ה & ו & ז & ח & ט \\
+Hebrew &  & \heb{א} & \heb{ב} & \heb{ג} & \heb{ד} & \heb{ה} & \heb{ו} & \heb{ז} & \heb{ח} & \heb{ט} \\
 \hline
-Chinese counting rods &  & 𝍠 & 𝍡 & 𝍢 & 𝍣 & 𝍤 & 𝍥 & 𝍦 & 𝍧 & 𝍨 \\
+Chinese counting rods &  & \rod{𝍠} & \rod{𝍡} & \rod{𝍢} & \rod{𝍣} & \rod{𝍤} & \rod{𝍥} & \rod{𝍦} & \rod{𝍧} & \rod{𝍨} \\
 \hline
-counting 正 &  & 𝍲 & 𝍳 & 𝍴 & 𝍵 & 𝍶 & 𝍶𝍲 & 𝍶𝍳 & 𝍶𝍴 & 𝍶𝍵 \\
+counting 正 &  & \rod{𝍲} & \rod{𝍳} & \rod{𝍴} & \rod{𝍵} & \rod{𝍶} & \rod{𝍶𝍲} & \rod{𝍶𝍳} & \rod{𝍶𝍴} & \rod{𝍶𝍵} \\
 \hline
 Tangut &  & 𘈩 & 𗍫 & 𘕕 & 𗥃 & 𗏁 & 𗤁 & 𗒹 & 𘉋 & 𗢭 \\
 \hline
-\end{tabular}
+\end{tabular}%
+}
 \end{center}
 
 I don't think there's a single one that's not a siumatgwoon! Most of them are pathological for sure, in the sense that nothing is constituted by anything else, but none of them violate the Siumatgwoon axioms! 

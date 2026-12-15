@@ -2,13 +2,21 @@
 % Set CJK main font (for Chinese/Japanese/Korean characters)
 
 % \setmainfont{Times New Roman}
-\setCJKmainfont{BabelStone Han}
-% doesn't work
-% \setCJKmainfont{JyutcitziWithSourceHanSerifTCRegular}[
-% Renderer=Basic,
-% UprightFont = * ,
-% FallbackFonts={BabelStone Han}
-% ]
+% Same face for bold/italic: BabelStone Han ships one weight, and undefined
+% TU/.../b/n and /m/it shapes otherwise fall back noisily.
+% Rare Ext B–E glyphs missing from BabelStone are taken from HanaMinB.
+% (xeCJK has no FallbackFonts key; \setCJKfallbackfamilyfont is the equivalent.)
+% Tangut digits have no local font; they need BabelStone Tangut.
+\xeCJKsetup{AutoFallBack=true}
+\setCJKmainfont{BabelStone Han}[
+  BoldFont = BabelStone Han,
+  ItalicFont = BabelStone Han,
+  BoldItalicFont = BabelStone Han
+]
+\setCJKfallbackfamilyfont{\CJKrmdefault}{HanaMinB}
+% Ext I / G / H sit outside xeCJK's default CJK class. With \jcz as the
+% body font they would be drawn from Jyutcitzi and vanish.
+\xeCJKDeclareCharClass{CJK}{ "2EBF0 -> "2EE5F, "30000 -> "3FFFD }
 
 
 
@@ -20,10 +28,30 @@
 
 \newfontfamily{\jczPMingLiU}{JyutcitziWithPMingLiURegular}[Path = ./fonts/, Extension = .ttf]
 % This has the best rendition for latin characters 
-\newfontfamily{\jcz}{JyutcitziWithSourceHanSerifTCRegular}[Path = ./fonts/, Extension = .ttf]
+\newfontfamily{\jcz}{JyutcitziWithSourceHanSerifTCRegular}[
+  Path = ./fonts/,
+  Extension = .ttf,
+  BoldFont = JyutcitziWithSourceHanSerifTCRegular,
+  ItalicFont = JyutcitziWithSourceHanSerifTCRegular,
+  BoldItalicFont = JyutcitziWithSourceHanSerifTCRegular
+]
 \newfontfamily{\batang}{batang}[Path = ./fonts/, Extension = .ttf]
 \newCJKfontfamily\koreanfont{Batang}[Path = ./fonts/, Extension = .ttf]
 \newfontfamily{\taigi}{GentiumBookPlus-Regular}[Path = ./fonts/, Extension = .ttf]
+
+% Non-Han numeral scripts. The body font is Jyutcitzi, which does not cover them.
+\newfontfamily{\arabicdigits}{Geeza Pro}
+\newfontfamily{\devadigits}{Kohinoor Devanagari}
+\newfontfamily{\gujdigits}{Gujarati MT}
+\newfontfamily{\hebrewdgts}{Arial Hebrew Scholar}
+\newfontfamily{\tibetdigits}{Kailasa}
+\newfontfamily{\rodfont}{BabelStone Han}
+\newcommand{\ead}[1]{{\arabicdigits #1}}
+\newcommand{\deva}[1]{{\devadigits #1}}
+\newcommand{\guj}[1]{{\gujdigits #1}}
+\newcommand{\heb}[1]{{\hebrewdgts #1}}
+\newcommand{\tibt}[1]{{\tibetdigits #1}}
+\newcommand{\rod}[1]{{\rodfont #1}}
 
 % Glyphs inside \chemfig: wrap in text mode so chemfig's math \printatom still works.
 % Usage: \chemfig{{\hz{天}}-{\jz{}}}

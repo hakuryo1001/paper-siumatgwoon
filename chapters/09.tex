@@ -23,14 +23,14 @@ $$
 \end{bmatrix}
 $$
 
-I have never thought much of it. It's just a naive and simple multiplication of two vectors, where the element in each box multiplies the corresponding element in the other vector according to matrix multiplication rules. I dismissed there being any fruitful ground for investigation, partly because I feel there aren't any, or at least not any low hanging fruits, but also because I feel any such inviestgiation would be unmeaningful philsoophically or logically without substantive progress on the algebra of sinoglyph multiplication by themselves. If the multiplication of the sinoglyphs themselves are not interesting, then the multiplication of vectors of sinoglyphs would only be interesting insofar as the multiplication of vectors by themselves is interesting.
+I have never thought much of it. It's just a naive and simple multiplication of two vectors, where the element in each box multiplies the corresponding element in the other vector according to matrix multiplication rules. I dismissed there being any fruitful ground for investigation, partly because I feel there aren't any, or at least not any low hanging fruits, but also because I feel any such investigation would be unmeaningful philosophically or logically without substantive progress on the algebra of sinoglyph multiplication by themselves. If the multiplication of the sinoglyphs themselves are not interesting, then the multiplication of vectors of sinoglyphs would only be interesting insofar as the multiplication of vectors by themselves is interesting.
 
-Perhaps. The other day Mr yang came across the image again and this time he asked if it is possible to define an inner product on chinese characters.
+Perhaps. The other day Mr Yang came across the image again and this time he asked if it is possible to define an inner product on Chinese characters.
 
 That somewhat thoughtstruck me. I immediately replied, what do you think it will measure? How similar or overlapping they are?
 
-my first thought is not so much an inner product of two vectors of Chinese characters, which is probably very easily and naively definable - say you have two vectors
-$a=(\text{金},\text{木},\text{水},\text{火},\text{土})$, and $b=(\text{銀},\text{林},\text{河},\text{燒},\text{地})$, then $\langle a,b\rangle$ should be very close to $\lvert a\rvert^2$, given 金 and 銀, 木 and 林, 水 and 河, 火 and 燒, and 土 and 地 belong to the same atomic families. But how do you define the measures? I don't know - maybe it's not somehting you can compute, but something you find out thorugh empirical investigation.
+My first thought is not so much an inner product of two vectors of Chinese characters, which is probably very easily and naively definable - say you have two vectors
+$a=(\text{金},\text{木},\text{水},\text{火},\text{土})$, and $b=(\text{銀},\text{林},\text{河},\text{燒},\text{地})$, then $\langle a,b\rangle$ should be very close to $\lvert a\rvert^2$, given 金 and 銀, 木 and 林, 水 and 河, 火 and 燒, and 土 and 地 belong to the same atomic families. But how do you define the measures? I don't know - maybe it's not something you can compute, but something you find out through empirical investigation.
 
 \subsection{Cangjie encodings as vectors}
 
@@ -129,11 +129,11 @@ Ok, then let's take some inner products of these vectors:
 \langle\text{警},\text{鬱}\rangle &= \langle(20,11,25,13,18),(4,4,2,21,8)\rangle = 80 + 44 + 50 + 273 + 144 = 591
 \end{align*}
 
-My first thought is to map each chinese character to its cangjie input string and then assign numbers to it and then somehow make an inner product out of it.
+My first thought is to map each Chinese character to its cangjie input string and then assign numbers to it and then somehow make an inner product out of it.
 
 \subsection{What would an inner product mean?}
 
-if you have to define a inner product for chinese characters, how might you do it? What would the inner product mean?
+If you have to define an inner product for Chinese characters, how might you do it? What would the inner product mean?
 
 To define an inner product on Chinese characters, you first have to decide what aspects of characters constitute the ``space.'' An inner product does not discover resemblance by itself; it formalises a prior theory of what counts as resemblance.
 
