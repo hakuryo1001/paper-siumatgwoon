@@ -25,6 +25,11 @@
 \newCJKfontfamily\koreanfont{Batang}[Path = ./fonts/, Extension = .ttf]
 \newfontfamily{\taigi}{GentiumBookPlus-Regular}[Path = ./fonts/, Extension = .ttf]
 
+% Glyphs inside \chemfig: wrap in text mode so chemfig's math \printatom still works.
+% Usage: \chemfig{{\hz{天}}-{\jz{}}}
+\newcommand{\hz}[1]{\text{#1}}          % Hanzi (CJK main font)
+\newcommand{\jz}[1]{\text{\jcz{#1}}}    % Jyutcitzi
+
 
 % Load ruby package for furigana (Ruby text)
 

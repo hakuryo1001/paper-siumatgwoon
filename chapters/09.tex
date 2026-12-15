@@ -1,1 +1,500 @@
-xx
+\section{An Inner Product on Sinoglyphs}
+
+Mr Yang and I keep running across this picture depicting the multiplication of two vectors, populated by singular, atomic Sinoglyphs, resulting in a matrix of composite sinoglyphs.
+
+$$
+\begin{bmatrix}
+\text{金}\\
+\text{木}\\
+\text{水}\\
+\text{火}\\
+\text{土}
+\end{bmatrix}
+\begin{bmatrix}
+\text{金} & \text{木} & \text{水} & \text{火} & \text{土}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\text{鍂} & \text{鉢} & \text{淦} & \text{鈥} & \text{釷} \\
+\text{鉢} & \text{林} & \text{沐} & \text{炑} & \text{杜} \\
+\text{淦} & \text{沐} & \text{淼} & \text{淡} & \text{汢} \\
+\text{鈥} & \text{炑} & \text{淡} & \text{炎} & \text{灶} \\
+\text{釷} & \text{杜} & \text{汢} & \text{灶} & \text{圭}
+\end{bmatrix}
+$$
+
+I have never thought much of it. It's just a naive and simple multiplication of two vectors, where the element in each box multiplies the corresponding element in the other vector according to matrix multiplication rules. I dismissed there being any fruitful ground for investigation, partly because I feel there aren't any, or at least not any low hanging fruits, but also because I feel any such inviestgiation would be unmeaningful philsoophically or logically without substantive progress on the algebra of sinoglyph multiplication by themselves. If the multiplication of the sinoglyphs themselves are not interesting, then the multiplication of vectors of sinoglyphs would only be interesting insofar as the multiplication of vectors by themselves is interesting.
+
+Perhaps. The other day Mr yang came across the image again and this time he asked if it is possible to define an inner product on chinese characters.
+
+That somewhat thoughtstruck me. I immediately replied, what do you think it will measure? How similar or overlapping they are?
+
+my first thought is not so much an inner product of two vectors of Chinese characters, which is probably very easily and naively definable - say you have two vectors
+$a=(\text{金},\text{木},\text{水},\text{火},\text{土})$, and $b=(\text{銀},\text{林},\text{河},\text{燒},\text{地})$, then $\langle a,b\rangle$ should be very close to $\lvert a\rvert^2$, given 金 and 銀, 木 and 林, 水 and 河, 火 and 燒, and 土 and 地 belong to the same atomic families. But how do you define the measures? I don't know - maybe it's not somehting you can compute, but something you find out thorugh empirical investigation.
+
+\subsection{Cangjie encodings as vectors}
+
+But consider this, you can also view each vector of sinoglyphs as a sequence of sinoglyphs, and input sequence of sinoglyphs.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}c c l c p{0.32\textwidth}@{}}
+\hline
+Length & Character & Cangjie sequence & Keys & Approximate structure \\
+\hline
+1 & 日 & 日 & \texttt{A} & Basic Cangjie radical \\
+1 & 木 & 木 & \texttt{D} & Basic Cangjie radical \\
+2 & 明 & 日月 & \texttt{AB} & 日 + 月 \\
+2 & 林 & 木木 & \texttt{DD} & 木 + 木 \\
+3 & 森 & 木木木 & \texttt{DDD} & Three trees \\
+3 & 好 & 女弓木 & \texttt{VND} & 女 + 子 \\
+3 & 你 & 人弓火 & \texttt{ONF} & 亻 + 尔-derived form \\
+3 & 作 & 人竹尸 & \texttt{OHS} & 亻 + 乍 \\
+3 & 男 & 田大尸 & \texttt{WKS} & 田 + 力 \\
+3 & 龜 & 弓難山 & \texttt{NXU} & Irregular decomposition using 難 \texttt{X} \\
+4 & 時 & 日土木戈 & \texttt{AGDI} & 日 + 寺 \\
+4 & 仰 & 人竹女中 & \texttt{OHVL} & 亻 + 卬 \\
+4 & 候 & 人中弓大 & \texttt{OLNK} & 亻 + central/right component \\
+4 & 插 & 手竹十難 & \texttt{QHJX} & 扌 + 臿, ending in 難 \\
+4 & 難 & 廿人人土 & \texttt{TOOG} & Left complex component + 隹 \\
+5 & 語 & 卜口一一口 & \texttt{YRMMR} & 言 + 吾 \\
+5 & 龍 & 卜月卜尸心 & \texttt{YBYSP} & Complex integral form \\
+5 & 齒 & 卜一山人人 & \texttt{YMUOO} & 止-like head + 凵 + internal 人 forms \\
+5 & 警 & 廿大卜一口 & \texttt{TKYMR} & 敬 + 言, compressed to five codes \\
+5 & 鬱 & 木木月山竹 & \texttt{DDBUH} & Complex multi-part character, compressed to five codes \\
+\hline
+\end{tabular}
+\end{table}
+
+Indeed, with this, you can write something like this:
+
+\begin{align*}
+\text{日} &= (\text{日},0,0,0,0) = (A,0,0,0,0) \\
+\text{木} &= (\text{木},0,0,0,0) = (D,0,0,0,0) \\
+\text{明} &= (\text{日},\text{月},0,0,0) = (A,B,0,0,0) \\
+\text{林} &= (\text{木},\text{木},0,0,0) = (D,D,0,0,0) \\
+\text{森} &= (\text{木},\text{木},\text{木},0,0) = (D,D,D,0,0) \\
+\text{好} &= (\text{女},\text{弓},\text{木},0,0) = (V,N,D,0,0) \\
+\text{你} &= (\text{人},\text{弓},\text{火},0,0) = (O,N,F,0,0) \\
+\text{作} &= (\text{人},\text{竹},\text{尸},0,0) = (O,H,S,0,0) \\
+\text{男} &= (\text{田},\text{大},\text{尸},0,0) = (W,K,S,0,0) \\
+\text{龜} &= (\text{弓},\text{難},\text{山},0,0) = (N,X,U,0,0) \\
+\text{時} &= (\text{日},\text{土},\text{木},\text{戈},0) = (A,G,D,I,0) \\
+\text{仰} &= (\text{人},\text{竹},\text{女},\text{中},0) = (O,H,V,L,0) \\
+\text{候} &= (\text{人},\text{中},\text{弓},\text{大},0) = (O,L,N,K,0) \\
+\text{插} &= (\text{手},\text{竹},\text{十},\text{難},0) = (Q,H,J,X,0) \\
+\text{難} &= (\text{廿},\text{人},\text{人},\text{土},0) = (T,O,O,G,0) \\
+\text{語} &= (\text{卜},\text{口},\text{一},\text{一},\text{口}) = (Y,R,M,M,R) \\
+\text{龍} &= (\text{卜},\text{月},\text{卜},\text{尸},\text{心}) = (Y,B,Y,S,P) \\
+\text{齒} &= (\text{卜},\text{一},\text{山},\text{人},\text{人}) = (Y,M,U,O,O) \\
+\text{警} &= (\text{廿},\text{大},\text{卜},\text{一},\text{口}) = (T,K,Y,M,R) \\
+\text{鬱} &= (\text{木},\text{木},\text{月},\text{山},\text{竹}) = (D,D,B,U,H)
+\end{align*}
+
+Suppose we then just assign the letters numerical values alphabetically, so $A=1$, $B=2$, $C=3$, \ldots, $Y=25$, then we can write the above as:
+
+\begin{align*}
+\text{日} &= (A,0,0,0,0) = (1,0,0,0,0) \\
+\text{木} &= (D,0,0,0,0) = (4,0,0,0,0) \\
+\text{明} &= (A,B,0,0,0) = (1,2,0,0,0) \\
+\text{林} &= (D,D,0,0,0) = (4,4,0,0,0) \\
+\text{森} &= (D,D,D,0,0) = (4,4,4,0,0) \\
+\text{好} &= (V,N,D,0,0) = (22,14,4,0,0) \\
+\text{你} &= (O,N,F,0,0) = (15,14,6,0,0) \\
+\text{作} &= (O,H,S,0,0) = (15,8,19,0,0) \\
+\text{男} &= (W,K,S,0,0) = (23,11,19,0,0) \\
+\text{龜} &= (N,X,U,0,0) = (14,24,21,0,0) \\
+\text{時} &= (A,G,D,I,0) = (1,7,4,9,0) \\
+\text{仰} &= (O,H,V,L,0) = (15,8,22,12,0) \\
+\text{候} &= (O,L,N,K,0) = (15,12,14,11,0) \\
+\text{插} &= (Q,H,J,X,0) = (17,8,10,24,0) \\
+\text{難} &= (T,O,O,G,0) = (20,15,15,7,0) \\
+\text{語} &= (Y,R,M,M,R) = (25,18,13,13,18) \\
+\text{龍} &= (Y,B,Y,S,P) = (25,2,25,19,16) \\
+\text{齒} &= (Y,M,U,O,O) = (25,13,21,15,15) \\
+\text{警} &= (T,K,Y,M,R) = (20,11,25,13,18) \\
+\text{鬱} &= (D,D,B,U,H) = (4,4,2,21,8)
+\end{align*}
+
+Ok, then let's take some inner products of these vectors:
+
+\begin{align*}
+\langle\text{日},\text{日}\rangle &= \langle(1,0,0,0,0),(1,0,0,0,0)\rangle = 1 \\
+\langle\text{日},\text{木}\rangle &= \langle(1,0,0,0,0),(4,0,0,0,0)\rangle = 4 \\
+\langle\text{木},\text{森}\rangle &= \langle(4,0,0,0,0),(4,4,4,0,0)\rangle = 16 \\
+\langle\text{林},\text{森}\rangle &= \langle(4,4,0,0,0),(4,4,4,0,0)\rangle = 16 \\
+\langle\text{你},\text{作}\rangle &= \langle(15,14,6,0,0),(15,8,19,0,0)\rangle = 225 + 196 + 36 = 457 \\
+\langle\text{男},\text{龜}\rangle &= \langle(23,11,19,0,0),(14,24,21,0,0)\rangle = 322 + 264 + 399 = 985 \\
+\langle\text{警},\text{鬱}\rangle &= \langle(20,11,25,13,18),(4,4,2,21,8)\rangle = 80 + 44 + 50 + 273 + 144 = 591
+\end{align*}
+
+My first thought is to map each chinese character to its cangjie input string and then assign numbers to it and then somehow make an inner product out of it.
+
+\subsection{What would an inner product mean?}
+
+if you have to define a inner product for chinese characters, how might you do it? What would the inner product mean?
+
+To define an inner product on Chinese characters, you first have to decide what aspects of characters constitute the ``space.'' An inner product does not discover resemblance by itself; it formalises a prior theory of what counts as resemblance.
+
+Suppose every character \(c\) is represented by a vector
+
+$$ \Phi(c) = \begin{bmatrix} \Phi_{\mathrm{graphic}}(c)\\ \Phi_{\mathrm{phonetic}}(c)\\ \Phi_{\mathrm{semantic}}(c)\\ \Phi_{\mathrm{syntactic}}(c) \end{bmatrix}. $$
+
+Then define
+
+$$ \langle c,d\rangle_M = \Phi(c)^{\mathsf T}M\Phi(d), $$
+
+where \(M\) is a positive-semidefinite matrix determining which features matter and how heavily.
+
+For a simple weighted version:
+
+$$ \langle c,d\rangle = \alpha\langle g_c,g_d\rangle +\beta\langle p_c,p_d\rangle +\gamma\langle s_c,s_d\rangle +\delta\langle y_c,y_d\rangle. $$
+
+Here:
+
+\begin{itemize}
+\item \(g_c\): radicals, components, stroke types and spatial arrangement
+\item \(p_c\): onset, rhyme, tone and historical sound categories
+\item \(s_c\): semantic features or distributional embedding
+\item \(y_c\): syntactic environments in which the character occurs
+\end{itemize}
+
+It would measure the amount of structure that two characters share, under the chosen representation.
+
+Its associated norm,
+
+$$ \|c\|=\sqrt{\langle c,c\rangle}, $$
+
+measures how much encoded feature structure the character has. More importantly, the cosine
+
+$$ \cos(c,d)= \frac{\langle c,d\rangle} {\|c\|\|d\|} $$
+
+measures similarity independently of vector magnitude.
+
+The most interesting interpretation, however, is projection:
+
+$$ \operatorname{proj}_{d}(c) = \frac{\langle c,d\rangle}{\langle d,d\rangle}d. $$
+
+Conceptually, this asks:
+
+How much of character \(c\) can be explained in terms of the distinctions embodied by \(d\)?
+
+That gives the inner product more significance than merely ``these two characters look alike.''
+
+\subsection{Four possible character spaces}
+
+\subsubsection{Graphic space}
+
+Represent each character by components and their positions:
+
+$$ g_{\text{清}} = (\text{氵-left},\text{青-right},\text{horizontal strokes},\ldots). $$
+
+Then:
+
+$$ \langle \text{清},\text{情}\rangle_g $$
+
+is high because both contain 青 in the same structural position, while
+
+$$ \langle \text{清},\text{河}\rangle_g $$
+
+also receives credit for the shared 氵.
+
+But the inner product distinguishes different sorts of resemblance only if the representation does. A bag of components would miss the difference between left-right and top-bottom placement.
+
+\subsubsection{Phonological space}
+
+Represent pronunciations with articulatory or historical features. In Cantonese, for instance:
+
+$$ p_c=(\text{onset features},\text{vowel},\text{coda},\text{tone}). $$
+
+Then characters with the same syllable but different tones would have a high but imperfect inner product. A historical version could encode Middle Chinese initials, divisions, rhyme groups and tone classes.
+
+This space could expose phonetic-series relationships that modern pronunciation obscures.
+
+\subsubsection{Semantic space}
+
+Give each character coordinates such as:
+
+$$ s_{\text{馬}} = (\text{animal},\text{animate},\text{mobile},\text{rideable},\ldots). $$
+
+Then \(\langle\text{馬},\text{牛}\rangle_s\) would exceed
+\(\langle\text{馬},\text{義}\rangle_s\).
+
+A learned version could derive vectors from the contexts in which characters occur. But then the inner product means roughly:
+
+These characters are substitutable in, or predictive of, similar linguistic environments.
+
+That is not necessarily identity of meaning. Antonyms often occur in similar contexts and can therefore have high distributional similarity.
+
+\subsubsection{Functional space for Classical Chinese}
+
+This is perhaps the most interesting version in light of your earlier point about characters traversing grammatical and logical categories.
+
+For every character \(c\), record the environments in which it appears:
+
+$$ \Phi(c)= \begin{bmatrix} P(c\text{ used as an individual})\\ P(c\text{ used as a predicate})\\ P(c\text{ used as a modifier})\\ P(c\text{ used as a higher-order operator})\\ P(c\text{ nominalised by context})\\ \vdots \end{bmatrix}. $$
+
+Then
+
+$$ \langle c,d\rangle $$
+
+measures similarity in their space of admissible transformations, not merely similarity of dictionary meaning.
+
+For example, 王 can denote:
+
+\begin{itemize}
+\item a king: \(\operatorname{king}(x)\) or an individual \(k\)
+\item to rule as king: \(\operatorname{rule\_as\_king}(x)\)
+\item to treat or establish someone as king
+\item a higher-order evaluative relation, depending on construction
+\end{itemize}
+
+Two graphs could therefore have low semantic similarity but high functional similarity if both freely traverse the same roles.
+
+This supplies a mathematical way to express your observation:
+
+The identity of a Chinese graph persists while its logical order changes.
+
+Instead of assigning every character one fixed type, we assign it a vector describing its behaviour across type-like contexts. The inner product then measures how similarly two characters move through those contexts.
+
+\subsection{Character or occurrence?}
+
+A bare character is usually too ambiguous to be a single vector. 道 in different passages is not one determinate mathematical object. A better formulation assigns vectors to occurrences:
+
+$$ \Phi(c\mid C), $$
+
+where \(C\) is the textual context. Thus:
+
+$$ \langle \Phi(\text{道}\mid C_1), \Phi(\text{道}\mid C_2)\rangle $$
+
+measures how much two uses of 道 share.
+
+You could then define the character itself as a distribution or subspace:
+
+$$ V_{\text{道}} = \operatorname{span} \{\Phi(\text{道}\mid C_1),\Phi(\text{道}\mid C_2),\ldots\}. $$
+
+This is more faithful than pretending that 道 is a single point. A polyfunctional character becomes a region or subspace of possible operations. Comparing two characters becomes comparing their subspaces---through principal angles, for example---rather than taking one crude dot product.
+
+So my preferred formulation would be:
+
+\begin{itemize}
+\item each occurrence of a character is a contextual vector;
+\item each character is the subspace generated by its attested uses;
+\item the ``inner product'' between characters measures overlap between their functional-semantic subspaces.
+\end{itemize}
+
+That would make it a formal account not simply of resemblance between characters, but of how much of the same inferential and grammatical work they can perform.
+
+\subsection{A Cangjie inner product}
+
+Yes---that is a natural construction because Cangjie already maps each character into a finite structural description. But you should not simply assign \(A=1,B=2,\ldots\) and take ordinary numerical dot products. That would make \(B\) ``closer'' to \(C\) than to \(X\), although Cangjie letters have no such numerical ordering.
+
+Instead, treat each Cangjie root as an orthogonal basis vector.
+
+Let the Cangjie alphabet be
+
+$$ \Sigma=\{A,B,\ldots,Y\}, $$
+
+and associate each root \(r\) with a one-hot vector \(e_r\in\mathbb R^{25}\):
+
+$$ \langle e_r,e_s\rangle= \begin{cases} 1,&r=s,\\ 0,&r\ne s. \end{cases} $$
+
+Since a Cangjie code has at most five positions, represent a character \(x\), with code
+
+$$ C(x)=r_1r_2\cdots r_m, $$
+
+as a concatenation of five root vectors:
+
+$$ \Phi(x) = (e_{r_1},e_{r_2},\ldots,e_{r_m},0,\ldots,0) \in\mathbb R^{125}. $$
+
+Then define
+
+$$ \boxed{ \langle x,y\rangle_{\mathrm{CJ}} = \langle\Phi(x),\Phi(y)\rangle = \sum_{i=1}^{5} \mathbf 1[C_i(x)=C_i(y)] } $$
+
+where padding never matches a real root.
+
+This counts how many Cangjie roots the two characters share in corresponding positions.
+
+For example:
+
+$$ C(\text{林})=DD,\qquad C(\text{森})=DDD. $$
+
+Therefore:
+
+$$ \langle\text{林},\text{森}\rangle_{\mathrm{CJ}}=2. $$
+
+Meanwhile:
+
+$$ C(\text{明})=AB, $$
+
+so
+
+$$ \langle\text{林},\text{明}\rangle_{\mathrm{CJ}}=0. $$
+
+\subsubsection{What this inner product means}
+
+It measures agreement between the characters' Cangjie structural decompositions. More precisely:
+
+\(\langle x,y\rangle_{\mathrm{CJ}}\) is the amount of encoded graphical structure that \(x\) and \(y\) share in corresponding decomposition positions.
+
+That is a perfectly genuine inner product because it is just the Euclidean inner product after mapping characters into a vector space.
+
+But raw scores favour longer codes. So the more useful measure is probably the cosine:
+
+$$ \operatorname{sim}_{\mathrm{CJ}}(x,y) = \frac{\langle x,y\rangle_{\mathrm{CJ}}} {\|\Phi(x)\|\|\Phi(y)\|}. $$
+
+Since
+
+$$ \|\Phi(x)\|=\sqrt{|C(x)|}, $$
+
+we get:
+
+$$ \operatorname{sim}_{\mathrm{CJ}}(x,y) = \frac{\text{number of matching positions}} {\sqrt{|C(x)|\,|C(y)|}}. $$
+
+Thus:
+
+$$ \operatorname{sim}_{\mathrm{CJ}}(\text{林},\text{森}) = \frac{2}{\sqrt{2\cdot3}} \approx0.816. $$
+
+\subsubsection{Weighting the positions}
+
+Not every Cangjie position carries equal information. You could define:
+
+$$ \langle x,y\rangle_w = \sum_{i=1}^{5} w_i\mathbf 1[C_i(x)=C_i(y)], \qquad w_i\geq0. $$
+
+For example:
+
+$$ (w_1,w_2,w_3,w_4,w_5)=(3,2,1,2,3). $$
+
+This weights the first and last roots more heavily, reflecting the way abbreviated Cangjie codes preserve salient outer or terminal features.
+
+Its meaning becomes:
+
+weighted agreement in structurally significant Cangjie positions.
+
+\subsubsection{Allowing displaced matches}
+
+Exact positional correspondence may be too rigid. Suppose the same component appears in different positions. You could add a weaker reward for a root occurring anywhere:
+
+$$ K(x,y) = \alpha \sum_i\mathbf 1[C_i(x)=C_i(y)] + \beta \sum_r n_r(x)n_r(y), $$
+
+where \(n_r(x)\) is the number of times root \(r\) occurs in \(x\), and \(\alpha,\beta\geq0\).
+
+The first term measures ordered, positional agreement. The second measures unordered root overlap.
+
+This remains a valid inner product because we can define:
+
+$$ \Psi(x)= \left( \sqrt{\alpha}\,\Phi_{\mathrm{position}}(x), \sqrt{\beta}\,\Phi_{\mathrm{count}}(x) \right) $$
+
+and then set
+
+$$ K(x,y)=\langle\Psi(x),\Psi(y)\rangle. $$
+
+\subsubsection{Preserving sequences more faithfully}
+
+A particularly good version records not only individual roots but adjacent root pairs:
+
+$$ \Phi(x)= \big( \text{root counts}, \text{position-root features}, \text{adjacent-pair counts} \big). $$
+
+For \(DDD\), the adjacent pair \(DD\) occurs twice; for \(DD\), it occurs once. Define
+
+$$ K(x,y) = \alpha K_{\mathrm{root}} +\beta K_{\mathrm{position}} +\gamma K_{\mathrm{pair}}. $$
+
+This distinguishes:
+
+\begin{itemize}
+\item using the same Cangjie ingredients;
+\item arranging them in the same positions;
+\item possessing the same local structural sequences.
+\end{itemize}
+
+\subsubsection{A conceptual limitation}
+
+This is fundamentally a graphological inner product. It measures similarity under Cangjie's analysis of written form---not similarity of pronunciation, meaning, etymology or logical behaviour.
+
+Moreover, Cangjie is not a neutral revelation of the character's structure. It is a particular human-designed decomposition system. Therefore:
+
+$$ \langle x,y\rangle_{\mathrm{CJ}} $$
+
+really means:
+
+similarity between \(x\) and \(y\) as perceived through the structural ontology built into Cangjie.
+
+That is not a defect. It makes the mathematical object interesting: Cangjie supplies something resembling a coordinate system for the Chinese script.
+
+My cleanest first definition would therefore be:
+
+$$ \boxed{ \langle x,y\rangle_{\mathrm{CJ}} = \sum_{i=1}^{5}w_i \langle e_{C_i(x)},e_{C_i(y)}\rangle + \lambda\sum_r n_r(x)n_r(y) } $$
+
+with the corresponding cosine used as the final similarity score. This captures both structural position and shared Cangjie material without inventing a meaningless numerical ordering among the roots.
+
+\subsection{Sample structural formulae}
+
+A few chemical structures, for later comparison with glyphic composition:
+
+\begin{center}
+\begin{tabular}{cc}
+Ethanol & Acetic acid \\
+\chemfig{CH_3-CH_2-OH} & \chemfig{CH_3-C(=O)-OH} \\[2em]
+Acetone & Isopropanol \\
+\chemfig{CH_3-C(=O)-CH_3} & \chemfig{CH_3-CH(-[2]OH)-CH_3} \\[2em]
+Benzene & Phenol \\
+\chemfig{*6(-=-=-=)} & \chemfig{*6(-=-(-OH)=-=)} \\[2em]
+\multicolumn{2}{c}{Aspirin} \\
+\multicolumn{2}{c}{\chemfig{*6(-=-(-O-C(=O)-CH_3)=(-COOH)-=)}}
+\end{tabular}
+\end{center}
+
+And a simple oxidation scheme:
+
+\begin{center}
+\schemestart
+\chemfig{CH_3-CH_2-OH}
+\arrow{->[$\mathrm{Cr_2O_7^{2-}}$][$\mathrm{H^+}$]}
+\chemfig{CH_3-C(=O)-H}
+\schemestop
+\end{center}
+
+% do not delete.
+% 言- 女，忄 - 
+
+
+\begin{center}
+    \chemfig{
+    {\hz{言}}(-[2]{\jz{女}\hz{忄}})({\jz{忄}}{\hz{言}})
+    -{\jz{忄}{\hz{說}}}
+    -{\jz{忄}{\hz{話}}}
+    -{\jz{忄}{\hz{話}}}
+    }
+\end{center}
+
+
+\begin{center}
+    \chemfig{
+    H-{\jz{}}(-[2]H)(-[6]O-H)
+    -{\jz{}}(=[:90]O)
+    -{\jz{}}(-[2]H)(-[6]O-H)
+    -{\jz{}}(-[2]O-H)(-[6]H)
+    -{\jz{}}(-[2]H)(-[6]O-H)
+    -{\jz{}}(-[2]H)(-[6]H)
+    -O-H
+    }
+\end{center}
+
+
+
+
+
+
+\begin{center}
+\chemfig{
+{\hz{天}}
+(-[2]{\jz{你的𠄡文字符}})
+(-[4]{\hz{地}})
+(-[6]{\hz{人}})
+-{\hz{香港}}
+(=[2]{\jz{另一個字}})
+-{\hz{粵}}
+}
+\end{center}
+

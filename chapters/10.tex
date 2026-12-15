@@ -1,0 +1,144 @@
+\section{Chinese characters as chemical formulae}
+
+Consider some of these Cantonese words:
+
+\begin{center}
+\begin{tabular}{c}
+\hz{伊挹} \\
+\hz{齮齕}/\hz{𤯄𤮿} \\
+\hz{呢愒} \\
+\hz{㪐㩿}/\hz{𱐰𫧱} \\
+\hz{𥩢𫸴} \\
+\hz{叾𱒑}
+\end{tabular}
+\end{center}
+
+These are most likely what the Chinese would classify as 連綿詞 - multisyllabic words where the individual syllables are not themselves carriers of meaning. As such, the individual characters in these words are almost never written with different semanophores. It's almost always the same semanophore in both. While there might be different semanophores used, the semanophore is the same for the whole word. 
+
+Let's take a look at this 伊挹, in jyutcitzi it is . It may plausibly be paired with 女 (if thou art sexist) 忄 (if thou doth think to flirt is with the heart), and 言 (if thou art a poet), 扌 (if thou art handsy), and 色 (if thou art a pervert), 氵(if the flirtation has already squirted, or thou art cantonese and thinks flirting involves spending a lot of money).
+
+%  draw a pnetagramic structural chemical formulae where 
+%  is attached with 女  忄 言 扌  色 and 
+%  and is attached with 女  忄 言 扌  色 
+%  do not delete these comments
+
+\setchemfig{atom sep=3em}
+\definesubmol{\jijapPenta}{%
+  (-[:90]{\hz{女}})%
+  (-[:162]{\hz{忄}})%
+  (-[:234]{\hz{言}})%
+  (-[:306]{\hz{扌}})%
+  (-[:18]{\hz{色}})%
+}
+
+\begin{center}
+\chemfig{
+  {\jz{}}!{\jijapPenta}
+  -[:0,2.8]
+  {\jz{}}!{\jijapPenta}
+}
+\end{center}
+
+In a sense you can factorize them?
+
+\begin{center}
+\chemfig{
+  {(\jz{}-\jz{})}!{\jijapPenta}
+}
+\end{center}
+
+
+\setchemfig{atom sep=3em}
+\definesubmol{\gigatHexa}{%
+  (-[:90]{\hz{齒}})%
+  (-[:150]{\hz{忄}})%
+  (-[:210]{\hz{言}})%
+  (-[:270]{\hz{色}})%
+  (-[:330]{\hz{惡}})%
+  (-[:30]{\hz{甘}})%
+}
+
+\begin{center}
+\chemfig{
+  {\jz{}}!{\gigatHexa}
+  -[:0,2.8]
+  {\jz{}}!{\gigatHexa}
+}
+\end{center}
+
+\begin{center}
+\chemfig{
+  {(\jz{}-\jz{})}!{\gigatHexa}
+}
+\end{center}
+
+% \subsection{Sample structural formulae}
+
+% A few chemical structures, for later comparison with glyphic composition:
+
+% \begin{center}
+% \begin{tabular}{cc}
+% Ethanol & Acetic acid \\
+% \chemfig{CH_3-CH_2-OH} & \chemfig{CH_3-C(=O)-OH} \\[2em]
+% Acetone & Isopropanol \\
+% \chemfig{CH_3-C(=O)-CH_3} & \chemfig{CH_3-CH(-[2]OH)-CH_3} \\[2em]
+% Benzene & Phenol \\
+% \chemfig{*6(-=-=-=)} & \chemfig{*6(-=-(-OH)=-=)} \\[2em]
+% \multicolumn{2}{c}{Aspirin} \\
+% \multicolumn{2}{c}{\chemfig{*6(-=-(-O-C(=O)-CH_3)=(-COOH)-=)}}
+% \end{tabular}
+% \end{center}
+
+% And a simple oxidation scheme:
+
+% \begin{center}
+% \schemestart
+% \chemfig{CH_3-CH_2-OH}
+% \arrow{->[$\mathrm{Cr_2O_7^{2-}}$][$\mathrm{H^+}$]}
+% \chemfig{CH_3-C(=O)-H}
+% \schemestop
+% \end{center}
+
+% % do not delete.
+% % 言- 女，忄 - 
+
+
+% \begin{center}
+%     \chemfig{
+%     {\hz{言}}(-[2]{\jz{女}\hz{忄}})({\jz{忄}}{\hz{言}})
+%     -{\jz{忄}{\hz{說}}}
+%     -{\jz{忄}{\hz{話}}}
+%     -{\jz{忄}{\hz{話}}}
+%     }
+% \end{center}
+
+
+% \begin{center}
+%     \chemfig{
+%     H-{\jz{}}(-[2]H)(-[6]O-H)
+%     -{\jz{}}(=[:90]O)
+%     -{\jz{}}(-[2]H)(-[6]O-H)
+%     -{\jz{}}(-[2]O-H)(-[6]H)
+%     -{\jz{}}(-[2]H)(-[6]O-H)
+%     -{\jz{}}(-[2]H)(-[6]H)
+%     -O-H
+%     }
+% \end{center}
+
+
+
+
+
+
+% \begin{center}
+% \chemfig{
+% {\hz{天}}
+% (-[2]{\jz{你的𠄡文字符}})
+% (-[4]{\hz{地}})
+% (-[6]{\hz{人}})
+% -{\hz{香港}}
+% (=[2]{\jz{另一個字}})
+% -{\hz{粵}}
+% }
+% \end{center}
+
