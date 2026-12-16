@@ -1,0 +1,1983 @@
+\section{The Chinese characters}
+
+% The point of this chapter is to highlight some of the pre-formalised logical patterns that seem to exist in the Chinese characters.
+
+Generation after generation of philosophers, upon just seeing the Chinese characters, developed the intuition that the Chinese characters are some kind of algebra of thought. While they puzzle over how Egyptian hieroglyphs, which are clearly just pictures, may be used to compose written language, they seem to lack no confidence in assuming that Chinese characters directly articulate thought by composing it with constituents.
+
+The dogma they have entertained is that, unlike European written language, where words are spelled out and it is the sentence composed of the words that carries the meaning and the mental picture, Chinese characters directly compose the meaning and the mental picture. This dogma is perhaps responsible for some of their semantically loaded translations. Westerners have long translated 邊旁 as ``radicals'', as if the constituent components of a character were the solutions of an algebraic equation.
+
+What this suggests to us is that the Chinese characters, through  many many generations of evolution, modification, and reiteratpation through use, might have acquired a form of sendimentation, which could be formalized. It might be a lgoic, a formal language, an algebra - I don't know, but there's something that can be formalized, because there are patterns. Where there are patterns, they can be regimented and buttressed to become rules, which can generate structures. This is akin to building an idealised Chinese character system, where all the weird edge cases and exceptions are either eliminated by proscription, or subsumed as special cases. 
+
+Let us call this resultant system a Siumatgwoon. A siumatgwoon, is a set of idealised Chinese characters. Let us call these idealised Chinese cahracters sinoglyphs. 
+
+So how can we begin to extract or build these sinoglyphs, and decide on the rules that define them in a siumatgwoon? Well, the first step is probably to take a look at how the Chinese character system works - so we can identify the main patterns of combination. 
+
+\section{How does the Chinese character system work?}
+Chinese characters may be single-body or complex-body, loosely speaking. A simpple Chinese character might also be described as simple - in that it has no coomponents. One may also want to call them atomic. They are indivisble. In Chinese terminology, they may be called 獨體字 (single-body characters). Complex characters may be called 合體字 (composite-body characters).  Here are some examples 
+    \begin{itemize}
+    \item single-body : \ruby{日}{sun}, \ruby{月}{moon}, \ruby{水}{water},   木，女，田，力人，水，
+    \item complex-body: 明，海，林，男，媽
+    \end{itemize}   
+
+Although orthographically, all complex-body characters are composed of single-body characters, they are not all composed in the same manner. There are two kinds of complex-body characters:  會意字 (semantic compounds) and 形聲字 (phono-semantic compounds). Here are some examples 
+    \begin{itemize}
+        \item semantic compounds: 明，林,男, 
+    \item phono-semantic compounds: 海，河，江，鐵，銀，銅
+    
+    \end{itemize}
+
+\section{Semantic compounds 會意字}
+Semantic compounds are easy to understand. They are simply compounds of their constituents. The reader is invited to associate the implied concept by the compound with the constitudents. For example, 明 bright is composed of 日 sun and 月 moon. 林 forest is composed of 木 tree and another 木 tree. 男 man is composed of 人 man and 田 field. 
+
+In Chinese characters, there is no hard set rule that semantic compounds must have no more than two constituents. Some of them hvae three constituents. And some, through clever customary interpretations, can be argued to have more than 6. Some examples 
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccl}
+\toprule
+Constituents & Character & Decomposition \\
+\midrule
+2 & 林 & 木、木 \\
+2 & 休 & 人、木 \\
+2 & 好 & 女、子 \\
+\midrule
+3 & 森 & 木、木、木 \\
+3 & 品 & 口、口、口 \\
+3 & 晶 & 日、日、日 \\
+3 & 磊 & 石、石、石 \\
+\midrule
+4 & 㗊 & 口、口、口、口 \\
+4 & 燚 & 火、火、火、火 \\
+4 & 𠈌 & 人、人、人、人 \\
+4 & 蠱 & 虫、虫、虫、皿 \\
+\midrule
+5 & 器 & 口、口、口、口、犬 \\
+5 & 囂 & 口、口、口、口、頁 \\
+5 & 嚚 & 口、口、口、口、臣 \\
+\midrule
+6 & 𣡕 & 木、木、木、木、木、木 \\
+6 & 聽 & 耳、王、十、目、一、心 \\
+\midrule
+7 & 𡓿 & 口、口、口、口、口、口、土 \\
+7 & 靈 & 雨、口、口、口、工、人、人 \\
+\midrule
+8 & 𣡽 & 木、木、木、木、木、木、木、木 \\
+8 & 䨻 & 雨、田、雨、田、雨、田、雨、田 \\
+\bottomrule
+\end{tabular}
+\caption{Semantic compounds with from two to eight constituents.}
+\label{tab:constituent-count}
+\end{table}
+
+But it would be misleading to simply write $\text{聽} = \text{耳}*\text{王}*\text{十}*\text{目}*\text{一}*\text{心}$. Written like so, it is very inviting to read the $*$ as multiplication, just as in familiar arithmetic. Why? Because \ruby{聽}{listen} is not just a mixture of \ruby{耳}{ear}, \ruby{王}{king}, \ruby{十}{ten}, \ruby{目}{eye}, \ruby{一}{one}, and \ruby{心}{heart}. As I was taught, to \ruby{聽}{listen} is to treat the speaker as a \ruby{王}{king} with your \ruby{耳}{ear}, and to attend to what he is saying with \ruby{十}{ten} \ruby{目}{eyes} and \ruby{一}{one} \ruby{心}{heart}. Here, it might be reasonable to argue that \ruby{耳}{ear},  \ruby{十}{ten} \ruby{目}{eyes}, and \ruby{一}{one} \ruby{心}{heart} might be exchanged in terms of order. 
+
+There is a structure here. The \ruby{十}{ten} sticks with the \ruby{目}{eyes}, and the \ruby{一}{one} sticks with the \ruby{心}{heart}. Those three pieces close on one another, and only then does the whole combine with \ruby{王}{king}:
+\[
+  \bigl(\text{耳}-(\text{十}-\text{目})-(\text{一}-\text{心})\bigr)-\text{王} = \text{聽}.
+\]
+\noindent\begin{minipage}{\textwidth}
+To abuse some chemical formulae notation, we might want to write this as
+\begin{center}
+\sbox0{%
+  \begin{tikzpicture}[every node/.style={inner sep=0.5pt}]
+    \node (shi) at (0,1.35em) {\hz{十}};
+    \node (mu) at (0,0) {\hz{目}};
+    \draw (shi) -- (mu);
+    \draw ([shift={(-1.5pt,1.5pt)}]shi.north west) -- ([shift={(-4.5pt,1.5pt)}]shi.north west)
+          -- ([shift={(-4.5pt,-1.5pt)}]mu.south west) -- ([shift={(-1.5pt,-1.5pt)}]mu.south west);
+    \draw ([shift={(1.5pt,1.5pt)}]shi.north east) -- ([shift={(4.5pt,1.5pt)}]shi.north east)
+          -- ([shift={(4.5pt,-1.5pt)}]mu.south east) -- ([shift={(1.5pt,-1.5pt)}]mu.south east);
+  \end{tikzpicture}%
+}%
+\sbox2{%
+  \begin{tikzpicture}[every node/.style={inner sep=0.5pt}]
+    \node (yi) at (0,0) {\hz{一}};
+    \node (xin) at (1.45em,0) {\hz{心}};
+    \draw (yi) -- (xin);
+    \draw ([shift={(-1.5pt,1.5pt)}]yi.north west) -- ([shift={(-4.5pt,1.5pt)}]yi.north west)
+          -- ([shift={(-4.5pt,-1.5pt)}]yi.south west) -- ([shift={(-1.5pt,-1.5pt)}]yi.south west);
+    \draw ([shift={(1.5pt,1.5pt)}]xin.north east) -- ([shift={(4.5pt,1.5pt)}]xin.north east)
+          -- ([shift={(4.5pt,-1.5pt)}]xin.south east) -- ([shift={(1.5pt,-1.5pt)}]xin.south east);
+  \end{tikzpicture}%
+}%
+\begin{tikzpicture}[baseline=(m.base)]
+  \node[inner sep=9pt] (m) {%
+    \chemfig[atom sep=4.4em,bond offset=0.42em]{*3({\rule[-0.18em]{0pt}{1.25em}\hspace{0.28em}\hz{耳}\hspace{0.28em}}-{\usebox0}-{\usebox2}-)}%
+  };
+  \draw ([xshift=-2pt]m.north west) -- ([shift={(-6pt,0)}]m.north west)
+        -- ([shift={(-6pt,0)}]m.south west) -- ([xshift=-2pt]m.south west);
+  \draw ([xshift=2pt]m.north east) -- ([shift={(6pt,0)}]m.north east)
+        -- ([shift={(6pt,0)}]m.south east) -- ([xshift=2pt]m.south east);
+  \draw ([xshift=6pt]m.east) -- ++(14pt,0) node[right,inner sep=3pt] {\hz{王}};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+We can therefore see why writing $\text{聽} = \text{耳}*\text{王}*\text{十}*\text{目}*\text{一}*\text{心}$ is misleading. The $*$ invites us to think that composition is commutative, that \ruby{十}{ten}\ruby{目}{eye} is equal to \ruby{目}{eye}\ruby{十}{ten}, or that it is associative, that $\text{耳}*(\text{十目})$ is equal to $(\text{十目})*\text{耳}$. It does not seem wise to admit either as an axiom of our idealised sinoglyph. It does not seem that the siumatgwoon should be governed by such relaxed axioms.
+
+
+
+From this little investigation, it seems natural that our idealised Chinese characters, the sinoglyphs, should admit semantic compounds composed of any number of constituents - as long as the number of constituents is finite. Maybe one day we can even relax this and allow for infinite constituents. But for now, let's stick to finite constituents.
+
+Why shouldn't i have something of this structure?
+
+\begin{center}
+\chemfig[atom sep=2.6em, bond offset=0.4em]{
+  {\hz{人}}
+  (-[:90]{\hz{艹}})
+  (-[:0]{\hz{攵}})
+  (-[:180]{\hz{辶}})
+  (-[:270]{\hz{㣺}})
+}
+\end{center}
+
+Or even something of this structure
+
+\begin{center}
+\chemfig[atom sep=2.7em, bond offset=0.4em]{
+  {\hz{人}}
+  (-[:90]{x_1})
+  (-[:45]{x_2})
+  (-[:0]{x_3})
+  (-[:315]{x_4})
+  (-[:270]{x_5})
+  (-[:225]{x_6})
+  (-[:180]{x_7})
+  (-[:135]{x_8})
+}
+\end{center}
+
+Or even 
+\begin{center}
+    \chemfig[atom sep=4em, bond offset=0.4em]{
+        {\hz{人}}
+        (-[:90]{x_1})
+        (-[:30]{x_2})
+        (-[:335]{x_3})
+        (-[:285]{x_4})
+        (-[:240]{x_5})
+        (-[:200]{x_6})
+        (-[:165]{x_7})
+        (-[:138]{x_8})
+        (-[:120]{x_9})
+        (-[:110]{\cdots})
+        (-[:100]{x_n})
+    }
+    \end{center}
+We write $a|b_{會意}$ to mean that a is a compound ideograph constituent of b. 
+We write $a|b_{形聲}$ to mean that a is a compound ideograph constituent of b. 
+And we write $a|b$ to mean $a|b_{會意}$ or $a|b_{形聲}$.
+\section{Phono-semantic compounds}
+
+Phono-semantic compounds are different. They have a semantic component, and a phonetic component. The semantic component suggests what the concept is about, related to, or associated with. The phonetic component is purely a sound sign that tells you how the character is roughly pronounced. In othe words, the sound component is just a name, or just an index. 
+
+Let's take the classic example of 江河, specifically 河. The Chinese character 河 is a 形聲字.
+$$\text{河}$$
+It is composed of 氵(water) and 可 (ho). Ho is just a name. You might as well write it like this $$\text{氵}_{\text{可}}$$. But the sound is immaterial, it's just an index. It might as well be $a,b,c$
+
+$$\text{氵}_{a},\text{氵}_b,\text{氵}_c$$
+But the important thing is that picks something out. It picks out from the set of all objects that are constituted by water the thing that is "river". You might as very well write it as $$\text{氵}_{river}$$.
+
+The Chinese way of writing "river" is not different from writing it as "氵river". It says that "river" belongs to the class of things that are constituted of "氵"(water); it says "river" is a "氵" thing; it says "river" belongs to the set, the class, the category of "氵" things; but most importantly, it says: I don't know how "river" is composed, but I do know it is constituted of "氵". So there's something beyond water that makes a river - but I don't know what all the stuff that composes a river is, or hanc marginis exiguitas non caperet.
+
+Well, it contains $\text{木}$, because $\text{木}$ is cannot be further decomposed. But we also have the other trees, 松，柏，柳，桃，梅, so we can say
+
+$$\text{木}_{\text{公}},\text{木}_{\text{白}},\text{木}_{\text{卯}},\text{木}_{\text{兆}},\text{木}_{\text{每}},  \text{木} \in \langle \text{木} \rangle$$
+
+But note that $\text{林}, \text{森},  \text{焚} \not\in \langle \text{木} \rangle$
+
+
+Does the head of a 系 have to be an atomic element? No, not at all! In fact, the head of a 系 could itself be an elemental like 河, or a proper compound like 雲. Consider the siumatgwoon $S = \{\text{雨}, \text{云}, \text{雲}, \text{霒}, \text{霕}, \text{霴}, \text{靉}\}$. In this set clearly the atoms are $\{\text{雨}, \text{云}\}$, but the elementals are $\{\text{雨}, \text{云}, \text{霒}, \text{霕}, \text{霴}, \text{靉}\}$. So $\{\text{霒}, \text{霕}, \text{霴}, \text{靉}\}$ are all in $\langle \text{雨} \rangle$ and in $\langle \text{云} \rangle$ and also in $\langle \text{雲} \rangle$.
+
+But there's no reason why elementals, 形聲字, themselves, cannot be the head of a 系. Why shouldn't there be say an object $x=\text{河}_{a}$ or $river_{a}$ that we know is a kind of river, but we don't know what all the other constituents are to make it more than just a "typical" river? I mean, it's pretty obvious that The Thames, La Seine, The Hudson, The Jyugong, are all rivers, i.e.:
+$$\text{河} | Thames, Seine, Hudson, \text{珠江}$$
+
+Which is to say
+$$\text{河} |  \text{河}_{Thames},\text{河}_{Seine},\text{河}_{Hudson},\text{河}_{\text{珠江}} $$
+but we can't write down all the other constituents that make them more than just a river, and not how they differ from each other either. So,
+i.e.:
+$$\text{河}_{Thames},\text{河}_{Seine},\text{河}_{Hudson},\text{河}_{\text{珠江}} \in \langle \text{河} \rangle$$
+
+
+
+\begin{itemize}
+\item $a\not|b$ iff $a|b = \text{false}$
+\end{itemize}
+
+The above 4 axioms are the core axioms of a Siumatgwoon. There are quite a lot of ways in which you can think about what they are. You can think of them as sure foundations you can rest upon and then launch to explore the space, or you can think of them as a set of definitions that define the metaphysics of an object, in this case a mathematical object. But all mathematical objects are metaphysical objects (though we don't know if all metaphysical objects are mathematical objects - I'd wager not - the first go-to reason one might want to appeal to is Godel's Incompleteness Theorem - I think that's the right direction but Godel won't give us the direct proof to support this intuition - it is likely going to be something beyond mathematical language. Indeed, I think there are metaphysical objects that can be described by natural language, but not mathematical language. But I digress). We can further define other types of Siumatgwoons with further axioms. A taxonomy would then emerge, defined by various properties captured by the additional axioms.
+
+But to capture the logic inside the Sinoglyphs, which is where we are starting - and we are starting there because we believe there's an interesting logic that evolved in there - just like interesting creatures and biosphere usually evolve in isolated and unique environments. To specify certain more restrictive structures, we will now introduce some more axioms, that makes a siumatgwoon simple. They are "simple" because they conform to our mereological intuitions, of both the Sinoglyphs and of the world.
+
+Composition does not swear allegiance to associativity, so a string $y_1*y_2*\cdots*y_n$ does not yet name a decomposition. What names one is a bracketing: a tree.
+
+\begin{definition}[Decomposition]\label{def:decomposition}
+A decomposition of an object $x\in S$ is a finite binary tree, with leaves labelled by elements of $S$, such that the tree evaluates to $x$. A single leaf labelled $x$ evaluates to $x$. A tree whose two immediate subtrees evaluate to $a$ and to $b$ evaluates to $x$ when $a*b$ exists and $a*b=x$. The length of a decomposition is the number of its leaves. The factors of a decomposition are the labels of its leaves.
+\end{definition}
+
+The one-leaf tree is the trivial decomposition of $x$. Everything else is non-trivial. Since $*$ need not be associative, $a*(b*c)$ and $(a*b)*c$ are different decompositions whenever both products exist, and they may evaluate to different objects.
+
+A leaf is a tip of the tree: a node with nothing under it. The object being decomposed sits at the root, and each composition is a split into two branches. The factors are the tips, and the length is the number of tips. Here is $\text{盟}=\text{明}*\text{皿}$, and $\text{明}$ itself is $\text{日}*\text{月}$. Leaves are circled.
+
+\begin{center}
+\tikzset{
+  dectree/.style={
+    grow=down,
+    level distance=8mm,
+    level 1/.style={sibling distance=14mm},
+    level 2/.style={sibling distance=11mm},
+    every node/.style={inner sep=1pt},
+    leaf/.style={circle, draw, inner sep=0.5pt, minimum size=1.55em},
+    edge from parent/.style={draw}
+  }
+}
+\begin{tabular}{c@{\hspace{1.6em}}c@{\hspace{1.6em}}c@{\hspace{1.6em}}c}
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node[leaf] {盟};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {盟}
+    child {node[leaf] {明}}
+    child {node[leaf] {皿}};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {明}
+    child {node[leaf] {日}}
+    child {node[leaf] {月}};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {盟}
+    child {node {明}
+      child {node[leaf] {日}}
+      child {node[leaf] {月}}}
+    child {node[leaf] {皿}};
+\end{tikzpicture}
+\\[0.8em]
+\makecell{trivial\\ length $1$}
+&
+\makecell{$\text{盟}=\text{明}*\text{皿}$\\ length $2$}
+&
+\makecell{the tree grafted\\ in place of $\text{明}$}
+&
+\makecell{after grafting\\ length $2+2-1=3$}
+\end{tabular}
+\end{center}
+
+In the second tree $\text{明}$ is a leaf, even though $\text{明}$ can itself be split. Grafting is the decision to split it: lift out that circled $\text{明}$ and put the third tree there instead. The root is still $\text{盟}$. One tip was removed and two were put in, so the length rises by one. The leaves of the result are $\text{日}$, $\text{月}$, and $\text{皿}$. $\text{日}$ constitutes $\text{盟}$ by walking up the branches, even though $\text{日}$ is not a child of the root.
+
+\begin{lemma}[Factors constitute]\label{lem:factors-constitute}
+Every factor of a decomposition of $x$ constitutes $x$.
+\end{lemma}
+\begin{proof}
+Induction on the tree. A one-leaf tree has factor $x$, and $x|x$. Otherwise $x=a*b$, and any factor lies in the decomposition of $a$ or in the decomposition of $b$. Say it lies in $a$. By induction it constitutes $a$, and $a|x$ by Axiom \ref{ax:comp-const}, so it constitutes $x$ by transitivity.
+\end{proof}
+
+\begin{lemma}[Grafting]\label{lem:grafting}
+Let $T$ be a decomposition of $x$, with a leaf labelled $v$, and let $T'$ be a decomposition of $v$. Replacing that leaf by $T'$ yields a decomposition of $x$. Its length is the length of $T$ plus the length of $T'$, minus one.
+\end{lemma}
+\begin{proof}
+The subtree that evaluated to $v$ still evaluates to $v$, so the whole tree still evaluates to $x$. The leaf count changes by the leaf count of $T'$ minus the one leaf removed.
+\end{proof}
+
+\begin{definition}[Simple Siumatgwoon]\label{def:simple}
+A Simple Siumatgwoon $S$ is a siumatgwoon where:
+\begin{axiom}[Antisymmetry]\label{ax:antisymmetry}
+    For all $a,b\in S$, if $a|b$ and $b|a$ then $a=b$.
+\end{axiom}
+\begin{axiom}[Finite composition]\label{ax:finite_composition}
+    Every object is finitely composed. For any $x\in S$, the lengths of the decompositions of $x$ are bounded.
+    In other words, there is no object that is composed of infinitely many objects.
+\end{axiom}
+
+\begin{axiom}[Finite Constitution]\label{ax:finite_constitution}
+For any $x \in S$, there are only finitely many objects $y_1, y_2, \ldots, y_n \in S$ such that $y_1, y_2, \ldots, y_n | x$.
+\end{axiom}
+
+\begin{axiom}[Unique Decomposition]\label{ax:unique-decomposition}
+    For any $x\in S$, there is a unique decomposition of maximal length. We write it $\Delta(x)$. We can speak of a longest decomposition because Axiom \ref{ax:finite_composition} bounds the lengths, and the lengths are positive integers, so a greatest one exists.
+\end{axiom}
+\end{definition}
+
+Axiom \ref{ax:antisymmetry} antisymmetry says no two distinct objects constitute each other. It rules out circular identity via mutual constitution. So you can't have chains like atoms|humans|universe|atoms - no embedded universes in atoms like in \ruby{手塚 治虫}{おさむ　てずか}'s 《\ruby{火の鳥}{ひのとり}》
+
+Axiom \ref{ax:finite_composition} finite composition is a cardinality constraint on the composition operator $*$. Antisymmetry is a constraint on the constitution relation $|$. There's no logical connection between a limit on the number of components in a composition and antisymmetry.
+
+Note that antisymmetry says nothing about how many objects compose another—only about how $|$ relates distinct objects. You could easily construct a model where antisymmetry holds, but some elements are infinitely composed (e.g., think of $x = a_1 * a_2 * a_3 * \cdots$ in a naïvely defined algebra).
+
+One should also note that Axiom \ref{ax:antisymmetry} antisymmetry also rules out the possibility of a simple siumatgwoon modeling objects that obey sentences like "man is a part of nature, and nature is a part of man" or "the Tao is part of everything, and everything is part of the Tao" - as clearly the philosophies or metaphysics of those two utterances do not admit that just because $\text{man} | \text{nature}$ and $\text{nature} | \text{man}$, then $\text{man} = \text{nature}$, or that $\text{Tao} | \text{everything}$ and $\text{everything} | \text{Tao}$, then $\text{Tao} = \text{everything}$. It should seem that siumatgwoons where this axiom is relaxed have promising potential in being applied in metaphysical or philosophical or mystical discussions about consciousness, the self, and the universe - an evident example above. Or as another example, consider this question, what's the relationship between consciousness, ego, self, intelligence? Is intelligence necessarily constitutive of consciousness? Is consciousness necessarily constitutive of intelligence? Both seem plausible, but it doesn't seem intelligence is consciousness? $\text{consciousness} | \text{intelligence}$ and $\text{intelligence} | \text{consciousness}$ but $\text{consciousness} \neq \text{intelligence}$?.
+
+Axiom \ref{ax:finite_constitution}, finite constitution, is a cardinality constraint on the constitution relation $|$. The point of both \ref{ax:finite_composition} and \ref{ax:finite_constitution} is to ground us in the world of finite compositions and finite constitutions.
+
+It says you cannot make a superobject by composing infinitely many objects - composition is finite. Obviously, one can eventually relax this and figure out how things will look. Those sensitive to theological arguments might already detect that finite composition precludes the existence of 㕦 in a Siumatgwoon so defined. If God is infinite in the sense it has infinitely many attributes, then it is not possible to model God in a simple siumatgwoon. However, it seems perfectly intuitive to argue that all things have infinitely many attributes, so nothing can actually be modeled by a simple siumatgwoon. Perhaps a fruitful way to then model these objects of infinite attributes, is not to relax the axiom, but to consider a sequence of simple siumatgwoons $\text{兆}_0,\text{兆}_1, \text{兆}_2, \text{兆}_3, \ldots$, that somehow converge, where the limiting object is indeed an object of infinite attributes. Obviously, to define some kind of limiting mechanism or concept of converge, you'd need to have some concept of open sets, or stronger still, a metric. Let's not get into that.
+
+% Suppose we want to model the Thames, $\text{河}_{\text{Thames}}$, and in $\text{兆}_0$, we have
+% $$\text{兆}_0 = \{\text{河}, \text{河}_{\text{Thames}}\}$$
+% $$\text{兆}_1 = \{\text{河}, \text{河}_{\text{Thames}}\}$$
+% In $\text{兆}_0$
+
+It will be very interesting to see what kind of objects will be yielded if we relax these two axioms - to infinite compositions and infinite constitutions. How will they look like?
+
+Well, if we relax \ref{ax:finite_constitution}, one can have a siumatgwoon $S$ where everything can be infinitely decomposed. So there are no atoms - everything can be cut smaller and smaller and smaller - without end.
+
+This is also a cardinality restriction—this time on the domain of constitutors of any object. Antisymmetry only constrains symmetric pairs in $|$, not how many $y$'s can point to $x$.
+
+A model could satisfy antisymmetry yet have an object $x$ with infinitely many distinct constituents $y_i$ such that $y_i|x$, without any pair $y_i, y_j$ satisfying $y_i|y_j \wedge y_j|y_i$.
+
+The uniqueness decomposition axiom, axiom \ref{ax:unique-decomposition}, is a uniqueness constraint on the decomposition of an object into its constituents. It says that the longest decomposition of an object is unique. It says that nothing can be made up of two sets of objects. If you have two different sets of components, then it's not possible to make the same thing. It says: among all decompositions of $x$, there is a unique one of maximal length (i.e. atomic resolution). This requires some structural property of $*$, perhaps associativity or atomic irreducibility.
+
+Antisymmetry doesn't regulate the structure of compositions—just the equality condition under mutual constitution. Even with antisymmetry, multiple maximal-length decompositions could exist, e.g., due to commutativity or ambiguity in decomposition paths, unless you restrict the structure of $*$.
+
+The simple axioms do pin down two things we will use constantly.
+
+\begin{lemma}[No self-factor]\label{lem:no-self-factor}
+In a simple siumatgwoon, no non-trivial decomposition of $x$ has a leaf labelled $x$.
+\end{lemma}
+\begin{proof}
+Suppose $T$ is a non-trivial decomposition of $x$ with a leaf labelled $x$. Graft $T$ into that leaf. Lemma \ref{lem:grafting} gives a decomposition of $x$ whose length is $\mathrm{length}(T)+\mathrm{length}(T)-1$, which is strictly larger, since $T$ has at least two leaves. Repeat. The lengths are unbounded, contradicting Axiom \ref{ax:finite_composition}.
+\end{proof}
+
+The forbidden pattern, drawn small. Suppose a non-trivial tree of $x$ has a tip labelled $x$ itself. Grafting that same tree into the tip grows a longer tree with the same root, and the tip labelled $x$ is still there, so the move can be repeated. This is not a character. It is the shape the axiom refuses.
+
+\begin{center}
+\tikzset{
+  dectree/.style={
+    grow=down,
+    level distance=8mm,
+    level 1/.style={sibling distance=12mm},
+    level 2/.style={sibling distance=9mm},
+    level 3/.style={sibling distance=8mm},
+    every node/.style={inner sep=1pt},
+    leaf/.style={circle, draw, inner sep=0.5pt, minimum size=1.35em},
+    edge from parent/.style={draw}
+  }
+}
+\begin{tabular}{c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c}
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {$x$}
+    child {node[leaf] {$x$}}
+    child {node[leaf] {$a$}};
+\end{tikzpicture}
+& $\longrightarrow$ &
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {$x$}
+    child {node {$x$}
+      child {node[leaf] {$x$}}
+      child {node[leaf] {$a$}}}
+    child {node[leaf] {$a$}};
+\end{tikzpicture}
+& $\longrightarrow$ &
+\begin{tikzpicture}[dectree, baseline=(current bounding box.center)]
+  \node {$x$}
+    child {node {$x$}
+      child {node {$x$}
+        child {node[leaf] {$x$}}
+        child {node[leaf] {$a$}}}
+      child {node[leaf] {$a$}}}
+    child {node[leaf] {$a$}};
+\end{tikzpicture}
+\\[0.5em]
+length $2$ & & length $3$ & & length $4$
+\end{tabular}
+\end{center}
+
+Write $a\sqsubset b$ to mean $a|b$ and $a\neq b$. Write $\mathrm{Down}(x)=\{y\in S:y|x\}$.
+
+\begin{lemma}[Strict constitution]\label{lem:strict-order}
+In a simple siumatgwoon, $\sqsubset$ is a strict partial order. It is well-founded, and $\mathrm{Down}(x)$ is finite for every $x$.
+\end{lemma}
+\begin{proof}
+Irreflexivity is the clause $a\neq b$. If $a\sqsubset b$ and $b\sqsubset c$, then $a|c$ by transitivity. Were $a=c$, we would have $a|b$ and $b|a$, hence $a=b$ by antisymmetry, contradicting $a\sqsubset b$. So $a\sqsubset c$.
+
+$\mathrm{Down}(x)$ is finite by Axiom \ref{ax:finite_constitution}. An infinite descending chain $\cdots\sqsubset a_2\sqsubset a_1\sqsubset x$ would put infinitely many distinct constituents under $x$, since each $a_i|x$ by transitivity. So every non-empty subset of $\mathrm{Down}(x)$ has a $\sqsubset$-minimal element.
+\end{proof}
+
+These are some really weird objects indeed. But they are definitely not anything like the Sinoglyphs - at least not right now.
+
+Does the size of the infinity make things even more interesting? Careful now, we are trying to do what Leibniz didn't do, not to roleplay Cantor.
+
+Before we discuss some further definitions, of Elementals, Generators, Atomics, let us remark some patterns we see in the Sinoglyphs.
+
+The first thing to remark is that Westerners have translated the 邊旁 into "radicals" - as if they're solutions to a quadratic equation, which means then they thought the whole sinoglyph itself is like an equation to be solved.
+
+If we take these radicals, that compose a sinoglyph, we'd say that they are the elementals of the sinoglyph.
+
+The way I came up with the set of definitions for atomics, elementals, generators - was to model the Sinoglyph writing system. Oftentimes, in the Sinoglyph system, as it appears to us, all three sets are the same.
+
+But if we consider a possible extension to the Chinese Character writing system, and simply consider the idealised and fully evolutionarily searched space of possible evolutionary trajectories of the Chinese character writing system, we can arrive at an idealised symbol combination system - that's the Sinoglyph. That Sinoglyph symbol manipulation system, has a structure. And that structure is its Siumatgwoon. And we are now trying to model that structure with some axioms.
+
+Atomics are basically 獨體字. They stand alone. They cannot be decomposed, and nothing constitutes them besides themselves.
+
+Elementals are basically any sinoglyph that cannot be fully decomposed. Something else might constitute it, but its constituents can be composed to make the whole the elemental. There's something more in the elemental than just whatever constituting. An elemental might have many many constituents, but the elemental is somehow larger than the composition of its parts. This can be called emergence.
+
+But not all elementals exhibit emergence. Because all atomics are elementals. Since atomics are constituted by themselves, and the atomic needs nothing to be composed with to be itself, atomics are elementals with no emergence.
+
+The elementals largely correspond to the kind of compound sinoglyphs 合體字 that are called phonosemanophores - 形聲字。
+
+Now let's think about how a 形聲字 works. Let's take the classic example of 江河, specifically 河. The Chinese character 河 is a 形聲字.
+$$\text{河}$$
+It is composed of 氵(water) and 可 (ho). Ho is just a name. You might as well write it like this $$\text{氵}_{\text{可}}$$. But the sound is immaterial, it's just an index. It might as well be $a,b,c$
+
+$$\text{氵}_{a},\text{氵}_b,\text{氵}_c$$
+But the important thing is that picks something out. It picks out from the set of all objects that are constituted by water the thing that is "river". You might as very well write it as $$\text{氵}_{river}$$.
+
+The Chinese way of writing "river" is not different from writing it as "氵river". It says that "river" belongs to the class of things that are constituted of "氵"(water); it says "river" is a "氵" thing; it says "river" belongs to the set, the class, the category of "氵" things; but most importantly, it says: I don't know how "river" is composed, but I do know it is constituted of "氵". So there's something beyond water that makes a river - but I don't know what all the stuff that composes a river is, or hanc marginis exiguitas non caperet.
+
+What this immediately suggests is a 系 system: a 金木水火土系. Elementals can belong to a 金系, a 木系, a 水系, a 火系, or a 土系. Each 系 contains, though it is not limited to, elementals constituted by the head of the 系. The head of a 土系 is 土. The head of a 金系 is 金. The head of a 木系 is 木. The head of a 水系 is 水. The head of a 火系 is 火.
+
+We want to capture this - the set of all objects exhibiting emergence from a certain "head". Let us call this set of head x the x-系.
+
+Two sets sit underneath that definition, and it is worth naming them before we use them.
+
+\begin{definition}[Up-set]\label{def:up}
+The up-set of $x$ is $\mathrm{Up}(x)=\{s\in S:x|s\}$.
+\end{definition}
+
+Say that $a$ is an immediate factor of $b$ when $a*c=b$ or $c*a=b$ for some $c$. Write $x\mathrel{|_0}s$ when $x$ is a factor of some decomposition of $s$, the trivial decomposition included, so that $x\mathrel{|_0}x$ always.
+
+\begin{definition}[Factor relation]\label{def:factor-relation}
+$x\mathrel{|_0}s$ if and only if $x$ labels a leaf of some decomposition of $s$. Write $\mathrm{Up}_0(x)=\{s\in S:x\mathrel{|_0}s\}$.
+\end{definition}
+
+\begin{lemma}[The factor relation is the factor preorder]\label{lem:factor-preorder}
+$\mathrel{|_0}$ is the reflexive-transitive closure of the immediate-factor relation, and $\mathrel{|_0}$ is contained in $|$.
+\end{lemma}
+\begin{proof}
+A leaf of a decomposition of $s$ is joined to the root by a chain of immediate factors, one per internal node, so $\mathrel{|_0}$ is contained in that reflexive-transitive closure. In the other direction, $x\mathrel{|_0}x$ by the one-leaf tree. If $a$ is an immediate factor of $b$, the two-leaf tree exhibits $a\mathrel{|_0}b$. If $x\mathrel{|_0}y$ and $y\mathrel{|_0}s$, graft the decomposition of $y$ into the leaf labelled $y$ in a decomposition of $s$. So $\mathrel{|_0}$ is already a preorder containing the immediate-factor relation, and it coincides with the closure.
+
+Every factor constitutes its object, by Lemma \ref{lem:factors-constitute}, so $x\mathrel{|_0}s$ implies $x|s$.
+\end{proof}
+
+\begin{definition}[系 (Hai) Elements]\label{def:hai-elements}
+    The set x-系, written as $\langle x \rangle$, is the set of objects that $x$ constitutes without $x$ being a factor of any non-trivial decomposition of them:
+    $$\langle x \rangle := \{ s\in S: x|s,\ \text{and no non-trivial decomposition of } s \text{ has a leaf labelled } x\}.$$
+    Under the tree reading, the old formula $s=x*y_1*\cdots*y_n$ means precisely that $x$ is a factor of some non-trivial decomposition of $s$.
+    \end{definition}
+
+A left-associated reading, $s=((x*y_1)*y_2)*\cdots$, only notices $x$ when $x$ is the leftmost leaf. A product $a*x$, with $x$ sitting on the right, would then fall into $\langle x\rangle$. That is the wrong admission. $\text{林}$ and $\text{森}$ are kept out of $\langle\text{木}\rangle$ because $\text{木}$ is a factor of them, and the same refusal has to apply whichever side $\text{木}$ sits on. The tree counts every leaf.
+
+    x-系 elements roughly correspond to the 形聲字 in Chinese characters - if you do not consider the phonetic component of a character to be full elements inside the Siumatgwoon but mere indices. In other words, one does not view 江、河、湖、海 as 水工、水可、水胡、水每 but as $\text{水}_\text{工}\text{、}\text{水}_\text{可}\text{、}\text{水}_\text{胡}\text{、}\text{水}_\text{每}$. In this sense, one can see there is no element $y \in S$ such that $\text{水}y=\text{水}_\text{工}=\text{江}$.
+
+
+ So what's in an x-系? Say, 木系, the set $\langle \text{木} \rangle$?
+
+Well, it contains $\text{木}$, because $\text{木}$ is cannot be further decomposed. But we also have the other trees, 松，柏，柳，桃，梅, so we can say
+
+$$\text{木}_{\text{公}},\text{木}_{\text{白}},\text{木}_{\text{卯}},\text{木}_{\text{兆}},\text{木}_{\text{每}},  \text{木} \in \langle \text{木} \rangle$$
+
+But note that $\text{林}, \text{森},  \text{焚} \not\in \langle \text{木} \rangle$
+
+Does the head of a 系 have to be an atomic element? No, not at all! In fact, the head of a 系 could itself be an elemental like 河, or a proper compound like 雲. Consider the siumatgwoon $S = \{\text{雨}, \text{云}, \text{雲}, \text{霒}, \text{霕}, \text{霴}, \text{靉}\}$. In this set clearly the atoms are $\{\text{雨}, \text{云}\}$, but the elementals are $\{\text{雨}, \text{云}, \text{霒}, \text{霕}, \text{霴}, \text{靉}\}$. So $\{\text{霒}, \text{霕}, \text{霴}, \text{靉}\}$ are all in $\langle \text{雨} \rangle$ and in $\langle \text{云} \rangle$ and also in $\langle \text{雲} \rangle$.
+
+But there's no reason why elementals, 形聲字, themselves, cannot be the head of a 系. Why shouldn't there be say an object $x=\text{河}_{a}$ or $river_{a}$ that we know is a kind of river, but we don't know what all the other constituents are to make it more than just a "typical" river? I mean, it's pretty obvious that The Thames, La Seine, The Hudson, The Jyugong, are all rivers, i.e.:
+$$\text{河} | Thames, Seine, Hudson, \text{珠江}$$
+
+Which is to say
+$$\text{河} |  \text{河}_{Thames},\text{河}_{Seine},\text{河}_{Hudson},\text{河}_{\text{珠江}} $$
+but we can't write down all the other constituents that make them more than just a river, and not how they differ from each other either. So,
+i.e.:
+$$\text{河}_{Thames},\text{河}_{Seine},\text{河}_{Hudson},\text{河}_{\text{珠江}} \in \langle \text{河} \rangle$$
+
+Let us now get some proper definitions.
+
+\begin{definition}[Atomics]\label{def:atomics}
+    An element $a \in S$ is atomic if for all $x\in S$, if $x|a$ implies $x=a$, i.e. $a$ is atomic iff only anything that constitutes $a$ is $a$ itself.
+\end{definition}
+
+\begin{definition}[Elementals]\label{def:elementals}
+    An element $e \in S$ is elemental if and only if for all $x_1, x_2, x_3, \ldots, x_n \in S$ where $x_1, x_2, x_3, \ldots, x_n | e$, we have cannot find a finite sequence drawn from $x_1, x_2, x_3,\ldots, x_n $ such that it composes $e$. In other words, an elemental has no non-trivial decomposition other than $e = e$.
+\end{definition}
+
+Equivalently, by Lemma \ref{lem:factors-constitute}, $e$ is elemental if and only if $e$ has no non-trivial decomposition. Every factor of a decomposition is a constituent, so a non-trivial decomposition is exactly a composition of constituents.
+
+Note that Siumatgwoons do not swear allegiance to commutativity or associativity. $a*b$ might not equal to $b*a$ and $a*(b*c)$ might not equal to $(a*b)*c$. Both sucrose and fructose have the same molecular formula of $\text{C}_6\text{H}_{12}\text{O}_6$, and so $\text{C}, \text{H}, \text{O} | sucrose, fructose$, but sucrose and fructose are not the same object. Listing the constituents of an object also does not specify how those individual constituents are themselves composed to form components that form the object, which means we don't actually know how many times $C, H, O$ appear in sucrose or fructose. The point of the definition of the elemental, is to say, no matter how you arrange the constituents, no matter how many times each of the constituents appear in a composition, you cannot compose the object from those constituents alone. Again, emergence is at play here.
+
+We quickly define the sets of atomics $A$ and the set of elementals $E$.
+
+\begin{definition}[Atomic Set]\label{def:atomic-set}
+    The set $S_A \subseteq S$ is called the atomic set of $S$. It is the set of all atomic elements inside $S$.
+\end{definition}
+
+\begin{definition}[Elemental Set]\label{def:elemental-set}
+    The set $S_E \subseteq S$ is called the elemental set of $S$. It is the set of all elemental elements inside $S$.
+\end{definition}
+
+\begin{lemma}[Atomics are Elementals in Simple Siumatgwoons]\label{def:atomics-are-elementals-in-simple-siumatgwoons}
+    All atomics are elementals in simple siumatgwoons. For all simple siumatgwoons $S$, $A \subseteq E$.
+\end{lemma}
+\begin{proof}
+    Let $a \in A$. Suppose $a$ is not elemental. Then $a$ has a non-trivial decomposition, and the two children of its root give $a=b*c$. By Axiom \ref{ax:comp-const}, $b|a$ and $c|a$, so atomicity forces $b=a$ and $c=a$. Thus $a=a*a$. The two-leaf tree is a decomposition of $a$. Graft it into one of its own leaves, and graft again: the lengths go $2,3,4,\ldots$, ad infinitum. This contradicts Axiom \ref{ax:finite_composition}. Therefore $a$ has no decomposition other than the one-leaf tree, and $a$ is elemental.
+\end{proof}
+
+\begin{lemma}[Atomics]\label{lem:atomic-decomposition-is-unique}
+    The decomposition of an atomic in a simple Siumatgwoon is unique. i.e. $a=a$ is the only decomposition of an atomic.
+\end{lemma}
+\begin{proof}
+    As proven above.
+\end{proof}
+
+\begin{definition}[Generators]\label{def:generators}
+    A set $G \subseteq S$ is a generator of $S$ if and only if every object $x \in S$ can be expressed as a composition (trivial or compound) of objects from $G$: every $x$ has a decomposition whose leaves all lie in $G$.
+\end{definition}
+
+\begin{theorem}[Generator sets exist in simple siumatgwoons]\label{thm:generator-sets-exist-in-simple-siumatgwoons}
+    In a simple siumatgwoon, there exists a non-empty subset $G_{S} \subseteq S$ such that every element $x \in S$ is a product of a finite sequence of elements from $G_S$, i.e., $x = g_1 * g_2 * \cdots * g_n$, where $g_1, \dots, g_n \in G_S$.
+\end{theorem}
+
+\begin{proof}
+    This is clearly true, because any object $x\in S$ is always a finite composition of itself. So we can just let $G_S = S$. In other words, the set of all objects in $S$ is a generator set of $S$.
+\end{proof}
+
+\begin{lemma}[Elementals are in every generator set]\label{lem:elementals-are-in-every-generator-set}
+    In a simple siumatgwoon, $E\subseteq G$ for any generator set $G$.
+\end{lemma}
+\begin{proof}
+    Since any generator set $G$ must generate all objects in $S$, the generator set $G$ must generate all elementals in $E$. But elementals have no non-trivial decompositions, so they are generated only by themselves. Therefore, to generate the elementals, the generator set $G$ must contain all elementals. Therefore $E\subseteq G$. This also means no generator set can be smaller than $E$.
+\end{proof}
+
+\begin{lemma}[All objects are either elementals or compounds]\label{lem:elementals-are-not-compounds}
+    For any $x\in S$, $x$ is either an elemental or a compound.
+\end{lemma}
+\begin{proof}
+    If $x$ is an elemental, then it is an elemental. If $x$ is not an elemental, then it has a non-trivial decomposition. Then it is a compound.
+\end{proof}
+
+\begin{lemma}[Compounds are composed by elementals]\label{lem:compounds-are-composed-by-elementals}
+    If an object $x\in S$ is a compound, then it is composed by elementals.
+\end{lemma}
+\begin{proof}
+    Work inside the finite set $\mathrm{Down}(x)$, and take a $\sqsubset$-minimal object $y\in\mathrm{Down}(x)$ that has no decomposition into elementals. Such a $y$ exists if $x$ itself has none. $y$ is not elemental, so some decomposition of $y$ is non-trivial, and the two children $b,c$ of its root satisfy $y=b*c$. By Lemma \ref{lem:no-self-factor} neither child is $y$, so $b\sqsubset y$ and $c\sqsubset y$. Both lie in $\mathrm{Down}(x)$, and minimality hands each of them a decomposition into elementals. Graft those two decompositions onto the root $b*c$. The result is a decomposition of $y$ into elementals, which is the contradiction.
+
+    The same minimality is what the descending chain was reaching for. If you refuse to stop, each compound you meet contributes a strictly smaller compound under it, $\cdots\sqsubset c_3\sqsubset c_2\sqsubset c_1$, all distinct constituents of $x$, and Axiom \ref{ax:finite_constitution} forbids the chain. Therefore every compound is composed of elementals.
+\end{proof}
+
+Note that in a non-simple siumatgwoon where compositions can go on definitely deep, you can always chop at some level, and whatever higher than the level chopped will yield a simple siumatgwoon - because that seems to be our universe.
+
+% \begin{theorem}[You must divide]\label{thm:the-emergence-set-of-a-set-is-a-subset-of-the-set}
+%     If $c$ is a compound of two elementals, i.e. $c=e_1 * e_2$, and $x|c$ and $x\neq c$, then $x|e_1$ or $x|e_2$.
+% \end{theorem}
+% \begin{proof}
+%    So $x|e_1*e_2$. Suppose $x$ constitutes neither $e_1$ nor $e_2$, i.e. $x\not|e_1$ and $x\not|e_2$.
+
+
+% \end{proof}
+
+Now we move to a stronger theorem.
+
+\begin{theorem}[The elementals are a generator set in simple siumatgwoons]\label{thm:elementals-are-a-generator-set-in-simple-siumatgwoons}
+    In a simple siumatgwoon, the set of elementals $E$ is a generator set of $S$.
+\end{theorem}
+
+\begin{proof}
+    We have proven $E\subseteq G$ for all generator sets $G$ in $S$. Now we need to prove that for any $x\in S$, $x = e_1 * e_2 * \cdots * e_n$ for some $e_1, \dots, e_n \in E$.
+
+    From \ref{lem:compounds-are-composed-by-elementals}, we know that any compound $x$ has a decomposition whose leaves are elementals.
+
+    But since every element in $S$ is either an elemental or a compound, and compounds are all composed by elementals, any element in $S$ therefore has a decomposition into elementals. The one-leaf tree covers the elementals themselves. Therefore $E$ is a generator set of $S$.
+\end{proof}
+
+And now we can prove the following theorem.
+
+\begin{theorem}[The longest decomposition is into elementals]\label{thm:elementals-unique-decomposition}
+    Let $S$ be a simple siumatgwoon. For every $x\in S$, every leaf of $\Delta(x)$ is elemental, and $\Delta(x)$ is the unique longest decomposition of $x$. A decomposition into elementals need not otherwise be unique.
+\end{theorem}
+
+\begin{proof}
+    $\Delta(x)$ exists and is the unique decomposition of maximal length, by Axiom \ref{ax:unique-decomposition}. Suppose one of its leaves $v$ is not elemental. Then $v$ has a non-trivial decomposition. Graft it into that leaf. Lemma \ref{lem:grafting} produces a strictly longer decomposition of $x$, contradicting maximality. So every leaf of $\Delta(x)$ is elemental.
+
+    Uniqueness among decompositions into elementals is too much to ask. Let $a,b,c,d,e$ be atomic, let $p=d*e$, and let $x=a*b=p*c$, with no further products. The two-leaf tree $a*b$ and the three-leaf tree $(d*e)*c$ are both decompositions of $x$ into elementals, and they are different trees. The three-leaf tree is the unique longest one, so the axiom holds, and still $x$ has two elemental decompositions.
+\end{proof}
+
+Now we let us return to x-系 sets, and begin with some simple properties
+
+\begin{lemma}[An object is in its own emergence set]\label{lem:an-object-is-in-its-own-emergence-set}
+    In a simple siumatgwoon, $x \in \langle x \rangle$ for every $x\in S$.
+\end{lemma}
+\begin{proof}
+    $x|x$. A non-trivial decomposition of $x$ has no leaf labelled $x$, by Lemma \ref{lem:no-self-factor}. So $x\in\langle x\rangle$.
+\end{proof}
+
+\begin{theorem}[Properties of emergence sets]\label{thm:properties-of-emergence-sets}
+    In a simple siumatgwoon, for any $x,y\in S$:
+    \begin{enumerate}
+        \item $x \in \langle x \rangle$.
+        \item If $x*y$ exists, then $x*y\in\mathrm{Up}(x)\cap\mathrm{Up}(y)$, and $x*y\notin\langle x\rangle$, and $x*y\notin\langle y\rangle$.
+        \item $\langle x\rangle=\langle y\rangle$ if and only if $x=y$.
+        \item $x|y$ if and only if $\mathrm{Up}(y)\subseteq\mathrm{Up}(x)$.
+        \item If $\langle y\rangle\subseteq\langle x\rangle$, then $x|y$. The converse is false.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    (1) is Lemma \ref{lem:an-object-is-in-its-own-emergence-set}.
+
+    (2) Axiom \ref{ax:comp-const} puts $x*y$ in both up-sets. The two-leaf tree is a non-trivial decomposition of $x*y$ with a leaf labelled $x$, and one labelled $y$, so $x*y$ lies in neither 系.
+
+    (3) If $x=y$ the sets agree. If $\langle x\rangle=\langle y\rangle$, then $x\in\langle y\rangle$, so $y|x$, and likewise $x|y$. Antisymmetry gives $x=y$.
+
+    (4) If $x|y$ and $y|s$, transitivity gives $x|s$, so $\mathrm{Up}(y)\subseteq\mathrm{Up}(x)$. If $\mathrm{Up}(y)\subseteq\mathrm{Up}(x)$, then $y\in\mathrm{Up}(y)$ gives $y\in\mathrm{Up}(x)$, that is $x|y$.
+
+    (5) If $\langle y\rangle\subseteq\langle x\rangle$, then $y\in\langle x\rangle$, so $x|y$. The converse fails on $\text{日}|\text{明}$. Here $\text{明}=\text{日}*\text{月}$, so the two-leaf tree witnesses that $\text{明}\notin\langle\text{日}\rangle$. But $\text{明}\in\langle\text{明}\rangle$, hence $\langle\text{明}\rangle\not\subseteq\langle\text{日}\rangle$.
+\end{proof}
+
+\begin{theorem}[Compounds in a 系]\label{thm:the-emergence-set-of-a-set-is-a-subset-of-the-set}
+    In a simple siumatgwoon, if $x$ is a compound then $\langle x\rangle$ contains a compound. The converse is false.
+\end{theorem}
+\begin{proof}
+    If $x$ is a compound, then $x\in\langle x\rangle$ by Lemma \ref{lem:an-object-is-in-its-own-emergence-set}, and $x$ is a compound sitting in the 系.
+
+    The converse fails. Let $\text{雲}=\text{雨}*\text{云}$, and let $\text{水}|\text{雲}$ without $\text{水}$ being a factor of that decomposition. Then $\text{水}$ is atomic, hence not a compound, while $\text{雲}\in\langle\text{水}\rangle$ and $\text{雲}$ is a compound.
+\end{proof}
+
+The old form of the next lemma said that constitution pushes 系 sets inwards: if $a|b$ then $\langle b\rangle\subseteq\langle a\rangle$. That is false, and the proof used to claim that every member of $\langle b\rangle$ is elemental and therefore has no decomposition at all. Members of a 系 need not be elemental.
+
+\begin{lemma}[Constitution does not push 系 sets inwards]\label{lem:emergence-of-a-constituted-is-emergence-of-the-constituent}
+    It is not true that $a|b$ implies $\langle b\rangle\subseteq\langle a\rangle$. What is true, in any siumatgwoon, is that $a|b$ implies $\langle b\rangle\subseteq\mathrm{Up}(a)=\langle a\rangle\cup\mathrm{Up}_0(a)$.
+\end{lemma}
+\begin{proof}
+    For the failure: $\text{日}|\text{明}$, since $\text{明}=\text{日}*\text{月}$. Let $\text{明}|\text{晶}$ hold semantically, while the decomposition of $\text{晶}$ is three $\text{日}$ and does not have $\text{明}$ as a leaf. Then $\text{晶}\in\langle\text{明}\rangle$. But $\text{日}$ is a leaf of that same decomposition, so $\text{晶}\notin\langle\text{日}\rangle$. Thus $\langle\text{明}\rangle\not\subseteq\langle\text{日}\rangle$.
+
+    For the replacement: if $x\in\langle b\rangle$, then $b|x$. Together with $a|b$ this yields $a|x$, so $x\in\mathrm{Up}(a)$. And $\mathrm{Up}(a)=\langle a\rangle\cup\mathrm{Up}_0(a)$, because an object that $a$ constitutes either has $a$ as a non-trivial factor, in which case it lies in $\mathrm{Up}_0(a)$, or it does not, in which case it lies in $\langle a\rangle$. The head $a$ itself lies in both.
+\end{proof}
+
+The pictures we actually wanted were up-set pictures. $\langle\text{江}\rangle\subseteq\mathrm{Up}(\text{水})$, and likewise $\langle\text{河}\rangle\subseteq\mathrm{Up}(\text{水})$: a river is constituted by water whether or not water is a factor of the glyph. The inclusion into $\langle\text{水}\rangle$ is a further claim, and it holds only when water is not a factor.
+
+$\text{雲}=\text{雨}*\text{云}$ lies in $\mathrm{Up}(\text{雨})$ and not in $\langle\text{雨}\rangle$, because $\text{雨}$ is a factor. The emergences sit higher: $\langle\text{靉}\rangle,\langle\text{霴}\rangle,\langle\text{霕}\rangle,\langle\text{霒}\rangle\subseteq\mathrm{Up}(\text{雲})\subseteq\mathrm{Up}(\text{雨})$.
+
+And if $\text{江湖}$ is an object of its own, with $\text{江湖}_1,\text{江湖}_2,\ldots$ emerging from it, then
+$$\langle\text{江湖}\rangle\subseteq\mathrm{Up}(\text{江})\cap\mathrm{Up}(\text{湖})\subseteq\mathrm{Up}(\text{水}).$$
+
+\begin{lemma}[Every elemental has an atomic constituent]\label{lem:every-elemental-has-an-atomic-constituent}
+    In a simple siumatgwoon, every elemental $e$ has an atomic constituent $a$, that is $a|e$. Equivalently, for any $e \in E$ there exists an $a \in A$ such that $e \in \langle a \rangle$.
+\end{lemma}
+\begin{proof}
+    $\mathrm{Down}(e)$ is finite and contains $e$. Let $a$ be a $\sqsubset$-minimal element of it. If $x|a$, then $x|e$, so $x\in\mathrm{Down}(e)$, and minimality forces $x=a$. So $a$ is atomic, and $a|e$.
+
+    Since $e$ is elemental it has no non-trivial decomposition, so $a$ is not a non-trivial factor of $e$. Combined with $a|e$ this is $e\in\langle a\rangle$.
+\end{proof}
+
+\begin{lemma}[An elemental lies in the 系 of each of its constituents]\label{lem:elemental-in-hai-of-constituents}
+    In a simple siumatgwoon, if $e$ is elemental and $x|e$, then $e\in\langle x\rangle$.
+\end{lemma}
+\begin{proof}
+    $x|e$, and $e$ has no non-trivial decomposition, so $x$ is not a non-trivial factor of $e$.
+\end{proof}
+
+Let us now extend definition of emergence and apply it to entire sets.
+
+\begin{definition}[X-系]\label{def:hais-of-sets}
+        Let $X\subseteq S$. The $X$-系 is defined to be $$\langle X \rangle := \cup_{x\in X} \langle x \rangle$$. We call this set  $\langle X \rangle$ the emergence set of $X$, or the set of emergences from $X$.
+\end{definition}
+
+Clearly, for any $X\subseteq S$, $\langle X \rangle$ is a unique.
+
+The X-系 set we will be particularly interested in, will be the A-系 set.
+
+\begin{definition}[The emergence set of A]\label{ax:the emergence-set-of-A}
+    The A-系 set, $\langle A \rangle$ defined as
+     $$\langle A \rangle := \cup_{a\in A} \langle a \rangle$$
+     is called the emergence set of $A$, or the set of emergences from $A$. This is the special case $X=A$ of Definition \ref{def:hais-of-sets}. It is a definition, not an axiom.
+\end{definition}
+
+There are some interesting properties of an emergence set:
+
+% \begin{theorem}[The emergence set of a set is a subset of the set]\label{thm:the-emergence-set-of-a-set-is-a-subset-of-the-set}
+%     For any $X\subseteq S$, $\langle X \rangle \subseteq X$, we have:
+%     \begin{itemize}
+%         \item $\langle A
+%     \end{itemize}
+% \end{theorem}
+
+% \begin{proof}
+% SHIT
+% \end{proof}
+
+% \begin{theorem}[The emergence set of a set is a subset of the set]\label{thm:the-emergence-set-of-a-set-is-a-subset-of-the-set}
+
+% \end{theorem}
+
+This also suggests the following, which does not hold as stated.
+
+\begin{theorem}[系 sets sit in atomic up-sets]\label{thm:every-hai-set-is-a-subset-of-a-hai-set-whose-head-is-atomic}
+    In a simple siumatgwoon it is false that every $\langle x\rangle$ is contained in $\langle a\rangle$ for some atomic $a$. What is true is that every $x$ has at least one atomic constituent, and that $\langle x\rangle\subseteq\mathrm{Up}(a)$ for every atomic $a$ with $a|x$.
+\end{theorem}
+\begin{proof}
+    The failure is $\text{明}=\text{日}*\text{月}$. The constituents of $\text{明}$ are $\text{日}$, $\text{月}$ and $\text{明}$. So $\langle\text{明}\rangle$ contains $\text{明}$. But $\text{明}\notin\langle\text{日}\rangle$ and $\text{明}\notin\langle\text{月}\rangle$, since each is a factor, and there is no other atomic under $\text{明}$.
+
+    For the true statement: $\mathrm{Down}(x)$ is finite and non-empty, so it has a $\sqsubset$-minimal element, and a minimal element is atomic. Thus some atomic constitutes $x$. Now let $a$ be any atomic with $a|x$, and let $s\in\langle x\rangle$. Then $x|s$, so $a|s$ by transitivity, and $s\in\mathrm{Up}(a)$.
+\end{proof}
+
+\begin{theorem}[Indempotence of emergence]\label{thm:indempotence-of-emergence}
+    In a simple siumatgwoon, $\langle x\rangle\subseteq\langle\langle x\rangle\rangle$ for every $x$. The reverse inclusion is false. What is idempotent is the up-set: $\mathrm{Up}(\mathrm{Up}(x))=\mathrm{Up}(x)$.
+\end{theorem}
+\begin{proof}
+    Since $s\in\langle s\rangle$ for every $s$, we have $\langle x\rangle=\bigcup_{s\in\langle x\rangle}\{s\}\subseteq\bigcup_{s\in\langle x\rangle}\langle s\rangle=\langle\langle x\rangle\rangle$.
+
+    The reverse was the step in the $\text{雲}$ computation that does not survive. Writing $\langle\text{雲}\rangle=\{\text{雲},\text{霒},\text{霕},\text{霴},\text{靉},\ldots\}$ (and setting aside, for a moment, whether that set is countable), one expands
+    $$\langle\langle\text{雲}\rangle\rangle=\langle\text{雲}\rangle\cup\bigcup_{\text{雲}_i\in\langle\text{雲}\rangle\setminus\{\text{雲}\}}\langle\text{雲}_i\rangle.$$
+    From $\text{雲}|\text{雲}_i$ the old Lemma \ref{lem:emergence-of-a-constituted-is-emergence-of-the-constituent} concluded $\langle\text{雲}_i\rangle\subseteq\langle\text{雲}\rangle$. That implication is false, so the union need not collapse, and the computation stops there.
+
+    For up-sets the same computation is legitimate. $\mathrm{Up}(\mathrm{Up}(x))=\bigcup_{x|s}\mathrm{Up}(s)$. If $x|s$ and $s|t$ then $x|t$, so the union is contained in $\mathrm{Up}(x)$. The other way, $x|x$, so $\mathrm{Up}(x)\subseteq\mathrm{Up}(\mathrm{Up}(x))$.
+\end{proof}
+
+% Another point:
+% \begin{theorem}[A set is in its emergence set]\label{thm:a-set-is-in-its-emergence-set}
+%     For any $X\subseteq S$, $X\subseteq \langle X \rangle$.
+% \end{theorem}
+% \begin{proof}
+%     $$\langle X \rangle = \cup_{x\in X} \langle x \rangle $$
+% \end{proof}
+
+Some properties of emergence sets:
+\begin{theorem}[The emergence set of a set is a subset of the set]\label{thm:emergence-sets-of-unions-and-intersections}
+    We have
+    \begin{itemize}
+        \item $\langle X \cup Y \rangle = \langle X \rangle \cup \langle Y \rangle$
+        \item $\langle X \cap Y \rangle \subseteq \langle X \rangle \cap \langle Y \rangle$
+
+
+    \end{itemize}
+\end{theorem}
+\begin{proof}
+    $$\langle X\cup Y\rangle=\bigcup_{z\in X\cup Y}\langle z\rangle=\langle X\rangle\cup\langle Y\rangle.$$
+    If $z\in X\cap Y$ then $\langle z\rangle\subseteq\langle X\rangle$ and $\langle z\rangle\subseteq\langle Y\rangle$, so $\langle X\cap Y\rangle\subseteq\langle X\rangle\cap\langle Y\rangle$.
+\end{proof}
+
+Now we can prove something even more interesting.
+\begin{theorem}[Elementals and the A-系]\label{thm:hais-of-sets-are-siumatgwoons}
+    In a simple siumatgwoon, $E\subseteq\langle A\rangle$. Equality holds if and only if no compound has a hidden atom: an atomic constituent that is not a factor of any non-trivial decomposition of it.
+\end{theorem}
+\begin{proof}
+    Let $e\in E$. Lemma \ref{lem:every-elemental-has-an-atomic-constituent} gives an atomic $a$ with $e\in\langle a\rangle\subseteq\langle A\rangle$. So $E\subseteq\langle A\rangle$.
+
+    Suppose some compound $c$ has an atomic constituent $a$ that factors no non-trivial decomposition of $c$. Then $a|c$ and $c\in\langle a\rangle\subseteq\langle A\rangle$, while $c\notin E$. So equality fails.
+
+    Conversely, suppose equality fails. Then some $c\in\langle A\rangle$ is not elemental, hence a compound, and $c\in\langle a\rangle$ for some atomic $a$. By definition of the 系, $a|c$ and $a$ factors no non-trivial decomposition of $c$. That is a hidden atom.
+
+    This is the same phenomenon as the variants of $\text{體}$ in the examples. $\text{体}=\text{人}*\text{本}$ can be held to be constituted by $\text{骨}$ without $\text{骨}$ appearing as a factor. If $\text{体}$ is admitted as a compound, then $\text{骨}$ is a hidden atom of it, and $\langle A\rangle$ properly contains $E$.
+\end{proof}
+
+\subsection{Examples of Siumatgwoons}
+
+What are some examples of Siumatgwoons?
+
+\subsubsection{The Chinese Characters, 字}
+
+The Chinese characters, which inspired this whole mathematical exercise, is clearly a Siumatgwoon. If we exercise the synonym exchange of "Siumatgwoon" with "Metaphysic", then to say the Chinese characters are a siumatgwoon, then this is to say that the Chinese characters is a Metaphysic.
+
+Unfortunately we can't really \textit{prove} that the Chinese characters are indeed a siumatgwoon, given there's an infinite number of them, and we do not have a generating rule for all Chinese characters.
+
+However, if given any random subset of all Chinese characters, we can prove that it is a siumatgwoon.
+
+Let's consider one example. Let's consider the subset of Chinese characters that are composed of only 1 stroke. Consider the following set of Chinese characters:
+
+$$S=\{\text{日},\text{月}  ,\text{皿},\text{明},\text{盟},\text{盥}\}$$
+
+Let us first verify that this is indeed a siumatgwoon. But here's now an interesting question, how are $*$ and $|$ defined? Well, intuitively, we can say a Chinese character $c = a *b$ if $c$ is made of $a$ and $b$. And we can say that $c|a$ if $c$ appears in the character $a$. Not terribly helpful or illuminating, perhaps - but is this any less illuminating than defining the valuation of $\phi \wedge \psi$ to be the "$0$ unless both the valuation of $\phi$ and the valuation of $\psi$ are $1$"? Tautology is where judgement, human intuition, and the exercise of the human choice to grant admission works, and must work - for logic and mathematics to start.
+
+One might note there's something seemingly inherently linked to the behaviour of substrings here. If the logic of a siumatgwoon is merely a logic for substrings, which would be plausible since the project of the siumatgwoon appears to be fundamentally a mereological project, then we might have been rather inflating the intellectual importance of the siumatgwoon. I shall sincerely pray this to not be the case; and I also don't believe this is the case.
+
+So does $S$ satisfy the axioms of a siumatgwoon?
+
+Axiom \ref{ax:reflex} says any $s\in S$ satisfies $s|s$. This is clearly true.
+Axiom \ref{ax:total} is true of any two-valued relation whatsoever. It says that for each pair we have decided whether $a|b$ or not. It does not say that the characters line up into one chain.
+
+Axiom \ref{ax:trans} says that for any $s_1, s_2, s_3 \in S$, if $s_1|s_2$ and $s_2|s_3$ then $s_1|s_3$. This is not vacuous here. $\text{日}|\text{明}$ and $\text{明}|\text{盟}$, since $\text{盟}=\text{明}*\text{皿}$, and indeed $\text{日}|\text{盟}$. The same holds with $\text{月}$ in place of $\text{日}$.
+
+Axiom \ref{ax:comp-const} says that whenever $s_1*s_2$ exists and equals $s_3$, both $s_1$ and $s_2$ constitute $s_3$. This is how $|$ was read off the glyphs in the first place. Composition itself stays partial: $\text{皿}*\text{日}$ is not a character in $S$.
+
+So in this very boring example where all 4 axioms are trivially or vacuously true, let us now ask about its atomic set $A$, its elemental set $E$.
+
+Now clearly, we have
+$$A=E=\{\text{日},\text{月},\text{皿}\}$$
+
+So indeed $A\subseteq E$. And indeed in this case, $A=E$, because there are no emergent elements. There are no 系 sets with more than one object - all emergent sets are singletons. This is immediately visible by the fact there are no phonosemanophores 形聲字. And indeed, as proven before, the smallest generator set is indeed $E$, as every object of $S$ is composed by $E$.
+
+And the set of compounds $\{\text{明},\text{盟},\text{盥}\}$ is clearly disjoint from the set of elementals $\{\text{日},\text{月},\text{皿}\}$.
+
+It is also immediately obvious, that $S$ is a simple siumatgwoon, because no character in $S$ is composed of or constituted by infinitely many other characters in $E$. And clearly, each character is uniquely composed by the elementals, as we can see from the compounds: $\text{盟} =\text{明}*\text{皿} = \text{日}*\text{月}*\text{皿}$.
+
+At this point, it might be really tempting to say if a siumatgwoon is finite, it must be a simple siumatgwoon. But alas, no. We will see this later.
+
+Consider the following siumatgwoon:
+$$S=\{\text{骨}, \text{身}, \text{人}, \text{本}, \text{體}, \text{骵}, \text{躰}, \text{体}\}$$
+
+Let us skip the verification of the axioms, and get to the interesting stuff.
+
+Here, we have
+$$A=\{\text{骨}, \text{身}, \text{人}, \text{本}\}$$
+and
+$$E=\{\text{骨}, \text{身}, \text{人}, \text{本}, \text{體}\}$$.
+
+So here, $A\neq E$, because there are emergent elements - phonosemanophores 形聲字.
+
+What we should immediately point out here is that to the seasoned sinoglyph scholar, he will immediately recognize that 體, 骵,躰,体 are all variants of the same "character", the same "glyph", the same "sign". They point to the same thing. They are \ruby{異體字}{いたいじ}. It is therefore very tempting to then write that the "true form" of $S$ is actually this:
+
+$$S=\{\text{骨}, \text{身}, \text{人}, \text{本}, \text{體} = \text{骵} = \text{躰} = \text{体}\}$$.
+
+Now, if this makes any sense, then we can immediately see that this is not a simple siumatgwoon, because there is a compound with two different decompositions:
+
+\begin{align}
+    \text{體} &= \text{骵} = \text{骨} * \text{身} \\
+             &= \text{躰} = \text{身} * \text{本} \\
+             &= \text{体} = \text{人} * \text{本}
+\end{align}
+
+It is still a siumatgwoon. But it is not a simple siumatgwoon.
+
+One should note that there is something very degenerate in imposing the equality $\text{體} = \text{骵} = \text{躰} = \text{体}$.
+
+On intuitive and philosophical level, it is not appropriate to write that $\text{體} = \text{骵} = \text{躰} = \text{体}$. The most naive argument is probably that the 4 different glyphs are not really saying the same thing. We are not here to do psychology, but one should consider the psychological and performative motivation behind when one writes $\text{骵}$ instead of $\text{體}$. One is making the point that the referent of $\text{體}$ can actually be decomposed into $\text{骨}$ and $\text{本}$ - that while one party believes $\text{體}$ is an emergent object, the other party believes that $\text{體}$ is actually completely composed by $\text{骨}$ and $\text{本}$ ("a body 體 or 骵 is the basis 本 of a bone 骨" - or some other imaginative formulae involving the 骨 and 本). So in this argument, the two assertions carry different ontological commitments on the nature of what a body is. So $\text{體} \neq \text{骵}$.
+
+This is an interesting argument, but the argument allowing for $\text{體} \neq \text{骵}$ is really intuitively compelling. Obviously, when the champion of the variant writes $\text{骵}$ instead of $\text{體}$ wherever $\text{體}$ appears, say in $\text{身骵}$，$\text{個骵}$，$\text{本骵}$，$\text{人骵}$，$\text{國骵}$，$\text{聖骵}$，$\text{靈骵}$，$\text{天骵}$，$\text{物骵}$, he is clearly making the point that the referent of $\text{體}$ is actually composed by $\text{骨}$ and $\text{本}$. In other words, the referent of $\text{體}$ is the same as the referent of $\text{骵}$. So $\text{體} = \text{骵}$.
+
+There's also an aesthetic reason why we would be tempted by allowing for $\text{體} = \text{骵} = \text{躰} = \text{体}$, as it seems to allow us this kind of derivation:
+
+$$\text{骨}, \text{本} \mid \text{骵}$$
+$$\text{身}, \text{本} \mid \text{躰}$$
+$$\text{人}, \text{本} \mid \text{体}$$
+$$\text{骵} = \text{體} = \text{躰} = \text{体}$$
+$$\therefore \text{骨}, \text{人}, \text{本}, \text{身} \mid \text{骵}, \text{躰}, \text{体}, \text{體}$$
+
+Well the conclusion that "bone", "man", "base", "body", are all constituents of "body" is very intuitively compelling. It's not yet certain what the rules of reference are employed here, but whatever they are, if this derivation is admitted, then we can then work to formalize those rules of reference, and the logical structure of the mathematical object of Siumatgwoon would be richer for it.
+
+But this introduces some very degenerate behaviour into the Siumatgwoon object. The genie responsible is the $=$ relationship. It breaks our semantic definition of $*$ and $|$, as $*$ and $|$ are no longer matters of considering what the substrings of a Chinese character is, because a character like $\text{體}$ can now have "hidden" constituents $ \text{人}, \text{本}, \text{身}$.
+
+Also, to allow for $=$ in a siumatgwoon, it might introduce certain undesirable set theoretic behaviour. Not quite sure how to demonstrate this, but the potential for violation is intuitively plausible. Notationally, if we allow for $=$, in set theoretic language, the objects $\text{體}, \text{骵}, \text{躰}, \text{体}$ are all just the same object. So notationally,
+
+$$S=\{\text{骨}, \text{身}, \text{人}, \text{本}, \text{體} = \text{骵} = \text{躰} = \text{体}\}$$.
+
+is the same as
+$$S=\{\text{骨}, \text{身}, \text{人}, \text{本}, \text{體}\}$$.
+
+But that's most definitely not what we want to say. And saying that seriously simplifies the structure that one is trying to describe, however naively.
+
+What one is trying to say, is that there is an object $S$ such that
+
+$$S=\{\text{骨}, \text{身}, \text{人}, \text{本}, \text{體} , \text{骵}, \text{躰}, \text{体}\}$$.
+
+but the objects $\text{體} , \text{骵}, \text{躰}, \text{体}$ are "identical", "equivalent", in some sense, up to some kind of relation - are variants of the same thing. Given the use of "identical", "equivalent", and the very symbol $=$, it seems very compelling that these objects are related by an equivalence relation - reflexivity, symmetry, and transitivity being the core properties governing them. We shall call their relation "synonymy", represented by the symbol $\sim$. So we can write this instead:
+
+$$S=\{\text{骨}, \text{身}, \text{人}, \text{本}, \text{體} ~ \text{骵} ~\text{躰} ~\text{体}\}$$.
+
+And so the set theoretic collapse vis-a-vis $=$is avoided.
+
+The synonymy relation $~$ will open up significant structures of interest for us to explore, which we will do later.
+
+Now, we must ask the question, are there other siumatgwoons aside from the Chinese characters? Why yes, of course.
+
+\subsubsection{The sinoglyphs and the ideographic description characters}
+
+The ideographic description characters (IDC) are a set of symbols used to provide a description of an ideograph, in terms of what other ideographs make it up and how they are laid out relative to one another. The standard set of IDCs are the following:
+⿰	⿱	⿲	⿳	⿴	⿵	⿶	⿷	⿸	⿹	⿺	⿻
+
+\begin{table}[H]
+% \begin{table}[!htbp]
+\centering
+\caption{Ideographic Description Characters (IDCs)}
+\label{tab:idc}
+\begin{tabular}{|c|p{4cm}|c|c|}
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Example} & \textbf{IDS} \\
+\hline
+⿰ & Two components combined left to right & 相 & ⿰木目 \\
+\hline
+⿱ & Two components combined above to below & 杏 & ⿱木口 \\
+\hline
+⿲ & Three components combined left to middle and right & 衍 & ⿲彳氵亍 \\
+\hline
+⿳ & Three components combined above to middle and below & 京 & ⿳亠口小 \\
+\hline
+⿴ & One component fully wrapping another component & 回 & ⿴囗口 \\
+\hline
+⿵ & One component surround three sides of another component (opening at bottom) & 凰 & ⿵几皇 \\
+\hline
+⿶ & One component surround three sides of another component (opening at top) & 凶 & ⿶凵㐅 \\
+\hline
+⿷ & One component surround three sides of another component (opening at right) & 匠 & ⿷匚斤 \\
+\hline
+⿸ & One component surround top and left side of another component & 病 & ⿸疒丙 \\
+\hline
+⿹ & One component surround top and right side of another component & 戒 & ⿹戈廾 \\
+\hline
+⿺ & One component surround bottom and left side of another component & 超 & ⿺走召 \\
+\hline
+⿻ & Two components overlapped & 巫 & ⿻工从 \\
+\hline
+\end{tabular}
+\end{table}
+
+Obviously, we are not describing a system different from the Sinoglyphs. The Sinoglyph, as a siumatgwoon, is simply the radicals, coupled with composition * , and constitution |.
+
+The ideographic description characters are the different flavours of *. Or rather, shall we say, the Sinoglyphs actually have multiple composition operators at work.
+
+$$\text{論}=\text{言}*\text{侖}=\text{⿰言侖}$$
+
+The trual operators such as ⿲ are clearly not fully admissible as composition operators because they're trinary not binary. But one can probably still admit them as shorthands for multiple applications of the more standard operators, like so:
+$$\text{紭}=\text{糸}*\text{弓}*\text{厶}=\text{⿲糸弓厶}=\text{⿰糸(⿰弓厶)}$$
+
+Or
+
+$$\text{靈}=\text{雨}*\text{口}*\text{口}*\text{口}*\text{巫}=\text{⿳雨(⿲口口口)巫}=
+\text{⿱雨(⿱(⿲口口口)巫)}$$
+
+\subsubsection{The Roman Numerals $\mathfrak{R}$}
+
+One can clearly see that Roman Numerals $\mathfrak{R}$ are a Siumatgwoon, in the same way that anyone can see that the Chinese characters are a Siumatgwoon. However, to appreciate the characteristics that make it a Siumatgwoon, let us consider the subset of Roman Numerals from 1 to 10, which we shall show to also be a Siumatgwoon.
+
+$\mathfrak{R}_{1,10} = \{I, II, III, IV, V, VI, VII, VIII, IX, X\}$
+
+We will say that for two elements $a,b \in \mathfrak{R}_{1,10}$, $a|b$ iff the glyph $a$ appears in $b$. As such, we can say $I | II$ and $I|III$ as an example, and that $V|IV$ and $X|IX$.
+
+For any elements $a,b\in \mathfrak{R}_{1,10}$, if the glyphs $ab$ so written together forms a glyph that also appears in $\mathfrak{R}_{1,10}$, then we'd say that $a*b\in \mathfrak{R}$.
+
+Now, it's clear that Ax 1 is satisfied trivially.
+
+Ax 2 is also satisfied trivially.
+
+Ax 3 is also satisfied.
+
+Ax 4 is also satisfied. As an example: $I | III, III | VIII$ and we have $I|VIII$.
+
+So therefore, $\mathfrak{R}_{1,10}$ is a Siumatgwoon.
+
+It is also interesting to note that as per the definition of $\mathfrak{R}_{1,10}$, it is not compositionally closed. For example, $II * III$ is not in $\mathfrak{R}_{1,10}$. This makes the Siumatgwoon different from a group, where all compositions are contained inside the group. Intuitively, perhaps this suggests the Siumatgwoon is less rich in structure than the mathematical group? Also, note that what $II * III$ should be in $\mathfrak{R}_{1,10}$ is represented by $V$. Intuitively, we can feel that in some sense, $II * III = V$ - that they're synonymous, identical, referring to the same referent. This is not unlike the presence of variant characters in the Sinoglyphs, such as 體 (body, object)=骵=躰=体, or信 (trust) = 𬢭 = 伩 = 訫 = 㐰… Intuition should hint that this will yield some interesting structures if we pursue the investigation down this path.
+
+This might feel very unsatisfying, because this is no proof. It is merely an observation. One might therefore be tempted to argue, why can't we find a rule or an algorithm or just a function, that maps all the natural numbers to their Roman Numeral representation? Can we then from that algorithm or function, prove that the Roman Numerals are a Siumatgwoon?
+
+Well let's give it a try. The Roman numeral system is governed by a simple, deterministic algorithm — a greedy function that maps any natural number $n$ to its canonical Roman representation $\mathfrak{r}(n)$. The function operates by iteratively subtracting the largest possible value from $n$ from a fixed, descending list of numeral-value pairs, and appending the corresponding symbol to the output string. For instance, to generate $\mathfrak{r}(1987)$, the algorithm subtracts $1000$ (M), then $900$ (CM), then $50$ (L), followed by three $10$s (XXX), $5$ (V), and finally two $1$s (II), yielding the string **MCMLXXXVII**.
+
+We can define this formally as a function:
+
+$$
+\mathfrak{r}(n) = s_{i_1} * s_{i_2} * \cdots * s_{i_k}
+$$
+
+such that
+
+$$
+n = v_{i_1} + v_{i_2} + \cdots + v_{i_k}, \quad \text{with each } v_{i_j} \in \{1000, 900, 500, \ldots, 1\}
+$$
+
+and where $s_{i_j}$ is the Roman numeral glyph corresponding to $v_{i_j}$, chosen at each step to be the largest available $v \leq n$. This ensures that the representation is unique and canonical — a deterministic output of this greedy process.
+
+The same procedure can be extended naturally to represent numbers beyond 3999. Since traditional Roman numerals lack compact notation for such magnitudes, we employ a conventional extension: an overbar denotes multiplication by 1,000. Thus, $\overline{V}$ represents 5000, $\overline{X}$ denotes 10,000, and so forth. In implementation, one may write these as, e.g., `|V|` for clarity in ASCII environments. The algorithm remains unchanged: it continues selecting the largest applicable numeral-value pair (now extended with overbarred forms), subtracting, and appending symbols, until the number is fully decomposed.
+
+Under this construction, not only is there a well-defined function $\mathfrak{r} : \mathbb{N}_{>0} \rightarrow \mathfrak{R}$, but we can also use it to define a **canonical composition operator**:
+
+$$
+a * b := \mathfrak{r}(\mathrm{val}(a) + \mathrm{val}(b))
+$$
+
+and
+
+$$a \mid b \iff \text{multiset}(\mathfrak{r}^{-1}(a)) \subseteq \text{multiset}(\mathfrak{r}^{-1}(b))$$
+where $\mathrm{val}(a)$ denotes the numeric value of the Roman numeral $a$. That is, composition is interpreted as value-addition followed by re-normalization via the greedy function $\mathfrak{r}$. Constitution $a | b$, in turn, can be rigorously defined as multiset inclusion: $a | b$ iff every glyph used in the canonical decomposition of $a$ appears (with equal or greater multiplicity) in that of $b$.
+
+From here, we can prove — rigorously — that the set of all Roman numerals generated via $\mathfrak{r}$, together with the composition $*$ and constitution $|$, forms a Siumatgwoon. Each of the four axioms holds:
+
+* Reflexivity is immediate: every Roman numeral constitutes itself.
+* Totality is trivially satisfied since for any pair $a, b$, either $a$’s multiset of atoms appears in $b$’s or it does not.
+* Transitivity follows from transitivity of multiset inclusion.
+* Composition Constitution holds because if $c = a * b$, then by construction $c$ is formed from the atoms of both $a$ and $b$, and hence both are constituents of $c$.
+
+Ok, that is very impressive. But the problem is that the algorithm doesn't matter. If the algorithm had been modified such that 57 was not written as LVII but instead as LIIIIIIII, or XXXXXVII or even XXXXX7 or just 57 or @, the resultant object would still be a Siumatgwoon. Even if each of the numbers were represented by their own unique glyph, the resultant object would still be a Siumatgwoon. The underlying generation rule doesn't matter!
+
+\subsubsection{Any Numerals System}
+
+The fact that the Roman Numerals are a Siumatgwoon should intuitively suggest that any numeral system is a Siumatgwoon. In fact, let us consider the world's many numeral systems, and see if there is one where it is not a siumatgwoon.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|}
+\hline
+ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+\hline
+唐字數字 & 〇 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 九 \\
+\hline
+唐字數字大寫 & 零 & 壹、弌 & 貳 & 叄 & 肆 & 伍 & 陸 & 柒 & 捌 & 玖 \\
+\hline
+字喃 &  & 𠬠 & 𠄩 & 𠀧 & 𦊚 & 𠄼 & 𦒹 & 𦉱 & 𠔭 & 𠃩 \\
+\hline
+蘇州碼子 & 〇 & 〡、一 & 〢、二 & 〣、三 & 〤 & 〥 & 〦 & 〧 & 〨 & 〩 \\
+\hline
+Roman Numerals &  & I & II & III & IV & V & VI & VII & VIII & IX \\
+\hline
+Eastern Arabic & \ead{٠} & \ead{١} & \ead{٢} & \ead{٣} & \ead{٤} & \ead{٥} & \ead{٦} & \ead{٧} & \ead{٨} & \ead{٩} \\
+\hline
+Persian & \ead{٠} & \ead{۰} & \ead{۱} & \ead{۲} & \ead{۳} & \ead{۴} & \ead{۵} & \ead{۶} & \ead{۷} & \ead{۸} \\
+\hline
+Devanagari & \deva{०} & \deva{१} & \deva{२} & \deva{३} & \deva{४} & \deva{५} & \deva{६} & \deva{७} & \deva{८} & \deva{९} \\
+\hline
+Gujarati & \guj{૦} & \guj{૧} & \guj{૨} & \guj{૩} & \guj{૪} & \guj{૫} & \guj{૬} & \guj{૭} & \guj{૮} & \guj{૯} \\
+\hline
+Tibetan & \tibt{༠} & \tibt{༡} & \tibt{༢} & \tibt{༣} & \tibt{༤} & \tibt{༥} & \tibt{༦} & \tibt{༧} & \tibt{༨} & \tibt{༩} \\
+\hline
+Hebrew &  & \heb{א} & \heb{ב} & \heb{ג} & \heb{ד} & \heb{ה} & \heb{ו} & \heb{ז} & \heb{ח} & \heb{ט} \\
+\hline
+Chinese counting rods &  & \rod{𝍠} & \rod{𝍡} & \rod{𝍢} & \rod{𝍣} & \rod{𝍤} & \rod{𝍥} & \rod{𝍦} & \rod{𝍧} & \rod{𝍨} \\
+\hline
+counting 正 &  & \rod{𝍲} & \rod{𝍳} & \rod{𝍴} & \rod{𝍵} & \rod{𝍶} & \rod{𝍶𝍲} & \rod{𝍶𝍳} & \rod{𝍶𝍴} & \rod{𝍶𝍵} \\
+\hline
+Tangut &  & 𘈩 & 𗍫 & 𘕕 & 𗥃 & 𗏁 & 𗤁 & 𗒹 & 𘉋 & 𗢭 \\
+\hline
+\end{tabular}%
+}
+\end{center}
+
+I don't think there's a single one that's not a siumatgwoon! Most of them are pathological for sure, in the sense that nothing is constituted by anything else, but none of them violate the Siumatgwoon axioms!
+
+The case of the numerals as a Siumatgwoon, or a Metaphysic, is interesting. Numerals all refer to the same referents, the same "things" or "objects", namely, numbers. However, the glyphs in a given numeral system are themselves imbued with a particular set of metaphysical prejudices and judgements. Under the Roman Numeral Metaphysic, the number 3 is composed of 1 and 2, or composed of three 1s. 4 is composed of 1 and 5, but not 3 and 2.
+
+\subsubsection{The Polygons $\mathcal{P}$}
+
+Consider the following graph. If we take all the polygons, convex and star, as elements in a set called $\mathcal{P}$, we can see that it forms a Siumatgwoon. We state this without formal proof for the infinite set $\mathcal{P}$, but from the subset displayed in the graph below, we can see it is indeed true. A polygon $a$ constitutes polygon $b$ if $a$ appears in $b$. $\{3\}$, the equilateral triangle, appears in $\{6/2\}$, the star of David, and so $\{3\} |\{6/2\}$
+
+% include images of polygons_1.png and polygons_2.png
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/polygons_1.png}
+    \caption{A graph of the polygons}
+\end{figure}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/polygons_2.png}
+    \caption{A graph of the polygons}
+\end{figure}
+
+The Schläfli symbol is a recursive description, starting with $\{p\}$ for a $p$-sided regular polygon that is convex. For example, $\{3\}$ is an equilateral triangle, $\{4\}$ is a square, $\{5\}$ a convex regular pentagon, etc.
+
+Regular star polygons are not convex, and their Schläfli symbols take the form $\{p/q\}$, where $p$ is the number of vertices and $q$ is their turning number. Equivalently, $\{p/q\}$ is created from the vertices of $\{p\}$ by connecting every $q$th vertex. For example, $\{5/2\}$ is a pentagram, while $\{5\}$ is a pentagon.
+
+Note that $p$ and $q$ must be coprime, or the figure will degenerate, in which case we have the following theorem:
+
+$\{p/q\}=d\{ \frac{p}{d} / \frac{q}{d} \}$, where $d=\gcd(p,q)$.
+
+Let us define for any Schläfli symbol $\{p\} | n\{p\}$ for any $n$. It is intuitively true.
+
+Then clearly axiom 1 is satisfied. Axiom 2 is also satisfied.
+
+\subsubsection{Propositional Logic}
+
+There are 3 flavors of $*$ in Propositional Logic $P: \wedge, \vee, \rightarrow$.
+
+And we define $\phi | \psi$ if $\phi$ appears in $\psi$, for any wff $\phi, \psi$.
+
+So $P := \{ p, q, r, \ldots, \text{and whatever wff formed from p, q, r, \ldots} \}$.
+
+Then clearly all 4 of the core siumatgwoon axioms are satisfied.
+
+\begin{enumerate}
+\item Trivial that all $\phi | \phi$
+\item Also trivial that for any $\phi, \psi$, either $\phi|\psi$ or $\phi\not|\psi$.
+\item Trivial as well that for any $\phi,\psi | \phi * \psi$.
+\item Also trivial that if $\phi | \psi$ and $\psi | \theta$ then $\phi | \theta$.
+\end{enumerate}
+
+Propositional Logic as a Siumatgwoon has multiple interesting properties:
+
+\begin{enumerate}
+\item It is compositionally complete.
+\item It is also constitutionally complete.
+\item Is it a simple siumatgwoon? Are decompositions finite? Yes. Are decompositions unique? Yes, up to reordering. So yes, it's a simple siumatgwoon.
+\end{enumerate}
+
+It is arguable whether the $\neg$ operator could be viewed as an object if we view propositional logic as a siumatgwoon.
+
+Furthermore, the propositional logic $P$ has an interesting property - that there are many propositions, by virtue of their internal structure, they are equivalent in terms of truth value. For example $P \rightarrow P$ and $Q \vee \neg Q$ are equivalent to each other, because no matter the truth value or $P$ or $Q$, $P \rightarrow P$ and $Q \vee \neg Q$ are always true. So $P \rightarrow P \equiv Q \vee \neg Q$. That's the first thing to note.
+
+The second thing to note is that $P \rightarrow P$ and $Q \vee \neg Q$ are tautologies. They are always true regardless of the truth value of $P$ and $Q$. One would write that $P \rightarrow P,Q \vee \neg Q \models \top$, where $\top$ is often called "verum". Likewise, $P \wedge \neg P$ is a contradiction, and so is $P \rightarrow \neg P$. One could write that $P \wedge \neg P, P\rightarrow \neg P \models \bot$, where $\bot$ is often called "falsum" or "absurdum".
+
+In most elementary formulations of propositional logic, neither $\top$ nor $\bot$ are not considered wffs or propositions. Therefore if we view $P$ as a siumatgwoon, $\top$ is not an object. But suppose they are, it could yield some interesting phenonomena. Traditionally, then in such propositional logics, one would define negation as such:
+
+$$\neg P \equiv (P → \bot), \neg \top \equiv \bot$$
+
+Now let us consider the tautologies and the contradictions. Since all contradictions imply each other, and all tautologies imply each other, but contradictions and tautologies never imply each other, we can comfortably write:
+$$P \rightarrow P \sim Q \vee \neg Q \sim \top$$
+and
+$$P \wedge \neg P \sim P\rightarrow \neg P \sim \bot$$
+
+And given the definition of negation in terms of $\top$ and $\bot$, we can write that
+
+$$\neg P \sim (P → \bot), \neg \top \sim \bot$$.
+
+Now there are also contingencies, such as $P \and Q$. Suppose just like how we've introduced the $\top$ and $\bot$ as objects, let us just write $C$ to signify contingencies, so we can write:
+
+$$P \wedge Q \sim C$$
+
+If you want to think of $\top$ and $\bot$ as truth tables, then $\top$ is a truth table where all the values are true, and $\bot$ is a truth table where all the values are false, and $C$ is any other truth value table.
+
+Now, then let us define a new logic, called propositional logic up to contingency,
+written as $P_i$. It has only four atomic objects: $\top, \bot, C, \neg$, and it has three operators $\wedge, \vee, \rightarrow$ serving as $*$. The defintion of a wff is the same as in $P$.
+
+We know from logic then the following must hold:
+
+\begin{align*}
+\neg \top &\models \bot \\
+\neg \bot &\models \top \\
+\neg C &\models C
+\end{align*}
+
+But also because both $P \rightarrow P$ and $Q \vee \neg Q$ are tautologies, we can also write
+
+The $\sim_{1}$ and $\sim_{2}$ are not the same, as they highlight the two propositions similared are similar in different ways.
+
+We can also write that
+
+$$P \wedge \neg P \sim_{3} P\rightarrow \neg P \sim_{3} \bot$$
+
+Intuitively, we are conformatble replacing $\sim_{4}$ with $\sim_{3}$ because we know the rules governing their similarity are the same - because the sense governing their similarity, are, intuitively the same. They are always falsehoods.
+
+Now, because $P \rightarrow P \equiv Q \vee \neg Q$ in these sense they are equivalent, we can write
+
+$$P \rightarrow P \sim_{1} Q \vee \neg Q$$
+
+So
+
+But are not just equivalent to each other. They are tautologies, tee verum
+
+and so far $P \wedge \neg P$ is equivalent to $\top$.
+
+falsum",[3] "absurdum",[4] or "the absurdity symbol
+
+\subsection{The Periodic Table of Elements}
+
+One can also see that the Periodic Table of Elements is a Siumatgwoon.
+
+In fact, the periodic table of elements, no matter whether the element symbols are written in Roman letters, traditional Chinese characters, or in Japanese Kanji, are all siumatgwoons. The only difference, is that in the latin form, if you take each elemental symbol as indecomposable, i.e you do not admit the "H" and the "e" in "He" as being constituents, then all the elements in the western periodic table are just elementals, and atomics.
+
+But in the Chinese and the Japanese periodic tables, if you take each kanji as decomposable, as in you take into account of the radicals, then the atomics are the elements. The elements might all be elementals, are but not all of them are atomics.
+
+\input{chapters/table-of-elements.tex}
+
+Consider the old siumatgwoon axioms, and a new relation "synonym", represented by $\sim$, read as "is synonymous with". It satisfies the following axioms.
+
+\subsection{Synonym Axioms}
+
+\begin{axiom}[Reflexivity]\label{ax:syn-reflex}
+S1. (reflexivity) for all $x\in S$, $x\sim x$.
+\end{axiom}
+
+\begin{axiom}[Symmetry]\label{ax:syn-sym}
+S2. (symmetry) For all $a,b\in S$, if $a\sim b$ then $b\sim a$.
+\end{axiom}
+
+\begin{axiom}[Transitivity]\label{ax:syn-trans}
+S3. (transitivity) for all $a,b,c \in S$, if $a\sim b$, and $b \sim c$, then $a \sim c$.
+\end{axiom}
+
+\begin{axiom}[Compositional Congruence]\label{ax:syn-comp}
+S4. (Compositional congruence) If $a \sim a'$, then (if they $ax$ or $xa$ exists):
+\begin{itemize}
+\item $ax \sim a'x$,
+\item $xa \sim xa'$
+\end{itemize}
+\end{axiom}
+
+\begin{axiom}[Composition Cancellation]\label{ax:syn-cancel}
+S5. Composition cancellation
+\begin{itemize}
+\item If $a * b \sim a * c$, then $b \sim c$;
+\item If $b*a\sim c*a$ then $b \sim c$;
+\end{itemize}
+\end{axiom}
+
+\begin{axiom}[Divisor Compatibility]\label{ax:syn-div}
+S6. Divisor compatibility: If $a \sim b$, then for all $x \in S$, $x|a$ iff $x|b$.
+\end{axiom}
+
+\begin{axiom}[Upwards Divisibility]\label{ax:syn-up}
+S7: Upwards divisibility: If $a\sim b$, then for all if $a|x$ then $b|x$.
+\end{axiom}
+
+A Siumatgwoon is Synonym-Closed if in which if $a*b$ exists and $a\sim a'$ and $b\sim b'$ then $a'*b, a*b', a'*b'$ also exist. Most siumatgwoons, including the Sinoglyphs, are not synonym-closed.
+
+Because of S4, Synonym-Closed Siumatgwoons must have $a*b \sim a'*b \sim a*b'\sim a'*b'$.
+
+\subsection{S8: Synonym Replacement and Existence Preservation}
+
+Synonym replacement completion: if $a*b$ exists, and if $b\sim b'$, then $a*b'$ exists in $S$ as well.
+
+Prior to this, we are rather ambiguous and coy as to whether $a$ and $b$ being synonymous means $b*x$ necessarily exists if $a*x$ exists. I feel we should admit closure for synonym substitutional compositions. We can consider other structure where this axiom is not admitted later.
+
+S9. Multidecomposition if $ab \sim cd$ and $cd = e$ then $ab =e$.
+
+From S4 you'd be able to prove that $a \sim a'$ and $b\sim b'$ then $a * b \sim a' * b'$.
+
+\section{The Quotient Siumatgwoon $S/\sim$}
+
+\subsection{Starting Point: Synonymy $\sim$ as an Equivalence Relation}
+
+Let $S$ be a Siumatgwoon, and let $\sim$ be a synonymy relation on $S$ satisfying:
+
+\begin{itemize}
+\item $\sim$ is an equivalence relation: reflexive, symmetric, transitive.
+\item $\sim$ is \textbf{compatible with composition}:
+
+    If $a\sim a'$, $b\sim b'$, then $a*b\sim a'*b'$.
+
+\item $\sim$ is \textbf{compatible with divisibility}:
+
+    If $a\sim b$, then $x|a \iff x|b$ for all $x\in S$.
+\end{itemize}
+
+These give us a solid foundation to define a quotient structure.
+
+\subsection{The Set $S/\sim$}
+
+Let:
+
+$S/\sim=\{[a]:a\in S\}$
+
+where $[a]=\{x\in S\mid x\sim a\}$ is the \textbf{equivalence class} of $a$.
+
+\subsection{Defining the Operations on $S/\sim$}
+
+\subsubsection{Multiplication}
+
+We define:
+
+$[a]*[b]:=[a*b]$, if $a*b$ exists.
+
+This is well-defined \textbf{because of compositional congruence} (axiom S4).
+
+It is also because that we required if $a*b$ exists, so must $a'*b'$.
+
+That is: if $a \sim a'$, and $b \sim b'$, then:
+
+$a*b\sim a'*b'\Rightarrow [a*b]=[a'*b']$
+
+So the result is independent of the representative.
+
+\subsubsection{Divisibility}
+
+We define:
+
+$[a]|[b] \iff a|b$
+
+Again, this is \textbf{well-defined} thanks to the \textbf{divisibility equivalence} axiom (S6):
+
+If $a\sim a', b \sim b'$, given we have the axiom that $a|b \iff a'|b'$ then:
+
+$[a]|[b] \iff [a']|[b']$
+
+Thus, $|$ descends to the quotient.
+
+\subsection{Verifying Siumatgwoon Axioms in $S/\sim$}
+
+Let's verify that the \textbf{quotient structure inherits} the original Siumatgwoon axioms:
+
+\begin{itemize}
+\item \textbf{Axiom 1 (Reflexivity of $|$)}:
+
+    Since $a|a\Rightarrow[a]|[a]$
+
+\item \textbf{Axiom 2 (Totality)}:
+
+    For all $[a],[b]$, either $[a]|[b]$ or not.
+
+    This follows since $|$ on $S$ has totality, and divisibility is preserved under $\sim$.
+
+\item \textbf{Axiom 3 (Transitivity)}:
+
+    Suppose $[a]|[b]$ and $[b]|[c]$. Recall the definition that $[a]|[b]$ then $a|b$. It's straightforward.
+
+\item \textbf{Axiom 4 (Composition and divisibility)}:
+
+    We want to prove that if $[a]*[b]=[c]$, then $[a],[b] | [c]$. By definition $[a]*[b]=[c]$ then $a*b\sim c$, and so $a|c$. By the definition of constitutiveness over synonym classes, $[a]|[c]$. The argument same goes for $[b]|[c]$.
+\end{itemize}
+
+\begin{proposition}[Synonymy under S6 collapses]\label{prop:s6-collapses}
+On a simple siumatgwoon, if $\sim$ satisfies S6, then $a\sim b$ implies $a=b$. The quotient $S/\sim$ is $S$.
+\end{proposition}
+\begin{proof}
+Suppose $a\sim b$. S6 with $x=a$ gives $a|a$ if and only if $a|b$, and $a|a$ holds, so $a|b$. S6 with $x=b$ gives $b|a$. Antisymmetry gives $a=b$. Every class is a singleton.
+\end{proof}
+
+So on a simple siumatgwoon there is no non-trivial synonymy compatible with S6, and there is nothing for a quotient to identify. The rest of this section records what descends when the operations on classes are well-defined, which is a hypothesis one has only by restricting $\sim$, or by leaving the simple case.
+
+Finite composition descends. A decomposition tree of $x$ has bounded length. Replacing each leaf $v$ by its class $[v]$, and each internal product by the product of classes, yields a decomposition of $[x]$ of the same length, once products of synonymous factors exist and are synonymous, as S4 and synonym-closure provide. The bound on lengths passes to the quotient.
+
+Finite constitution descends. If only $y_1,\ldots,y_n$ constitute $x$, then only $[y_1],\ldots,[y_n]$ constitute $[x]$, and if $y_i\sim y_j$ the list of classes is shorter rather than longer.
+
+Generators descend. If $G\subseteq S$ generates $S$, then $[G]=\{[g]:g\in G\}$ generates $S/\sim$, because a decomposition of $x$ into leaves from $G$ becomes a decomposition of $[x]$ into leaves from $[G]$.
+
+Hence, whenever $*$ and $|$ are well-defined on classes, $S/\sim$ is a siumatgwoon, and finite composition and finite constitution pass to it.
+
+Simplicity does not. The argument just given never mentions antisymmetry or uniqueness of the longest decomposition. And the proposition says that the only simple case in which S6 holds is the case where $\sim$ is equality, so ``$S/\sim$ is simple'' is $S$ being simple, which we already knew.
+
+The variants $\text{體}$, $\text{骵}$, $\text{躰}$, $\text{体}$ from the examples are the cost of wanting a real collapse. Identifying them identifies objects with different constituents: $\text{骨}$ constitutes $\text{骵}$, and $\text{骨}$ does not constitute $\text{体}$. S6 forbids the identification. Drop S6, and $|$ on classes ceases to be well-defined, because whether $\text{骨}$ constitutes the class depends on the variant you picked.
+
+Which weakening of S6 leaves $|$ well-defined on classes and still permits $a\sim b$ with $a\neq b$? I do not know. The answer bears on the ateji, which are defined later as emergent objects synonymous with composites: a genuine ateji identification is a non-trivial $\sim$, and S6 says a simple siumatgwoon has none.
+
+\subsection{Interpretation of $S/\sim$}
+
+\begin{itemize}
+\item \textbf{Elements of $S/\sim$} are \textbf{semantic classes}: bundles of expressions that mean the same thing.
+\item \textbf{Operations and structure} are all inherited from how the parts combine.
+\item This is essentially a move from \textbf{syntax to semantics} — a form of canonical simplification.
+\end{itemize}
+
+\subsection{Identity and Atoms in $S/\sim$}
+
+\begin{itemize}
+\item The set of \textbf{atomic classes} would be:
+
+$A/\sim=\{[a]\mid a\in A\}$
+
+If synonymy is strong (e.g., if all synonyms of atoms are equal), then this is a \textbf{true set of atomic meanings}.
+
+\item The quotient set \textbf{removes redundancy}: if two characters are written differently but function identically, they're collapsed.
+\end{itemize}
+
+\section{A Hierarchy of Synonym Relations}
+
+Intuitively speaking, the $\sim$ of 言$\sim$文 that allows us write 信$\sim$伩 seems different from the $\sim$ in 女$\sim$巫, as it does not seem the case that 女 can be exchanged for 巫 in all Chinese characters. This suggests that there is a hierarchy, or rather, a family of synonymous relations, perhaps context dependent.
+
+Some synonyms are more closely clustered together than others. This suggests there is a hierarchy of synonyms.
+
+But to interpret $~$ to only mean "is synonymous with", leaves us certain phenonomena in, or rather, certain ways to "play" Chinese characters, uncaptured.
+
+In Classical Chinese poetry and prose, it is appreciated if couplets are written in a way that characters in the same position belong to "some same class" or objects.
+
+Consider all these lines from 《增廣賢文》：
+
+兩人一般心，無錢堪買金；一人一般心，有錢難買針。
+馬行無力皆因瘦，人不風流只爲貧。
+
+畫虎畫皮難畫骨，知人知面不知心。
+錢財如糞土，仁義値千金。
+流水下灘非有意，白雲出岫本無心。
+
+路遙知馬力，日久見人心。
+相見易得好，久住難爲人。
+饒人不是癡漢，癡漢不會饒人。
+有錢道眞語，無錢語不眞。
+長江後浪推前浪，世上新人趕舊人。
+來如風雨，去似微塵。
+萬般皆是命，半點不由人。
+
+寧可正而不足，不可邪而有餘。
+寧可信其有，不可信其無。
+
+To illustrate the point, consider this following sentence, taken from the Analects.
+
+萬方有罪，罪在朕躬。
+
+"Whoever is sinful, the guilt is on my body."
+
+This sentence clearly expresses a monarchist position of politics - one that is shared by both classical Confucianism and medieval Christian political theory. The sovereign, the 君主, is the one who bears the responsibility, and the sins of the 萬方.
+
+Let us simplify and modify this sentence a bit:
+
+君主之國，萬方有罪，罪在君身。
+
+"In a country where monarchs are sovereign, whoever is sinful, the guilt is on the monarch's body."
+
+Now a we can apply a naive application of lax synonymy, say on 萬 ("ten thousand") and 兆 ("trillion"), drawing upon they can both be taken to mean "uncountably many" on a metaphoric level, so $\text{萬} \sim \text{兆}$, so we get
+$$
+\text{君主之國，\underline{萬}方有罪，罪在君身}
+\sim
+\text{君主之國，\underline{兆}方有罪，罪在君身}
+$$
+
+We don't have the full algebraic machinery to justify this yet, but it is reasonable.
+
+What I really want to point out, is that in a sense, 君 and 民 belong to the same class - the same class of objects, political objects that is, that can occupy the position of 君. So in a sense, we can write $\text{君} \sim_{?} \text{民}$. Then, by simply substituting 君 for 民, we get
+
+$$
+\text{\underline{民}主之國，萬方有罪，罪在\underline{君}身} \sim_{?} \text{\underline{民}主之國，兆方有罪，罪在\underline{民}身}
+$$
+
+Which says, "in a country where the people are sovereign, whoever is sinful, the guilt is on the people's body."
+
+This is not a derivation. Or is it? What kind of derivation is this? What kind of rule of inference are we appealing to? And what is the argument sayiing? Are we saying if (君主之國，萬方有罪，罪在朕躬) and $\text{君} \sim_{?} \text{民}$ then we can derive (民主之國，萬方有罪，罪在民身)? What laws govern the behaviour of the $\sim_{?}$? Are they the same as the laws governing the behaviour of $\sim$?
+
+\subsection{The Core Behaviour of Synonym Quotient Siumatgwoons}
+
+One core behaviour governing a siumatgwoon with synonymns, and its associated synonym quotient siumatgwoon ($S/\{\sim_i\}$) is that
+
+$$[a] = [b] \iff a\sim_i b \text{ for some } \sim_i$$
+
+In my mind, the way I think about the $\iff$ symbol is that $\phi \iff \psi$ says $\phi \models \psi$ and $\psi \rmodels \phi$.
+
+With this armed in hand, can we now explore the world of how synonyms can be exchanged in composites? Such how atomics may be switched in elementals and compounds, how prefixes and suffixes may be switched in words, how words may be switched in sentences, and how sentences may be switched in paragraphs, and so on.
+
+One promising candidate seems to be this: if $[ab]=[cd]$ and $a\sim x$ then $[ax] = [cd]$.
+
+But this introduces some problems on the $\sim$ relation(s) involved. Let us explicate what $[ab] = [cd]$ says. $[ab] = [cd]$ means $ab \sim_i cd$ for some $\sim_i$. Suppose $a \sim_j x$, given that we have two, not necessarily identitcal synonym relations $\sim_i$ and $\sim_j$, well - what does it mean? Is the new $[ax]=[cd]$ governed by $\sim_i$ or $\sim_j$?
+
+Naively, we may just let it pass, and assert and make an axiom out of this:
+$$ [ab] = [cd]_{(\sim_i)}, a\sim_j x \models [ax] = [cd] _{(\sim_i)} $$
+%  mark this somehow
+Perhaps this suggests that the sentence, or the higher order $\sim$, which governs over higher order compounds rather than the lower order ones, takes precedence and dominance. This might be intuitively appealing. After all, it seems reasonable to say that if two words are synonymous then surely you can swap them out in a sentence. But just because two sentences are synonymous doesn't mean the words, or the subjects in the sentence are synonymous. Id est:
+
+$$\sim_j > \sim_i$$
+
+Obviously, this gives us another something for us to potentially axiomatize and structuralise, which means there's another structure here to explore, and axioms for us to configure and callibrate - but let's ignore that for now.
+
+醫 毉 嫛
+But doesn't this break in the case 醫 毉 嫛? From variant sinoglyphs, we know:
+
+$$[\text{醫}]=[\text{毉}]=[\text{嫛}] $$
+
+And the reason why this chain is admitted as plausible as per the siumatgwoon embedded in the Sinoglyphs is that in Sinitic metaphysics, women 女 and witches 巫 are synonymous, (in a sense, obviously). Hence, $\text{女}\sim_j\text{巫}$. And it is because of this synonymity, that writers, calligraphists, and the extended literati, have evolved to collectively grant legitimacy to this variant exchange symbolized by $[\text{醫}]=[\text{毉}]=[\text{嫛}]$.
+
+What we want, is some kind of rule of inference that captures the gist of this proto-rule, this custom, this convention.
+
+Suppose we start with $$[\text{醫}]=[\text{毉}]$$
+which means $\text{醫}\sim_i\text{毉}$, but since we also know $\text{女}\sim_j\text{巫}$, by the intuition above, we can then say that $\text{醫}\sim_i\text{毉} \sim_i \text{毉}\sim_i\text{巫}$, and so $\text{醫}\sim_i\text{嫛}$.
+
+And
+
+and
+
+note that the 医殹醫毉嫛𮋺 set of variants is a very valuable example and test case for our axioms born out of intuitions. It is one of the few sinoglyphs with two operating semanophores, where one is switched out amongst variants.
+
+Now something trickier - but something we'd probably would very much want - is it possible to produce an axiom such that we can "cancel" out irrelevant components from synonymns so that the "irrelevant" components are eliminated, leaving us only the core synonymous components - that are in a sense responsible for the synonymn of the compound? Now this is very tricky. The sinoglyphs seem to give examples for and against this, sometimes it runs but others it doesn't - probably because the deep underlying aesthetic and associations were not fully graphically expressed.
+
+If we have to reason backwards as to why  $\text{女}\sim_j\text{巫}$ from $\text{醫}\sim_i\text{嫛}$, one might say that's because all the other components are the same in both cases, and so the only difference is the 女 and 巫. In the particular case of $\text{醫}\sim_i\text{嫛}$, they both share 医殳, the only difference is the 女 and 巫.
+
+In a sense, one can perhaps treat the phonetic component, the name 殳 as an object in of itself. If you view it such a way, then you have
+
+$$\text{醫}=\text{医}*\text{女}*\text{殳} = (\text{医}*\text{女})_{\text{殳}}$$
+
+So, perhaps a promising axiom to capture this is:
+
+If $[x]=[y]$ and the components of $x$ is $X$ and that of $y$ is $Y$, and if $X - X \cup Y = Y - X \cup Y = \{a_1, a_2, \ldots, a_n\}$ then $a_1 \sim_i a_2 \sim_i \ldots \sim_i a_n$ for some $\sim_i$.
+
+Basically whatever they do not share must synonymous.
+
+This proposal is applicable in $$\text{體} , \text{骵}, \text{躰}, \text{体}$$, which yields,
+$$[\text{骵}]=[\text{躰}]=[\text{体}] \models [\text{骨}]=[\text{身}]=[\text{人}]$$
+% 𲁢
+And in $$\text{信},\text{訫},\text{𬢭},\text{⿰言千},\text{䛨},\text{孞},\text{伩},\text{⿰亻德}$$, it gives us：
+
+$$[\text{信}]=[\text{訫}]=[\text{𬢭}] \models [\text{人}]=[\text{心}]=[\text{身}]$$
+
+$$[\text{信}]=[\text{伩}]=[\text{⿰亻德}]\models [\text{言}]=[\text{文}]=[\text{德}]$$
+
+ But it is not true that 千～人 nor 辛～人 or 辛～心.
+ So where do the chains end?
+ Well, one slapstick way to explain it away is to say that the 言 in $\text{信},\text{訫},\text{𬢭}$ and the 言 in $\text{⿰言千},\text{䛨}$ are not the same - it's just a matter of writing convention that they're assigned the same glyph. "In reality", they are better symbolised as $\text{言}_1$ and $\text{言}_2$ respectively.
+
+ Another way is to perhaps observe that the poetic interpretation of $\text{信},\text{訫},\text{𬢭}$ emphasizes that "trust" 信 emerges from "speech" 言 that come from "man", "heart", or "body", whereas in $\text{⿰言千},\text{䛨}$, it asserts "trust" 信 (or perhaps "trustworthiness") emerges from "speech" 言 that is  "a thousand" 千, or that is "bitter" 辛. Well, the two explanatory structures are not the same... so the factor elimination fails!
+
+ This is a naive justification - but perhaps again offers some kind of further structure for us to define and play around with.
+
+
+
+
+
+ A rose by any other name would smell as sweet.
+
+
+
+
+
+
+
+
+It also succeeds in
+
+信訫𬢭⿰𲁢䛨孞伩⿰亻德
+
+Which would yield
+
+法灋㳒佱𫼒
+
+\section{Homomorphisms}
+
+We will be dealing with simple siumatgwoons here.
+
+\begin{definition}[Homomorphism]
+    A homomorphism is a function $\phi: S \to T$ between two siumatgwoons $S$ and $T$ that preserves the composition and constitution relations, i.e.: for all $a, b \in S$,
+    \begin{itemize}
+        \item $\phi(a * b) = \phi(a) * \phi(b)$
+        \item $a | b$ then $\phi(a) | \phi(b)$
+    \end{itemize}
+\end{definition}
+
+\subsection{Completions}
+
+In algebra, completions come naturally. Groups are naturally and definitionally algebraically complete, so you can't say anything there. But polynomials over fields do not necessarily have solutions to them that exist in underlying field, and so there is an opportunity to discussion completion. In those cases, define a new element $\alpha$ to just by fiat be a solution to the polynomial, and then define a new field that is the smallest field that contains the original field and $\alpha$. And by this act the old field is completed in the sense that a hitherto solutionless polynomial now sees a solution in the extended field. The extended field completes the old field per that polynomial.
+
+In the case of siumatgwoons, completions are far more complicated, because we are dealing with two different relations, composition and constitution. Let us consider what completion in both cases would mean.
+
+But before that, it'd be better to define what an extension is - and from that we approach the notion of completion.
+
+\begin{definition}[Extension]
+    An extension of a siumatgwoon $S$ is a siumatgwoon $S'$ that contains $S$ as a sub-siumatgwoon.
+\end{definition}
+
+% \begin{definition}[Compositional Extension]
+%     Consider a siumatgwoon $S$, where for $a,b \in S$ and $a*b$ does not exist. Define $S(a*b)$ to be a siumatgwoon such that $S(a*b) = S \cup \{a*b\}$.
+% \end{definition}
+
+\begin{definition}[Compositional Extension]
+    Let $S$ be a simple siumatgwoon, and let $a, b \in S$ such that the composition $a * b$ is undefined in $S$. A compositional extension of $S$ by $a * b$, denoted $S(a * b)$, is the minimal siumatgwoon $S' \supseteq S$ satisfying:
+    \begin{itemize}
+        \item $S'$ contains a new element $c \notin S$ such that $c = a * b$ is defined in $S'$,
+        \item The composition operation in $S'$ extends that of $S$, i.e., all compositions defined in $S$ remain unchanged,
+        \item $S'$ satisfies all definitions of siumatgwoon, extended to include $c$ as the composition of $a$ and $b$.
+    \end{itemize}
+\end{definition}
+
+\begin{definition}[Constitutional Extension]
+    Let $S$ be a siumatgwoon, and let $b$ be an emergent object, say of $a$, i.e. $b \in \langle a \rangle$. By definition of hai elements, we know this is to say $a|b$ but there is no way to find a complete set of objects $b_1, \ldots, b_n$ such that $b = a *b_1 * \ldots * b_n$.
+    In a sense, we know that $a$ constitutes $b$, but we are missing some object(s) $c$ to compose with $a$ such that $b = a * c$.
+
+    Let us write $S(a|b)$ to be the siumatgwoon such that $S(a|b) = S \cup \{c\}$ where $c$ is the "missing object" that completes the composition of $a$ and $b$, i.e. $b = a * c$.
+
+    If $a*b \in S$, then $S(a*b) = S$.
+\end{definition}
+
+\begin{definition}[Compositional Completion]
+    A siumatgwoon $S'$ is a compositional completion of $S$ if for every $a, b \in S$, $a*b$ exists in $S'$.
+
+\end{definition}
+
+\begin{definition}[Constitutional Completion]
+    A siumatgwoon $S'$ is a constitutional completion of $S$ if for every $a\in S$, for every $b\in \langle a \rangle \subseteq S$, there exists a $c\in S'$ such that $b = a * c$.
+\end{definition}
+
+Now, before we move on, let us consider our act of the compositional extension. What exactly are we doing there? In the incomplete siumatgwoon $S$, we have an "missing" object $a*b$. In the compositional extension $S(a*b)$, we forcibly conjured up the object $c = a*b$ and added it to $S$. By the Grace of God, $S(a*b)$ is also siumatgwoon. Well, given the nature of the operation, it should seem extremely intuitive, that there's only one way to do this - in other words, if there is a $c^{'}$ where $c^{'}=a*b$, $S(c^{'})$ should be the same as $S(c)$ - they should be isomorphic - there's only a change in names.
+
+\subsection{Subsiumatgwoons}
+
+\begin{definition}[Subsiumatgwoon]
+    A subsiumatgwoon of a siumatgwoon $S$ is a siumatgwoon $T$ such that $T \subseteq S$ and $T$ is a siumatgwoon.
+\end{definition}
+
+Examples of subsiumatgwoons are:
+\begin{itemize}
+
+    \item Any siumatgwoon $S$ is a subsiumatgwoon of itself.
+    \item The set of atomics $A$, elementals $E$, and composites $C$, are all subsiumatgwoons of any siumatgwoon $S$.
+    \item Take any atomic $a \in A$, then $\langle a \rangle$ is a subsiumatgwoon of $S$.
+
+\end{itemize}
+
+With composition partial, any subset of $S$, equipped with the products that happen to land back inside it and with $|$ restricted to it, satisfies the four axioms. So these examples are subsiumatgwoons, and so is every other subset. The notion is cheap until we ask the subset to be closed under the products we care about.
+
+\begin{theorem}[Uniqueness of Compositional Extensions]
+    Let $S_1$ and $S_2$ be two compositional extensions of a siumatgwoon $S$ that adjoin a new element corresponding to $a * b$. Then there exists a unique isomorphism
+\end{theorem}
+
+Now, let us prove that the compositional extension is unique.
+
+\begin{theorem}[Universal Property of the Compositional Extension]
+Let $S$ be a siumatgwoon, and let $a, b \in S$ such that the composition $a * b$ is undefined in $S$. Let $S(a * b)$ be the compositional extension of $S$ in which a new element $c \notin S$ is adjoined such that $c = a * b$, and all other compositions and constitutions from $S$ are preserved.
+
+Let $\iota: S \hookrightarrow S(a*b)$ be the canonical inclusion.
+
+Then for any homomorphism $\phi: S \to T$ into a siumatgwoon $T$, if the composition $\phi(a) * \phi(b)$ is defined in $T$, then there exists a unique homomorphism
+
+$$
+\widetilde{\phi}: S(a*b) \to T
+$$
+
+such that:
+\begin{itemize}
+\item $\widetilde{\phi} \circ \iota = \phi$ (i.e., $\widetilde{\phi}$ extends $\phi$),
+\item $\widetilde{\phi}(a * b) = \phi(a) * \phi(b)$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Let $c \in S(a*b)$ denote the newly adjoined element with the defining relation $c = a * b$. Let $\phi: S \to T$ be a homomorphism such that $\phi(a) * \phi(b)$ is defined in $T$.
+
+We define $\widetilde{\phi}: S(a*b) \to T$ by:
+\begin{itemize}
+\item $\widetilde{\phi}(x) := \phi(x)$ for all $x \in S$,
+\item $\widetilde{\phi}(c) := \phi(a) * \phi(b)$.
+\end{itemize}
+
+Since $S(a*b)$ is defined as the minimal siumatgwoon generated by $S \cup \{c\}$ subject only to the new relation $c = a * b$, and since $\widetilde{\phi}$ respects this relation (because $\widetilde{\phi}(c) = \phi(a) * \phi(b)$), we can uniquely extend $\phi$ to all of $S(a*b)$ by enforcing the siumatgwoon axioms.
+
+To check that $\widetilde{\phi}$ is a homomorphism:
+
+\begin{itemize}
+\item If $x, y \in S$, then $\widetilde{\phi}(x * y) = \phi(x * y) = \phi(x) * \phi(y) = \widetilde{\phi}(x) * \widetilde{\phi}(y)$.
+\item If $x = a$, $y = b$, then $x * y = c$ in $S(a*b)$, and so:
+$$
+\widetilde{\phi}(x * y) = \widetilde{\phi}(c) = \phi(a) * \phi(b) = \widetilde{\phi}(a) * \widetilde{\phi}(b).
+$$
+\item Constitution relations are preserved because no new ones are introduced except those implied by $c = a * b$, and $\phi$ already preserves all relations on $S$.
+\end{itemize}
+
+Uniqueness: If there were another homomorphism $\psi: S(a*b) \to T$ with $\psi \circ \iota = \phi$ and $\psi(a * b) = \phi(a) * \phi(b)$, then by minimality of $S(a*b)$ and the defining relation $c = a * b$, the image of $c$ must be $\phi(a) * \phi(b)$, and hence $\psi = \widetilde{\phi}$ on all of $S(a*b)$. So $\widetilde{\phi}$ is unique.
+\end{proof}
+
+\begin{corollary}[Uniqueness of Compositional Extensions]
+Let $S_1$ and $S_2$ be two compositional extensions of a siumatgwoon $S$ that adjoin a new element corresponding to $a * b$. Then there exists a unique isomorphism
+
+$$
+f: S_1 \xrightarrow{\sim} S_2
+$$
+
+such that:
+\begin{itemize}
+\item $f$ restricts to the identity on $S$,
+\item $f(a * b) = a * b$ (i.e., the newly adjoined composites correspond under the isomorphism).
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+By Theorem 2, both $S_1$ and $S_2$ satisfy the same universal property: any homomorphism from $S$ into a siumatgwoon where $a * b$ is defined uniquely extends to a homomorphism from $S_1$ or $S_2$. In particular, we can define a homomorphism $f: S_1 \to S_2$ that is the identity on $S$ and sends the adjoined element in $S_1$ to the adjoined element in $S_2$, both playing the role of $a * b$.
+
+Similarly, we get a homomorphism $g: S_2 \to S_1$ defined in the same way. By uniqueness, $f \circ g = \mathrm{id}_{S_2}$ and $g \circ f = \mathrm{id}_{S_1}$, hence $f$ is an isomorphism.
+\end{proof}
+
+% Suppose (\psi : S(a*b) \to T) is another homomorphism such that
+% (\psi \circ \iota = \phi) anI thid (\psi(a*b) = \phi(a)*\phi(b)).
+
+% Every element of (S(a*b)) is either:
+
+% 1. an element of (S), or
+% 2. the newly adjoined element (a*b), or
+% 3. obtained from these using the existing compositions and constitution relations.
+
+% On elements of (S), we have
+% [
+% \psi(x) = \phi(x) = \widetilde{\phi}(x)
+% \quad\text{for all } x \in S,
+% ]
+% since both (\psi) and (\widetilde{\phi}) extend (\phi).
+
+% On the new element (a*b), we have
+% [
+% \psi(a*b) = \phi(a)*\phi(b) = \widetilde{\phi}(a*b)
+% ]
+% by assumption.
+
+% Since both maps are homomorphisms and agree on all generators of (S(a*b)), they must agree on every element of (S(a*b)). Hence
+% [
+% \psi = \widetilde{\phi}.
+% ]
+
+% Therefore, (\widetilde{\phi}) is unique.
+\section{Ateji　当て字}
+
+What is the Ateji? It is a pan-sinosphere way of using Chinese characters to represent sounds of a word, where the Chinese characters chosen to represent the sound are themselves semantically related to the meaning of the word itself. It is a usage that is seen in every sinoglyph-using writing system, and is intimately related to the evolution of the phonosemantic character, and the Kana syllabary. The Japanese term of the phenomenon is chosen to ground our discussion because the Japanese have the most evolved, sophisticated, and widespread usage of ateji in the Sinosphere.
+
+In typical usage, however, the term "ateji" refers to the Japanese practice of using Chinese characters for their sound value, regardless of whether the characters chosen are semantically related to the meaning of the word itself. In some cases, the sinoglyphs chosen do indeed semantically hint or are related to the meaning of the word itself. In our discussion, we will only consider the more restricted case - where the sinoglyphs chosen are indeed semantically related to the meaning of the word itself - and we will treat "ateji" to mean that.
+
+Here are some examples of ateji in Japanese.
+
+\begin{center}
+\begin{tabular}{lll}
+護美 & ゴミ & rubbish \\
+倶楽部 & クラブ & club \\
+珍紛漢紛 & ちんぷんかんぷん & \\
+珍糞漢糞 & ちんぷんかんぷん & \\
+出鱈目 & でたらめ & \\
+時計 & とけい & \\
+馬鹿 & ばか & \\
+滅茶苦茶 & めちゃくちゃ & \\
+滅多 & めった & \\
+瓦楽多 & がらくた & \\
+伽藍堂 & がらんどう & \\
+愚図愚図 & ぐずぐず & \\
+頓痴気 & とんちき & \\
+浪漫 & ロマン & \\
+大丈夫 & だいじょぶ & \\
+\end{tabular}
+\end{center}
+
+In the \textit{Man'yōshū}, the poem on the plum blossom is written three ways at once, as man'yōgana, as a glossed reading, and as a Chinese paraphrase.
+
+\begin{verse}
+0816　【承前，卅二之二。】\\
+烏梅能波奈　伊麻佐家留期等　知利須義受　和我霸能曾能爾　阿利己世奴加毛　【少貳小野大夫。】\\
+梅花うめのはな　今咲いまさける如ごと　散過ちりすぎず　我わが家園へのそのに　在ありこせぬかも\\
+今見此梅花　盛咲之後未散盡　風情洽宜矣　還願吾家庭園間　殘梅如是莫盡落
+\end{verse}
+
+また、夏目漱石が、当て字をよく用いていた作家として有名である。
+
+音義兼譯, also called 音義雙譯, is the same device under another name: phono-semantic matching.
+
+\begin{center}
+\begin{tabular}{ll}
+威而剛 & Viagra \\
+万维网 & World Wide Web \\
+黑客 & hacker \\
+雷射 & laser \\
+可口可樂 & Coca-Cola \\
+彭定康 & Christopher Patten \\
+世界語、愛斯不難讀 & Esperanto \\
+阿斯匹靈 & aspirin \\
+德律風 & telephone \\
+馬達 & motor \\
+幽默 & humour \\
+\end{tabular}
+\end{center}
+
+英吉利, 德意志, 美利堅合眾國.
+
+Shanghainese has the same habit. 江摆渡, \textit{kaonpadu}, is the comprador, the 洋行買辦; a steamer is 司汀巴, \textit{sythinpo}.
+
+\begin{definition}[Ateji]
+    An object $s \in S$ is an ateji if $s$ is an emergent object $s= a_{x}$, i.e. $s\in\langle a \rangle$, where $x = x_{1} * \cdots * x_{n}$ (i.e. $x$ is a composite object) and $s= a_{x} \sim x_{1} * \cdots * x_{n}$.
+
+    In other words, an object $s$ is an ateji if and only if it is an emergent object, and is synonymous with a composite object.
+
+    A symbol $s \in S$ is an ateji if $s$ is a phonosemantic character $s= a_{x}$ where $x = x_{1} * \cdots * x_{n}$ (i.e. $x$ is a compound ideograph) and $s=a_{x} \sim x_{1} * \cdots * x_{n}$.
+\end{definition}
+
+The first reaction I felt is that there's something eerily self-referential here in the mechanism of the ateji - something very Godelian. But let us not get too excited yet.
+
+\begin{verse}
+いろはにほへと　ちりぬるを\\
+わかよたれそ　つねならむ\\
+うゐのおくやま　けふこえて\\
+あさきゆめみし　ゑひもせす
+\end{verse}
+
+\begin{verse}
+色は匂へど　散りぬるを\\
+我が世誰ぞ　常ならむ\\
+有為の奥山　今日越えて\\
+浅き夢見し　酔ひもせず
+\end{verse}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{ccccccc}
+以〈伊〉 & 呂〈路〉 & 波〈八〉 & 耳〈尓〉 & 本〈保〉 & へ〈反〉 & 止〈都〉 \\
+千〈知〉 & 利〈理〉 & 奴〈沼〉 & 流〈留〉 & 乎〈遠〉 & 和〈王〉 & 加〈可〉 \\
+餘〈与〉 & 多〈太〉 & 連〈礼〉 & 曽〈租〉 & 津〈ツ〉 & 祢〈年〉 & 那〈奈〉 \\
+良〈羅〉 & 牟〈无〉 & 有〈宇〉 & 為〈謂〉 & 能〈乃〉 & 於 & 久〈九〉 \\
+耶〈也〉 & 万〈末/麻〉 & 計〈介/気〉 & 不〈布/符〉 & 己〈古〉 & 衣〈延〉 & 天〈弖〉 \\
+阿〈安〉 & 佐〈作〉 & 伎〈畿〉 & 喩〈由〉 & 女〈馬/面〉 & 美〈弥〉 & 之〈志/士〉 \\
+恵〈會/廻〉 & 比〈皮/非〉 & 毛〈文/裳〉 & 勢〈世〉 & 須〈寸〉 & & \\
+\end{tabular}
+\end{center}
+
+\begin{verse}
+{\taigi Aniccā vata saṅkhārā uppādavayadhammino,}\\
+{\taigi Uppajjitvā nirujjhanti tesaṃ vūpasamo sukho.}
+\end{verse}
+
+\begin{verse}
+諸行無常　是生滅法\\
+生滅滅已　寂滅為楽
+\end{verse}
+
+\begin{center}
+\begin{tabular}{ll}
+諸行無常 & 色は匂へど散りぬるを \\
+是生滅法 & 我が世誰ぞ常ならむ \\
+生滅滅已 & 有為の奥山今日こえて \\
+寂滅為楽 & 浅き夢見し酔ひもせず \\
+\end{tabular}
+\end{center}
+
+\section{Opposites}
+
+It is very natural for us to think of "opposite" qualities adhering to a concept. Intuitively, we'd think that qualities, attributes, predicates, properties, are "opposite" or "opposed" to each other if they cannot coexist or simultaneously adhere to the same object. In other words, we'd think that qualities are opposites if they are mutually exclusive. An object can be red, or not red, or neither red nor not red, but it cannot be simultaneously be red and not red.
+
+Given our natural tendencies and naturally enabled capability to speak of "not-something", it is very attractive to speak of the opposites or negations of the objects in a siumatgwoon. Obviously, a great deal of our intuition and confidence in speaking about "nots" are anchored in the infrastructure granted to us in propositional logic. But we are talking about negations of objects in a logic of metaphysics. It is to talk about "not" things. It is to talk about not apples, not red, not great. But are they really things?
+
+What is the opposite of "up"? "Down" clearly - as anyone would immediately reply. But "right", "left", "forward", "backward" are also "not-up"s.
+
+This suggests that
+
+\section{Chinese characters as chemical formulae}
+
+Consider some of these Cantonese words:
+
+\begin{center}
+\begin{tabular}{c}
+\hz{伊挹} \\
+\hz{齮齕}/\hz{𤯄𤮿} \\
+\hz{呢愒} \\
+\hz{㪐㩿}/\hz{𱐰𫧱} \\
+\hz{𥩢𫸴} \\
+\hz{叾𱒑}
+\end{tabular}
+\end{center}
+
+These are most likely what the Chinese would classify as 連綿詞 - multisyllabic words where the individual syllables are not themselves carriers of meaning. As such, the individual characters in these words are almost never written with different semanophores. It's almost always the same semanophore in both. While there might be different semanophores used, the semanophore is the same for the whole word.
+
+Let's take a look at this 伊挹, in jyutcitzi it is . It may plausibly be paired with 女 (if thou art sexist) 忄 (if thou doth think to flirt is with the heart), and 言 (if thou art a poet), 扌 (if thou art handsy), and 色 (if thou art a pervert), 氵 (if the flirtation has already squirted, or thou art cantonese and thinks flirting involves spending a lot of money).
+
+%  draw a pentagramic structural chemical formulae where
+%  is attached with 女  忄 言 扌  色 and
+%  and is attached with 女  忄 言 扌  色
+%  do not delete these comments
+
+\setchemfig{atom sep=3em}
+\definesubmol{\jijapPenta}{%
+  (-[:90]{\hz{女}})%
+  (-[:162]{\hz{忄}})%
+  (-[:234]{\hz{言}})%
+  (-[:306]{\hz{扌}})%
+  (-[:18]{\hz{色}})%
+}
+
+\begin{center}
+\chemfig{
+  {\jz{}}!{\jijapPenta}
+  -[:0,2.8]
+  {\jz{}}!{\jijapPenta}
+}
+\end{center}
+
+In a sense you can factorize them?
+
+\begin{center}
+\chemfig{
+  {(\jz{}-\jz{})}!{\jijapPenta}
+}
+\end{center}
+
+\setchemfig{atom sep=3em}
+\definesubmol{\gigatHexa}{%
+  (-[:90]{\hz{齒}})%
+  (-[:150]{\hz{忄}})%
+  (-[:210]{\hz{言}})%
+  (-[:270]{\hz{色}})%
+  (-[:330]{\hz{惡}})%
+  (-[:30]{\hz{甘}})%
+}
+
+\begin{center}
+\chemfig{
+  {\jz{}}!{\gigatHexa}
+  -[:0,2.8]
+  {\jz{}}!{\gigatHexa}
+}
+\end{center}
+
+\begin{center}
+\chemfig{
+  {(\jz{}-\jz{})}!{\gigatHexa}
+}
+\end{center}
+
+% \subsection{Sample structural formulae}
+
+% A few chemical structures, for later comparison with glyphic composition:
+
+% \begin{center}
+% \begin{tabular}{cc}
+% Ethanol & Acetic acid \\
+% \chemfig{CH_3-CH_2-OH} & \chemfig{CH_3-C(=O)-OH} \\[2em]
+% Acetone & Isopropanol \\
+% \chemfig{CH_3-C(=O)-CH_3} & \chemfig{CH_3-CH(-[2]OH)-CH_3} \\[2em]
+% Benzene & Phenol \\
+% \chemfig{*6(-=-=-=)} & \chemfig{*6(-=-(-OH)=-=)} \\[2em]
+% \multicolumn{2}{c}{Aspirin} \\
+% \multicolumn{2}{c}{\chemfig{*6(-=-(-O-C(=O)-CH_3)=(-COOH)-=)}}
+% \end{tabular}
+% \end{center}
+
+% And a simple oxidation scheme:
+
+% \begin{center}
+% \schemestart
+% \chemfig{CH_3-CH_2-OH}
+% \arrow{->[$\mathrm{Cr_2O_7^{2-}}$][$\mathrm{H^+}$]}
+% \chemfig{CH_3-C(=O)-H}
+% \schemestop
+% \end{center}
+
+% % do not delete.
+% % 言- 女，忄 - 
+
+% \begin{center}
+%     \chemfig{
+%     {\hz{言}}(-[2]{\jz{女}\hz{忄}})({\jz{忄}}{\hz{言}})
+%     -{\jz{忄}{\hz{說}}}
+%     -{\jz{忄}{\hz{話}}}
+%     -{\jz{忄}{\hz{話}}}
+%     }
+% \end{center}
+
+% \begin{center}
+%     \chemfig{
+%     H-{\jz{}}(-[2]H)(-[6]O-H)
+%     -{\jz{}}(=[:90]O)
+%     -{\jz{}}(-[2]H)(-[6]O-H)
+%     -{\jz{}}(-[2]O-H)(-[6]H)
+%     -{\jz{}}(-[2]H)(-[6]O-H)
+%     -{\jz{}}(-[2]H)(-[6]H)
+%     -O-H
+%     }
+% \end{center}
+
+% \begin{center}
+% \chemfig{
+% {\hz{天}}
+% (-[2]{\jz{你的𠄡文字符}})
+% (-[4]{\hz{地}})
+% (-[6]{\hz{人}})
+% -{\hz{香港}}
+% (=[2]{\jz{另一個字}})
+% -{\hz{粵}}
+% }
+% \end{center}
+
+
+
+% \chapter{㕦󱝚證明}
+% 㕦=可想像*((*大)*)
+
+
+% 㕦=(可想像*(*大))*
+
+% 存在｜(可想像*(*大))
+
+
+
+
+The siumatgwoon investigation so far has been very algebraic and its approach and perspective. Not very “sentential” or “Aristotelian” at all. I am not extracting sentence structures and formalizing them like Aristotle or Panini. I am studying the mathematical object as if it is a group or a ring. Unlike traditional approaches to logic where I define a list of symbols and the rules for their composition such that the composed is a well formed formula such that it would have sense, thereby allowing us to simply focus on the evaluation question of whether it is true or false, the current naive composition rules allowed by the siumatgwoon rules allow for the naive and structureless production of symbol strings. there’s no connection between the structure of those strings and their sense. In propositional logic and predicate logic this is not a problem because there are rules as to what a well formed formula is and all well formed formula are sensible and can therefore be subjected to questions or whether it is true or false.  As such, there’s no real exercise of logic. Logic is about entailment, and entailment is about the preservation of truth because of structure. There is no entry point for an investigation of the preservation of truth here. 
+
+Perhaps a naive and straightforward and even perhaps enticing and intuitive approach to building a sentence construction rule set of siumatgwoon is to perhaps simply treat all strings constructed from symbols taken from a siumatgwoon to be sub propositional or sub predicate structures. In other words the strings composed by siumatgwoon symbols are the atomistic propositions in propositional logic, the predicate and names in predicate logic. 
+
+This is very attractive because it basically takes us to the old question of analyticity. Kantian analyticity. “The predicate is contained within the subject”. The kind of analyticity that Quine tried to kill. “All bachelors are unmarried” is a tautology. But you cannot see its tautologicality by naive predicate translation. You need to decompose the predicate “bachelor” and argue “unmarried” is “contained” within the concept of “bachelor”. This is where a siumatgwoon logic could live
+
+Bachelor = 單身男士
+Unmarried = 未婚
+
+“All bachelors are unmarried” = forall x (單身男士x —> 未婚x) 
+
+單身 | 單身男士
+∴單～非有偶
+單身～非有偶身
+∴有偶身～已婚
+∴非有偶身～非已婚
+非已～未
+∴非已婚～未婚
+Then we just need one more rule of inference to port over this “subatomic” subpredicate siumatgwoon manipulation over to the surface level ecosystem of predicate logic. 
+
+“All men are mortal” = forall x (人x —> 必有一死x) 
+
+人 ～一生 （則天文字）
+一生～一未死
+
+未死～必會死
+\ldots
+
+It seems this suggests the siumatgwoon must itself contain quasi logical symbols for negation like 不 非 and modality and tense markers like 必 未…?
+
+Does this approach make sense…?
+
+
+The potential for equations 
+
+The example of 聽
+
+聽 =耳王十目一心
+～(耳王)(十目)(一心)
+～(耳王)(直心)
+
+(直心)～德
+
+聽 ～(耳王)德
+
+by assertion, the masses also say 
+聽 ～(耳德)
+聽~吤~听~𠯸～𪢧～⿰身𢛳～𦕘
+

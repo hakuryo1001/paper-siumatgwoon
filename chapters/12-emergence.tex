@@ -1,0 +1,494 @@
+\section{The algebra of emergence}
+
+A siumatgwoon carries two relations. Composition builds decompositions, and the leaves of those decompositions determine the factor order. Constitution is the wider order: it contains the factor order, and in a simple siumatgwoon it is a partial order with finite down-sets. The 系 of a glyph, and the emergence gap inside it, are what constitution sees and factorhood does not. The difference of the two orders is itself a mathematical object, and it supports four questions.
+
+What structure do the 系 have, as families? How does emergence arise, pass into a compound, and go out? Which new objects, and which new universes, can be added to a given one? When glyphs are written in a row and read as a predicate, how much of this structure is still there?
+
+Composition is what produces the factor order. After that, a large part of the theory of the 系 is the theory of two nested partial orders, and does not mention a product again. The products return when emergence is asked to move through a compound, and when a universe is asked to grow.
+
+Throughout this section $S$ is a finite simple siumatgwoon. Thus $|$ is a partial order, $\mathrel{|_0}$ is contained in $|$, and both $\mathrm{Up}(x)$ and $\mathrm{Down}(x)$ are finite. The emergence gap and the 系 keep the meanings they already have:
+\[
+\mathrm{Em}(x)=\mathrm{Up}(x)\setminus\mathrm{Up}_0(x), \qquad \langle x\rangle=\{x\}\cup\mathrm{Em}(x).
+\]
+The head $x$ lies in both $\mathrm{Up}_0(x)$ and $\langle x\rangle$, and it is the only glyph that does.
+
+\subsection{What the 系 records}
+
+The factor order, the constitution order, and the family of all 系 are three presentations of one comparison. Any two of them determine the third.
+
+\begin{theorem}[Reconstruction]\label{thm:reconstruction}
+For each $x\in S$,
+\begin{align*}
+\mathrm{Up}(x)&=\mathrm{Up}_0(x)\cup\langle x\rangle,\\
+\mathrm{Up}_0(x)&=\{x\}\cup\bigl(\mathrm{Up}(x)\setminus\langle x\rangle\bigr),\\
+\langle x\rangle&=\{x\}\cup\bigl(\mathrm{Up}(x)\setminus\mathrm{Up}_0(x)\bigr).
+\end{align*}
+The principal up-sets of an order determine the order. Hence any two of $|$, $\mathrel{|_0}$, and the indexed family $\bigl(\langle x\rangle\bigr)_{x\in S}$ determine the third.
+\end{theorem}
+\begin{proof}
+The third identity is the definition of the 系, via Lemma \ref{lem:hai-via-em}. The first is the partition of $\mathrm{Up}(x)$ into the objects that have $x$ as a factor and the objects that do not, with the head restored to the 系. The second puts the head back into the factor up-set and leaves there everything in $\mathrm{Up}(x)$ that the 系 refused.
+
+A relation $a|b$ holds exactly when $b\in\mathrm{Up}(a)$, and $a\mathrel{|_0}b$ holds exactly when $b\in\mathrm{Up}_0(a)$. So each of the two families of principal up-sets determines its order, and the three identities convert either order together with the 系 into the other order, or the two orders into the 系.
+\end{proof}
+
+The 系 is therefore a complete record of the difference between factorhood and constitution. It is not a complete record of composition. The factor order knows which glyphs occur as leaves, and it does not know the order of the branches. On $\{\text{木},\text{口},\text{杏}\}$, the single product $\text{杏}=\text{木}*\text{口}$ and the single product $\text{杏}=\text{口}*\text{木}$ induce the same factor order. Adding $\text{呆}$ as a second glyph distinguishes them, which is a change in the underlying set, not a change the factor order can see while the set is held fixed.
+
+\subsection{The order of the 系}
+
+Inclusion of 系 defines a third partial order, sitting inside constitution and meeting factorhood only at equality.
+
+\begin{definition}[系 order]\label{def:hai-order}
+Write $x\preceq_{H} y$ when $\langle y\rangle\subseteq\langle x\rangle$.
+\end{definition}
+
+\begin{theorem}[The 系 order]\label{thm:hai-order}
+The relation $\preceq_{H}$ is a partial order, and $x\preceq_{H} y$ implies $x|y$. If besides $x\mathrel{|_0} y$, then $x=y$.
+\end{theorem}
+\begin{proof}
+Inclusion of sets is reflexive and transitive, so $\preceq_{H}$ is. If $\langle y\rangle\subseteq\langle x\rangle$, then $y\in\langle y\rangle$ gives $y\in\langle x\rangle$, hence $x|y$. Antisymmetry of $\preceq_{H}$ follows from antisymmetry of $|$.
+
+The 系 of $x$ meets the factor up-set of $x$ only in the head. So if $x\preceq_{H} y$ and $x\mathrel{|_0} y$, the glyph $y$ lies in both, and $y=x$.
+\end{proof}
+
+Factorhood and the 系 order are two partial orders contained in constitution, and a pair related by both is a pair of equal glyphs. The 系 order holds between $x$ and $y$ when the whole family headed by $y$ still emerges from $x$, rather than merely when $y$ itself does.
+
+That last distinction has a direct test.
+
+\begin{theorem}[Stable emergence]\label{thm:stable-emergence}
+For distinct $x$ and $y$, one has $x\preceq_{H} y$ if and only if $y\in\mathrm{Em}(x)$ and $\mathrm{Em}(y)\cap\mathrm{Up}_0(x)=\emptyset$.
+\end{theorem}
+\begin{proof}
+Suppose $x\preceq_{H} y$ and $x\neq y$. Then $y\in\langle x\rangle$ and $y\neq x$, so $y\in\mathrm{Em}(x)$. If some $z$ lay in both $\mathrm{Em}(y)$ and $\mathrm{Up}_0(x)$, then $z\in\langle y\rangle\subseteq\langle x\rangle$, so $z$ would lie in $\langle x\rangle\cap\mathrm{Up}_0(x)$, forcing $z=x$. But $z\in\mathrm{Em}(y)$ means $y|z$ and $y\neq z$, and $y\in\langle x\rangle$ means $x|y$, so $x|y|x$ and antisymmetry give $x=y$, against the hypothesis.
+
+Conversely, $y\in\mathrm{Em}(x)$ puts $y$ in $\langle x\rangle$. Take any $s\in\langle y\rangle$. Transitivity gives $x|s$. The glyph $s$ is not $x$, for $s=x$ would mean $y|x|y$ and so $x=y$. If $s=y$, then $x$ does not factor $s$, because $y$ emerged from $x$. If $s\in\mathrm{Em}(y)$, the second hypothesis says that $x$ does not factor $s$. In every case $s\in\langle x\rangle$.
+\end{proof}
+
+Emergence of a single glyph, and emergence stable under every further emergence from that glyph, are different relations. Both are defined from $|$ and $\mathrel{|_0}$. Neither is an extra axiom.
+
+\subsection{Signatures}
+
+The 系 order compares the families that glyphs head. The opposite question asks which families a glyph belongs to.
+
+\begin{definition}[Signature]\label{def:signature}
+The signature of $x$ is $\Sigma(x)=\{a\in S:x\in\langle a\rangle\}$. Write $x\preceq_{\Sigma} y$ when $\Sigma(x)\subseteq\Sigma(y)$.
+\end{definition}
+
+Since $x\in\langle x\rangle$, the signature of $x$ contains $x$. If $\Sigma(x)\subseteq\Sigma(y)$, then $x\in\Sigma(y)$, so $y\in\langle x\rangle$ and $x|y$. Inclusion of signatures is therefore a partial order contained in constitution. It meets factorhood only at equality. If $x\preceq_{\Sigma} y$ and $x\mathrel{|_0} y$, then $y\in\langle x\rangle$ and $y\in\mathrm{Up}_0(x)$, so $y=x$.
+
+The two orders need not agree. Let $S=\{a,b,c,d\}$, with the single product $a*a=c$ and with constitution the chain $a|b|c|d$. The product puts $a$ among the factors of $c$, and nowhere else. The 系 and the signatures are then:
+
+\begin{center}
+\begin{tabular}{ccc}
+Glyph & 系 & Signature \\
+\hline
+$a$ & $a$, $b$, $d$ & $a$ \\
+$b$ & $b$, $c$, $d$ & $a$, $b$ \\
+$c$ & $c$, $d$ & $b$, $c$ \\
+$d$ & $d$ & $a$, $b$, $c$, $d$ \\
+\end{tabular}
+\end{center}
+
+The glyph $c$ is missing from the 系 of $a$ because $a$ factors $c$. It is present in the 系 of $b$, which does not factor it. Reading the inclusions off the table, the 系 order has $b\preceq_{H} c\preceq_{H} d$ and $a\preceq_{H} d$, while $a$ is incomparable with both $b$ and $c$. The signature order has $a\preceq_{\Sigma} b\preceq_{\Sigma} d$ and $c\preceq_{\Sigma} d$, while $c$ is incomparable with both $a$ and $b$. In one direction $b$ stands below $c$; in the other, $a$ stands below $b$.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=1pt}, baseline]
+  \node at (0,2.15) {系 order};
+  \node (a) at (0,0) {$a$};
+  \node (b) at (1.1,0) {$b$};
+  \node (c) at (1.1,0.9) {$c$};
+  \node (d) at (0.55,1.8) {$d$};
+  \draw (a) -- (d);
+  \draw (b) -- (c) -- (d);
+  \draw (b) -- (d);
+\end{tikzpicture}
+\hspace{3em}
+\begin{tikzpicture}[every node/.style={inner sep=1pt}, baseline]
+  \node at (0.5,2.15) {signature order};
+  \node (a) at (0,0) {$a$};
+  \node (b) at (0,0.9) {$b$};
+  \node (c) at (1.1,0.9) {$c$};
+  \node (d) at (0.55,1.8) {$d$};
+  \draw (a) -- (b) -- (d);
+  \draw (c) -- (d);
+\end{tikzpicture}
+\end{center}
+
+One order compares the families a glyph heads. The other compares the families a glyph belongs to. The second is the one that organises the algebra generated by taking unions and intersections of 系.
+
+\subsection{The lattice of the 系}
+
+Let $\mathcal{H}(S)=\{\langle x\rangle:x\in S\}$. This collection is not, in general, closed under union or intersection. Let $\mathcal{L}_{H}(S)$ be the family of all sets obtained from the principal 系 by finite unions and finite intersections, together with $\emptyset$ and $S$. It is a bounded distributive lattice. The empty set has to be named separately: in the chain just built, every 系 contains $d$, so no intersection of them is empty. The whole set $S$ does not need a separate clause, because every glyph lies in its own 系 and the union of all the principal 系 is $S$.
+
+\begin{theorem}[Representation of the 系 lattice]\label{thm:hai-lattice}
+$\mathcal{L}_{H}(S)$ is the lattice of up-sets of $(S,\preceq_{\Sigma})$.
+\end{theorem}
+\begin{proof}
+A principal 系 is an up-set of the signature order. If $x\in\langle a\rangle$ and $x\preceq_{\Sigma} y$, then $a\in\Sigma(x)\subseteq\Sigma(y)$, so $y\in\langle a\rangle$. Finite unions and intersections of up-sets are up-sets, and so are $\emptyset$ and $S$.
+
+In the other direction, the principal up-set of $x$ in the signature order is the intersection of the principal 系 that contain $x$:
+\[
+\{y:x\preceq_{\Sigma} y\}=\bigcap_{a\in\Sigma(x)}\langle a\rangle.
+\]
+Membership in the intersection says that every 系 containing $x$ contains $y$, which is $\Sigma(x)\subseteq\Sigma(y)$. Every up-set is a union of principal up-sets. Finiteness keeps the union and the intersection finite, so every up-set lies in $\mathcal{L}_{H}(S)$.
+\end{proof}
+
+On the four-glyph chain the signature order has seven up-sets:
+\[
+\emptyset,\;
+\{d\},\;
+\{c,d\},\;
+\{b,d\},\;
+\{b,c,d\},\;
+\{a,b,d\},\;
+S.
+\]
+Four of them are principal 系. The other three, $\emptyset$, $\{b,d\}$, and $S$, are produced by intersection or union and have no single head in $S$. A universe of four glyphs has generated a distributive lattice of seven families. The lattice contains families for which the universe has no glyph.
+
+Closing under complements erases that restraint.
+
+\begin{theorem}[Boolean closure]\label{thm:hai-boolean}
+The Boolean algebra of sets generated by $\mathcal{H}(S)$ is the full power set of $S$.
+\end{theorem}
+\begin{proof}
+Each singleton can be cut out of its 系. For every $x$,
+\[
+\{x\}=\langle x\rangle\setminus\bigcup_{y\in\mathrm{Em}(x)}\langle y\rangle.
+\]
+The 系 of $x$ is $\{x\}$ together with $\mathrm{Em}(x)$. Each $y\in\mathrm{Em}(x)$ lies in $\langle y\rangle$, so the union removes every proper member. It does not remove $x$: if $x\in\langle y\rangle$ for such a $y$, then $y|x$, and $y\in\mathrm{Em}(x)$ already gives $x|y$, so antisymmetry forces $x=y$. Every subset of a finite set is a finite union of singletons, and difference is available once complements are.
+\end{proof}
+
+Union and intersection, and nothing else, produce the up-sets of the signature order. Union, intersection, and complement produce every subset. The Boolean algebra can name any collection of glyphs. The positive lattice can name only those collections that the signatures permit. The restrictions worth studying live in the positive lattice: its cardinality, its join-irreducible elements, and which of its members are principal 系.
+
+\subsection{Primitive emergence}
+
+An emergent constitution is either a single step that factorhood does not already provide, or a consequence of such steps. Because down-sets are finite, every strict constitution $a\sqsubset b$ refines to a finite chain of covering relations, steps with nothing strictly between them.
+
+\begin{definition}[Primitive emergence]\label{def:primitive}
+Write $a\lessdot b$ when $a|b$, $a\neq b$, and no glyph lies strictly between them. The primitive emergence basis is
+\[
+B_{S}=\bigl\{(a,b):a\lessdot b\text{ and not }a\mathrel{|_0}b\bigr\}.
+\]
+The emergence rank is $\rho(S)=|B_{S}|$.
+\end{definition}
+
+\begin{theorem}[Emergence basis]\label{thm:emergence-basis}
+Constitution is the reflexive-transitive closure of $\mathrel{|_0}\cup B_{S}$. The set $B_{S}$ is the unique inclusion-minimal set of pairs which, added to factorhood, generates $|$.
+\end{theorem}
+\begin{proof}
+Factorhood and every covering relation are contained in $|$, so the closure is contained in $|$. In the other direction, a strict pair $a\sqsubset b$ decomposes into covering steps, each of which is either a factor relation or a member of $B_{S}$.
+
+For minimality, delete a single pair $(a,b)\in B_{S}$. Any chain of the remaining relations from $a$ to $b$ that took two or more strict steps would place a glyph strictly between $a$ and $b$. The only possible derivation is a single step. That step is not factorhood, by the definition of $B_{S}$, and it is not one of the remaining primitive pairs. So $a|b$ is lost.
+\end{proof}
+
+A finite simple siumatgwoon can therefore be presented by its products together with $B_{S}$, rather than by a table of every constitutional pair. The rank $\rho(S)$ counts the constitutional assertions that composition has not already implied.
+
+On the four-glyph chain, the product $a*a=c$ gives $a\mathrel{|_0}c$, and with it $a|c$. The covering steps are $a\lessdot b$, $b\lessdot c$, and $c\lessdot d$, and none of them is factorhood, so all three lie in $B_{S}$. Transitivity then supplies $a|d$ and $b|d$. The rank is $3$, not $1$: the long constitution $a|d$ is cheap, and each covering step is not.
+
+\subsection{Emergence along a chain}
+
+Up-sets shrink as one moves up: $a|b$ implies $\mathrm{Up}(b)\subseteq\mathrm{Up}(a)$. Emergence gaps do not. On the same chain, $\mathrm{Em}(a)=\{b,d\}$. Relative to $a$, the glyph $b$ emerges, the glyph $c$ does not, because $c$ is the square of $a$, and the glyph $d$ emerges again. Along one chain, emergence appears, drops out, and appears again.
+
+Nothing in simplicity, and nothing in coherence, forbids an arbitrary pattern of this kind.
+
+\begin{theorem}[Arbitrary patterns]\label{thm:arbitrary-emergence}
+Let $(\varepsilon_{1},\ldots,\varepsilon_{n})$ be any finite sequence of zeros and ones. There is a coherent simple siumatgwoon containing a chain $a_{0}\sqsubset a_{1}\sqsubset\cdots\sqsubset a_{n}$ such that $a_{i}\in\mathrm{Em}(a_{0})$ if and only if $\varepsilon_{i}=1$.
+\end{theorem}
+\begin{proof}
+For each index $i$ with $\varepsilon_{i}=0$, adjoin a fresh atomic $t_{i}$ and the single product $a_{0}*t_{i}=a_{i}$. Generate constitution as the reflexive-transitive closure of the chain together with the factor relations of these products.
+
+Each such product is a decomposition of length $2$ into elementals, and it is the only nontrivial decomposition of its root, so the longest decomposition is unique. The glyphs $a_{i}$ with $\varepsilon_{i}=1$, the head $a_{0}$, and the fresh atomics are elemental. The universe is finite, the order is a partial order, and the only products are coherent: the longest decomposition of $a_{0}*t_{i}$ is the product of the two leaves. Factorhood from $a_{0}$ reaches $a_{0}$ itself and exactly those $a_{i}$ for which a product was added. The chain puts every $a_{i}$ in $\mathrm{Up}(a_{0})$. Therefore $a_{i}$ emerges from $a_{0}$ precisely when $\varepsilon_{i}=1$.
+\end{proof}
+
+For a chain of eight steps there are $256$ patterns, and the construction realises each of them. A law which said that emergence, once begun, continues up a chain, or that it never returns after a factor has interrupted it, would be a law about a strictly smaller class of siumatgwoons.
+
+\subsection{The equation of a product}
+
+The gap $\mathrm{Em}(x)$ looks upward, at the objects $x$ constitutes without factoring them. The same difference, read downward, is the set of hidden constituents of $x$.
+
+\begin{definition}[Hidden constituents and novelty]\label{def:novelty}
+\[
+\mathrm{Hid}(x)=\mathrm{Down}(x)\setminus\mathrm{Down}_0(x).
+\]
+When $c=a*b$ is defined, the novelty of the product is
+\[
+N(a,b)=\mathrm{Down}(c)\setminus\bigl(\mathrm{Down}(a)\cup\mathrm{Down}(b)\cup\{c\}\bigr).
+\]
+\end{definition}
+
+A glyph in $\mathrm{Hid}(x)$ constitutes $x$ and is not a factor of $x$. A glyph in $N(a,b)$ constitutes the compound and constitutes neither operand. These are different from the emergence gap, and different again from the emergent content $E(w)$ of a predicate string.
+
+\begin{theorem}[Emergence equation]\label{thm:emergence-equation}
+If $c=a*b$ is defined, then
+\[
+\mathrm{Hid}(c)=\bigl(\mathrm{Hid}(a)\cup\mathrm{Hid}(b)\cup N(a,b)\bigr)\setminus\mathrm{Down}_0(c).
+\]
+\end{theorem}
+\begin{proof}
+By the definition of novelty,
+\[
+\mathrm{Down}(c)=\mathrm{Down}(a)\cup\mathrm{Down}(b)\cup\{c\}\cup N(a,b).
+\]
+Grafting the decomposition of an operand into the corresponding leaf of the two-leaf tree shows $\mathrm{Down}_0(a)\cup\mathrm{Down}_0(b)\cup\{c\}\subseteq\mathrm{Down}_0(c)$. Split each down-set into factors and hidden constituents, subtract $\mathrm{Down}_0(c)$, and the displayed factors are removed. What remains is the claim.
+\end{proof}
+
+Coherence makes the factor set of a product no larger than the factors of its operands, and the equation simplifies.
+
+\begin{theorem}[Coherent form]\label{thm:coherent-equation}
+If $S$ is coherent and $a*b$ exists, then $\mathrm{Down}_0(a*b)=\mathrm{Down}_0(a)\cup\mathrm{Down}_0(b)\cup\{a*b\}$, and
+\begin{align*}
+\mathrm{Hid}(a*b)
+={}& \bigl(\mathrm{Hid}(a)\setminus\mathrm{Down}_0(b)\bigr)
+\cup \bigl(\mathrm{Hid}(b)\setminus\mathrm{Down}_0(a)\bigr)
+\cup N(a,b).
+\end{align*}
+\end{theorem}
+\begin{proof}
+By Theorem \ref{thm:delta-embedding}, coherence means that factorhood is the subterm relation of longest decompositions, and $\Delta(a*b)=\Delta(a)*\Delta(b)$. The proper subterms of that product are the subterms of $\Delta(a)$ and of $\Delta(b)$. This is the stated description of $\mathrm{Down}_0(a*b)$.
+
+The first theorem then deletes $\mathrm{Down}_0(a*b)$ from $\mathrm{Hid}(a)\cup\mathrm{Hid}(b)\cup N(a,b)$. A hidden constituent of $a$ is already outside $\mathrm{Down}_0(a)$, and it is not $a*b$, because $a*b$ does not constitute $a$. It meets $\mathrm{Down}_0(a*b)$ exactly when it lies in $\mathrm{Down}_0(b)$. Novelty was defined to lie outside $\mathrm{Down}(a)\cup\mathrm{Down}(b)\cup\{a*b\}$, which contains $\mathrm{Down}_0(a*b)$. So novelty survives the subtraction intact.
+\end{proof}
+
+The two formulas separate three things a product can do with a constituent. A hidden constituent of an operand remains hidden in the compound, unless the other operand factors it. A constituent hidden on one side and factorial on the other is absorbed: the compound accounts for it. A constituent in the novelty set is present in the whole and in neither part. The coherent form says that these are the only possibilities, and that novelty is never absorbed by the operands' factors.
+
+The same arithmetic, with the novelty term removed, is what concatenation of predicate strings satisfies. That comparison waits until the strings are back in view. The equation itself belongs to composition.
+
+\subsection{Conjuring an elemental}
+
+The homomorphisms chapter forms a compositional extension $S(a*b)$ by adjoining a new glyph $c$ and the equation $c=a*b$. There is a second, equally definite act, in which the new glyph is introduced by constitutional assertions and by no equation at all.
+
+\begin{definition}[Emergent extension]\label{def:emergent-extension}
+Let $X\subseteq S$ be finite. The emergent extension $S[X]$ is the set $S\cup\{\xi\}$, with $\xi\notin S$, with the products of $S$ and no others, and with the new proper constitutions
+\[
+y|\xi\iff \text{there is }x\in X\text{ such that }y|x,
+\]
+for $y\in S$.
+\end{definition}
+
+\begin{theorem}[Free elemental]\label{thm:free-elemental}
+$S[X]$ is a simple siumatgwoon extending $S$. The down-set of the new glyph is
+\[
+\mathrm{Down}(\xi)=\{\xi\}\cup\bigcup_{x\in X}\mathrm{Down}(x),
+\]
+and $\xi$ lies in $\langle x\rangle$ for every $x\in X$. If $S$ is coherent, so is $S[X]$.
+\end{theorem}
+\begin{proof}
+The union of the down-sets of the members of $X$ is a down-set, and $\xi$ is a new maximum above exactly that down-set. Reflexivity, transitivity, and antisymmetry extend, and no product has changed, so the decompositions of the old glyphs are the old decompositions. The new glyph has only the one-leaf decomposition. Finiteness passes to $\mathrm{Down}(\xi)$ because $X$ and the old down-sets are finite. Thus $S[X]$ is simple.
+
+For each $x\in X$ one has $x|\xi$. Nothing is a nontrivial factor of $\xi$, so $x$ is not one, and $\xi\in\langle x\rangle$. Coherence speaks only about products, and the products are untouched.
+\end{proof}
+
+If $X$ is empty, $\xi$ is a new atomic. If $X$ contains two incomparable glyphs, $\xi$ is elemental and the family of its maximal proper constituents has more than one member. Compositional creation and emergent creation are independent operations: one adds an equation, the other adds a head.
+
+The same extension, repeated, separates identity from structure.
+
+\begin{theorem}[Individuation]\label{thm:individuation}
+For any positive integer $n$ there is a simple extension of $S$ containing distinct elementals $\xi_{1},\ldots,\xi_{n}$ with one and the same set of proper constituents. Every permutation of these new elementals extends to an automorphism of the extension that fixes $S$.
+\end{theorem}
+\begin{proof}
+Form $S[X]$ and then repeat the same extension $n$ times on the same set $X$, obtaining $\xi_{1},\ldots,\xi_{n}$. No product relates them, and none constitutes another: each is a maximum over the same down-set. A permutation of them, fixing $S$ and fixing every product, preserves constitution. It is an automorphism.
+\end{proof}
+
+Distinct objects may share every proper constituent. Further extensions may later separate them, by a new product or a new constitution. Until then they differ by identity alone. This is the same pattern as a phonophore used as an index, and the same pattern as the indexed names $\text{白馬}_{1}$ and $\text{白馬}_{2}$ of one descriptive type. The theorem supplies the extension that makes the pattern.
+
+\subsection{Which sets can become objects}
+
+An emergent extension places $\xi$ above the down-closure of $X$, which may be larger than $X$. Reification asks for the proper constituents to be exactly a prescribed set.
+
+\begin{theorem}[Reification]\label{thm:reification}
+Let $X\subseteq S$. There exists a simple extension in which a new glyph $\xi$ satisfies $y|\xi$ if and only if $y\in X$, for every old glyph $y$, if and only if $X$ is finite and a down-set of $(S,|)$.
+\end{theorem}
+\begin{proof}
+In any simple extension the down-set of $\xi$ is finite, so $X$ is finite. If $z|y$ and $y|\xi$, transitivity forces $z|\xi$. So $X$ is a down-set.
+
+Conversely, the emergent extension $S[X]$ places above $\xi$ nothing but $\xi$, and beneath $\xi$ the union of the down-sets of members of $X$. When $X$ is already a down-set, that union equals $X$.
+\end{proof}
+
+A set that is not a down-set cannot be the set of proper constituents of any glyph. Belonging to a family and constituting an object are different conditions, and the difference is transitivity.
+
+A 系 need not be a down-set. In the four-glyph chain, $\langle b\rangle=\{b,c,d\}$, while $a$ constitutes $b$ and $a$ is not in that 系. The smallest down-set that contains $\langle x\rangle$ is
+\[
+\bigcup_{y\in\langle x\rangle}\mathrm{Down}(y).
+\]
+It is the set of constituents that a new glyph would have to accept in order to sit above every member of the 系. The 系 itself may be unreifiable. Its down-closure is the nearest reifiable stand-in.
+
+\subsection{Removing emergence}
+
+The constitutional completion defined among the homomorphisms asks that for every $b\in\langle a\rangle$ there exist a glyph $c$ with $b=a*c$. The head $a$ belongs to $\langle a\rangle$. The equation $a*c=a$ is a self-factor, which Lemma \ref{lem:no-self-factor} forbids in a simple siumatgwoon. The demand belongs on the emergence gap, where the head has already been removed: for $b\in\mathrm{Em}(a)$, produce a factorisation $b=a*c$. The theorem below does more than repair single gaps. It removes every gap, at the price of coherence and of a supply of fresh glyphs.
+
+\begin{theorem}[Reducibility]\label{thm:reducible}
+Every finite simple siumatgwoon $S$ has a finite simple extension $T$ such that every product of $S$ remains a product of $T$, constitution between glyphs of $S$ is unchanged, and in $T$ constitution coincides with factorhood. In particular $\mathrm{Em}_{T}(x)=\emptyset$ for every $x\in T$.
+\end{theorem}
+\begin{proof}
+For each covering pair $a\lessdot b$ that is not already factorhood, build a fresh binary tree $t_{ab}$ on fresh atomics, and add the product $a*t_{ab}=b$. The number of leaves of $t_{ab}$ may be chosen freely, so the length of the decomposition of $b$ obtained by placing a longest decomposition of $a$ beside $t_{ab}$ may be chosen freely. Choose these lengths so that, for each old glyph $b$, the new decompositions of $b$ are strictly longer than every decomposition $b$ had in $S$, and exactly one of them is strictly the longest. Glyphs that receive no new product keep the unique longest decomposition they had. Each fresh tree has only the products along its branches, so its longest decomposition is the tree itself. The extension is finite.
+
+Among old glyphs, the new factor relations are the covering steps just added, together with everything the old factor order and grafting produce. A factor path between old glyphs is a chain of old constitutions, so it does not relate a pair that $|$ left unrelated. Every old covering that was emergent is now a factor step, and Theorem \ref{thm:emergence-basis} says that the old constitution is exactly the reflexive-transitive closure of the old factor order and those coverings. So on the old glyphs, the new factorhood reproduces $|$.
+
+Declare the constitution of the whole extension to be its factorhood. The result is a partial order, it contains every factor relation, and the two relations coincide, so every emergence gap is empty. Lengths were chosen so that each glyph has a unique longest decomposition.
+\end{proof}
+
+In a finite simple siumatgwoon, no emergence is irreducible if fresh constituents may be manufactured and coherence may be dropped. Every hidden constitution receives a factorisation. The factorisation is not the original decomposition, and for a compound it need not respect the original root. The next two theorems record what remains impossible when the original products, and coherence, are kept.
+
+\subsection{What coherence will not explain}
+
+Let $c=a*b$, and let $z\in N(a,b)$, so that $z$ constitutes $c$, constitutes neither operand, and is not $c$ itself.
+
+\begin{theorem}[Novelty is coherent-irreducible]\label{thm:novelty-irreducible}
+There is no coherent extension in which the products of $S$ remain, constitution between glyphs of $S$ is unchanged, and $z\mathrel{|_0}c$.
+\end{theorem}
+\begin{proof}
+Coherence gives $\Delta(c)=\Delta(a)*\Delta(b)$. By Theorem \ref{thm:delta-embedding} a proper factor of $c$ is a factor of $a$ or a factor of $b$, and therefore constitutes $a$ or constitutes $b$. Reflection of constitution on the old glyphs would put that constitution in $S$, against the definition of novelty.
+\end{proof}
+
+Call an emergence weak when some extension of a stated kind removes it, and strong when every extension of that kind retains it. The kind has to be stated. Theorem \ref{thm:reducible} says that every emergence is weak for extensions that may abandon coherence. Theorem \ref{thm:novelty-irreducible} says that compositional novelty is strong for coherent extensions that preserve products and reflect constitution. There is no absolute residue independent of the constraints.
+
+The boundary can be computed. While $S$ is coherent, each compound has a unique root splitting: if $a*b$ and $a'*b'$ both equal $x$, coherence forces $\Delta(a)*\Delta(b)=\Delta(a')*\Delta(b')$, and the two subtrees determine $a$, $b$, $a'$, and $b'$.
+
+\begin{definition}[Reducible constituents]\label{def:reducible}
+Define $R(x)\subseteq S$ by recursion along original decompositions. If $x$ is elemental, $R(x)=\mathrm{Down}(x)$. If $x$ is compound, with coherent root splitting $x=a*b$,
+\[
+R(x)=\{x\}\cup R(a)\cup R(b).
+\]
+The irreducible residue is $I(x)=\mathrm{Down}(x)\setminus R(x)$.
+\end{definition}
+
+\begin{theorem}[Maximal coherent reduction]\label{thm:maximal-reduction}
+Let $S$ be a finite coherent simple siumatgwoon. There is a finite coherent simple extension $T$, preserving the products of $S$ and reflecting constitution between glyphs of $S$, such that
+\[
+\mathrm{Down}_0^{T}(x)\cap S=R(x)
+\]
+for every $x\in S$. No coherent extension of this kind makes any further old constituent of $x$ a factor of $x$.
+\end{theorem}
+\begin{proof}
+The bound holds in every such extension. An old factor of an old glyph is an old constituent, by reflection. If $x$ is elemental, that is the whole bound. If $x=a*b$ is the coherent root splitting, coherence in the extension still reads $\Delta(x)=\Delta(a)*\Delta(b)$, so every proper old factor of $x$ is an old factor of $a$ or of $b$. Induction gives the inclusion in $R(x)$.
+
+For existence, proceed up the old constitution order, and elaborate only elementals. Let $x$ be elemental, and let $m_{1},\ldots,m_{r}$ be the maximal proper constituents of $x$. If $r=0$, then $x$ is atomic. If $r=1$, adjoin a fresh atomic $t$ and the product $m_{1}*t=x$. If $r\ge 2$, combine $m_{1},\ldots,m_{r}$ by a binary tree of fresh compounds, each with only that one product, and let the root of the tree be $x$. The new tree is strictly longer than the one-leaf decomposition, and it is the unique decomposition of its length. Every maximal proper constituent now factors $x$. Every other proper constituent $z$ satisfies $z|m$ for some maximal $m$, and the construction has already run at $m$, so $z$ factors $m$ and therefore factors $x$ by grafting.
+
+Leave the root splitting of each original compound as it is. Coherence replaces the interior by grafting the new decompositions of the operands. A decomposition that was shorter remains available, still carrying unexpanded leaves where it did, and remains shorter. Each fresh compound is the root of a single tree, so the extension is coherent, and the new factor relations among old glyphs are old constitutions.
+
+By induction along the original decomposition, the old factors of an old glyph are exactly $R(x)$: the full down-set when the glyph is elemental, and $\{x\}\cup R(a)\cup R(b)$ when the glyph is a compound.
+\end{proof}
+
+The residue $I(x)$ is the set of old constituents of $x$ that remain emergent in every coherent extension of this kind. It is computed from the products and the down-sets, with no further search through extensions.
+
+\begin{theorem}[Coherent completion]\label{thm:coherent-completion}
+A finite coherent simple siumatgwoon has a coherent simple extension, preserving its products and reflecting constitution on its glyphs, in which every emergence gap is empty, if and only if $N(a,b)=\emptyset$ for every product $a*b$ defined in it.
+\end{theorem}
+\begin{proof}
+If some novelty set contains a glyph $z$, Theorem \ref{thm:novelty-irreducible} says that $z$ does not factor the compound in any such extension, so the compound remains in the emergence gap of $z$.
+
+Conversely, suppose every novelty set is empty. For an elemental, $R(x)=\mathrm{Down}(x)$. For a compound $c=a*b$, emptiness of novelty gives $\mathrm{Down}(c)=\{c\}\cup\mathrm{Down}(a)\cup\mathrm{Down}(b)$, and the inductive hypothesis $R(a)=\mathrm{Down}(a)$, $R(b)=\mathrm{Down}(b)$ gives $R(c)=\mathrm{Down}(c)$. Theorem \ref{thm:maximal-reduction} therefore makes every old constituent a factor. The fresh glyphs were introduced as trees of factors. Declaring constitution to be factorhood leaves the old constitutions in place and empties every gap.
+\end{proof}
+
+The obstruction to a coherent, emergence-free extension is novelty in a product. An elemental with hidden constituents can be given a decomposition. A compound whose decomposition is already fixed can refuse a constituent that belongs to neither operand.
+
+\subsection{Metaphysics compatible with a composition}
+
+Fix a finite set $S$ and a partial operation $*$, and suppose at least one relation $R$ makes $(S,*,R)$ a simple siumatgwoon. The decompositions, their lengths, and the factor order are properties of $*$. Write $\mathfrak{M}(S,*)$ for the set of all such relations $R$, and order it by inclusion.
+
+\begin{theorem}[The lattice of metaphysics]\label{thm:metaphysics}
+The factor order is the least member of $\mathfrak{M}(S,*)$. Every nonempty subcollection has a meet, namely its intersection. A subcollection has an upper bound if and only if the reflexive-transitive closure of its union is antisymmetric, and in that case the closure is the least upper bound.
+\end{theorem}
+\begin{proof}
+Any admissible constitution contains every factor relation, because a product constitutes its operands and $|$ is transitive. The factor order is itself a partial order: a cycle would be a cycle of the constitution that was assumed to exist. On a finite set, once $*$ has unique longest decompositions and bounded lengths, the factor order satisfies the remaining simple axioms. It is the least admissible constitution.
+
+The intersection of partial orders containing the factor order is a partial order containing the factor order. An upper bound of a family must contain each member, and must contain the reflexive-transitive closure of the union. If that closure identifies two distinct glyphs in both directions, no partial order contains it. If it does not, the closure is admissible and is the least upper bound.
+\end{proof}
+
+Two simple siumatgwoons may have the same glyphs and the same products, and no constitution that extends both. Let $S=\{a,b\}$ with no products. The factor order is equality. Exactly three partial orders contain it: equality, the pair $a|b$, and the pair $b|a$. The two nontrivial ones have no common upper bound. Their union says that $a$ and $b$ constitute each other, and antisymmetry then forces $a=b$.
+
+With no products at all, $\mathfrak{M}(S,*)$ is the set of all partial orders on the labelled set $S$. The counts are the usual ones.
+
+\begin{center}
+\begin{tabular}{cc}
+Glyphs & Metaphysics \\
+\hline
+$1$ & $1$ \\
+$2$ & $3$ \\
+$3$ & $19$ \\
+$4$ & $219$ \\
+$5$ & $4231$ \\
+\end{tabular}
+\end{center}
+
+A product cuts this collection down to the partial orders that extend its factor order. The number $M(S,*)=|\mathfrak{M}(S,*)|$ is the amount of constitutional freedom left once composition has been fixed.
+
+\subsection{Three states in a predicate}
+
+The predicates of the previous section assign to a string $w$ a constitutional content $C(w)$ and a factorial content $F(w)$, with $F(w)\subseteq C(w)$, and with $C(w)$ the down-closure of $F(w)$. Each glyph therefore stands in one of three relations to $w$, and the three are nested rather than side by side.
+
+\begin{definition}[State of presence]\label{def:presence}
+\[
+\sigma_{w}(x)=
+\begin{cases}
+0 & \text{if }x\notin C(w),\\
+1 & \text{if }x\in C(w)\setminus F(w),\\
+2 & \text{if }x\in F(w).
+\end{cases}
+\]
+\end{definition}
+
+The value $0$ means that $x$ is outside the content of the string. The value $1$ means that $x$ is present and not accounted for by a factor. The value $2$ means that some written glyph has $x$ as a factor. These are degrees of presence in a predicate. They are not truth values. Under the entailment reading, the truth condition of $w$ sees only whether the value is zero or positive, which is membership in $C(w)$.
+
+\begin{theorem}[Concatenation of states]\label{thm:states}
+For any strings $u$ and $v$, and any glyph $x$,
+\[
+\sigma_{uv}(x)=\max\bigl\{\sigma_{u}(x),\sigma_{v}(x)\bigr\}.
+\]
+\end{theorem}
+\begin{proof}
+Concatenation takes the union of the constitutional contents and the union of the factorial contents. If either value is $2$, then $x$ lies in one factorial content, hence in $F(uv)$, and the maximum is $2$. If the maximum is $1$, then $x$ lies in one constitutional content and in neither factorial content, so $x\in C(uv)\setminus F(uv)$. If both values are $0$, then $x$ lies in neither content.
+\end{proof}
+
+Lemma \ref{lem:emergence-arithmetic} is the same statement read on the middle value alone: the emergent content of a concatenation is what was emergent on one side and not factorial on the other, and it introduces no glyph that neither side contained. Theorem \ref{thm:coherent-equation} is the corresponding identity for a product, with the novelty set as an extra term. The two formulas now sit side by side.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
+Operation & What it adds \\
+\hline
+Concatenation of strings & The pointwise maximum of the two states. No new glyph enters the content. \\
+Composition $a*b$ & The emergence equation. The novelty set may contribute constituents of the compound that constitute neither operand. \\
+Emergent extension $S[X]$ & A new elemental, above the down-closure of $X$, with only the trivial decomposition. \\
+The extension of Theorem \ref{thm:reducible} & A fresh factorisation for every emergent covering, after which constitution and factorhood coincide. \\
+\end{tabularx}
+\end{center}
+
+A string may be constitutionally equivalent to another string and still differ in the distribution of the values $1$ and $2$. That is the difference, already computed for $\text{雲}$ and $\text{水雲}$, between a truth condition and a representation. The three-state arithmetic is the concatenation rule of the representations. Developing the logic of these representations, as opposed to the logic of the truth conditions, is a separate calculus. It begins from $\sigma$, from the maximum rule, and from the closure $C(w)=\kappa(F(w))$ of Lemma \ref{lem:kappa}.
+
+\subsection{The shape of the subject}
+
+The results above divide into five branches, and the branches share the two orders.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+Branch & Object & Result \\
+\hline
+系 & Families and signatures & The lattice of the 系 is the up-set lattice of $\preceq_{\Sigma}$. \\
+Emergence & The difference of $|$ and $\mathrel{|_0}$ & Constitution is the closure of factorhood and the covering steps in $B_{S}$. \\
+Composition & Hidden constituents and novelty & The emergence equation, and its coherent form. \\
+Creation & Extensions & Reification says which sets can be the down-set of a new glyph. Coherent reduction stops at the residue $I(x)$. \\
+Predicates & Strings and the state $\sigma_{w}$ & Concatenation acts by the pointwise maximum. \\
+\end{tabularx}
+\end{center}
+
+The same division is how the subject sits. One part is the constitution of objects: the axioms, decompositions, atomics and elementals, factorhood, coherence, and the free siumatgwoon. A second part is the creation of a metaphysics: the 系 and their lattice, primitive emergence, the emergence equation, reification, and completion. A third is the logic of the expressions: strings, normal forms, the two contents, names, and entailment. The first part builds the objects. The second varies the universes they inhabit. The third writes with them.
+
+Several questions are left open by the theorems, and they are independent enough to be asked one at a time.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
+Question & Formulation \\
+\hline
+Realisation & Which distributive lattices arise as $\mathcal{L}_{H}(S)$ for a finite simple $S$? \\
+Small alphabets & Given a lattice of families, what is the smallest $S$ whose 系 generate it? \\
+Rank & For a prescribed constitution extending a prescribed factor order, what is the least possible $|B_{S}|$? \\
+Homomorphisms & Which homomorphisms preserve $\mathrm{Em}$, or reflect it, beyond preserving $|$? \\
+Economy & What is the smallest extension, by number of fresh glyphs, that realises Theorem \ref{thm:reducible} or Theorem \ref{thm:maximal-reduction}? \\
+Infinite universes & Which of these theorems survive when finite constitution is dropped? \\
+Compression & For a fixed content, what is the shortest string of a given factorial content? Theorem \ref{thm:normal-form} answers the constitutional case. \\
+Transparency & When does a new glyph, added by $S(a*b)$ or by $S[X]$, make a valid entailment visible as a factor relation? \\
+\end{tabularx}
+\end{center}
+
+The conjunctive reading of a string, and the three states defined from it, are interpretations added in the previous section. They are not axioms of a siumatgwoon. The arguments of this section are ordinary proofs. They are not yet Lean proofs: the development in \texttt{lean/} covers the order, the free embedding, and the small counterexamples, and it does not yet cover extensions, the lattice of the 系, or $\sigma$.
+
+What the two orders give, once their difference is kept, is a single pair of statements. An object may be constituted by more than it factors, and the difference is $\mathrm{Hid}$ on the way down and $\mathrm{Em}$ on the way up. A string may contain more than it displays as factors, and the difference is the middle value of $\sigma$. Emergence is the first difference. The predicate calculus is the second. The emergence equation and the maximum rule say how the two differences behave under the two ways of putting glyphs together.

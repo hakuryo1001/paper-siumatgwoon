@@ -59,9 +59,15 @@
 \newcommand{\jz}[1]{\text{\jcz{#1}}}    % Jyutcitzi
 
 
-% Load ruby package for furigana (Ruby text)
-
+% Load ruby package for furigana (Ruby text).
+% The package default \rubysep is -0.5ex, which pulls the reading
+% down onto the base glyph, and overlap lets a wide gloss cover
+% the following character. Lift the reading and give it its own width.
 \usepackage{ruby}
+\rubynooverlap
+\rubylatin
+\renewcommand{\rubysep}{0.4ex}
+\renewcommand{\rubysize}{0.45}
 
 
 

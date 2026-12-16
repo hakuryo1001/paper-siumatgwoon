@@ -1,0 +1,402 @@
+\section{Predicates}
+
+The notes on logic proposed that the strings composed of siumatgwoon symbols be the atomic propositions of propositional logic, and the predicates and names of predicate logic. What follows takes that proposal literally, and stops there. There is no modality, no tense, and no grammar. The characters below are an artificial universe: the constitutions are stipulated for the example, and are not claims about etymology.
+
+Throughout, $S$ is a finite simple siumatgwoon. Then $|$ is a partial order, $\mathrm{Down}(x)$ is finite, and $\mathrel{|_0}$ is contained in $|$. Write
+\[
+\mathrm{Down}_0(x)=\{y\in S:y\mathrel{|_0}x\}
+\]
+for the set of factors of $x$, including $x$ itself. An \emph{admissible set} is a down-set of $(S,|)$. A glyph $a$ \emph{holds} in an admissible set $I$ when $\mathrm{Down}(a)\subseteq I$.
+
+\subsection{A universe of predicates}
+
+Let $S=\{\text{物},\text{獸},\text{犬},\text{馬},\text{貓},\text{白},\text{黑}\}$, with $|$ the smallest partial order in which $\text{物}|\text{獸}$ and $\text{獸}$ constitutes $\text{犬}$, $\text{馬}$, and $\text{貓}$, and with no products. Drawn with constituents below the things they constitute, $\text{物}$ sits under $\text{獸}$, and $\text{獸}$ sits under three incomparable glyphs. $\text{白}$ and $\text{黑}$ sit apart from that chain and from each other.
+
+Give each glyph $a$ a predicate $P_a$, subject to one semantic rule.
+
+\begin{axiom}[Constitutional entailment]\label{ax:entail}
+If $a|b$, then $P_b(x)$ implies $P_a(x)$.
+\end{axiom}
+
+A string $w=a_1a_2\cdots a_n$ is read as the conjunction of its glyphs. The empty string is the constantly true predicate. Write $P_w$ for the predicate so obtained.
+
+The rule and the conjunction immediately give
+\begin{align*}
+P_{\text{白馬}}&\iff P_{\text{馬白}},\\
+P_{\text{馬馬}}&\iff P_{\text{馬}},\\
+P_{\text{獸馬}}&\iff P_{\text{馬}},\\
+P_{\text{物獸犬}}&\iff P_{\text{犬}},\\
+P_{\text{白馬獸物}}&\iff P_{\text{白馬}}.
+\end{align*}
+The first two are commutativity and idempotence of conjunction. The others use the order. Since $\text{獸}|\text{馬}$, anything that satisfies $P_{\text{馬}}$ already satisfies $P_{\text{獸}}$, and writing $\text{獸}$ beside $\text{馬}$ adds nothing. An entire word can evaporate into a single character. Some glyphs contribute information. Others contribute nothing, because their meanings are already contained elsewhere.
+
+\subsection{Redundancy}
+
+\begin{definition}[Constitutional content]\label{def:constitutional-content}
+The constitutional content of a string $w=a_1\cdots a_n$ is
+\[
+C(w)=\bigcup_{i=1}^{n}\mathrm{Down}(a_i).
+\]
+The empty string has empty content. Write $u\sim_C v$ when $C(u)=C(v)$. This is an equivalence of strings. It is not the synonym relation of the earlier section.
+\end{definition}
+
+$C(w)$ is the set of all concepts contained in the predicate, including those not written. In the universe above,
+\[
+C(\text{白馬})=\{\text{白},\text{馬},\text{獸},\text{物}\}=C(\text{白馬獸物}).
+\]
+So $\text{白馬}\sim_C\text{白馬獸物}$, which is the last equation of the previous subsection read at the level of content.
+
+\begin{lemma}[Content is logical equivalence]\label{lem:content-equivalence}
+$u\sim_C v$ if and only if $u$ and $v$ hold in exactly the same admissible sets.
+\end{lemma}
+\begin{proof}
+A string $w$ holds in an admissible set $I$ precisely when $C(w)\subseteq I$, since $C(w)$ is the union of the down-sets of its glyphs and a down-set contains a union exactly when it contains each piece. Equal contents therefore hold in the same admissible sets.
+
+Conversely, suppose $C(u)\neq C(v)$, and say some glyph lies in $C(u)$ and not in $C(v)$. The set $C(v)$ is itself a down-set. It contains $C(v)$, so $v$ holds in it, and it does not contain $C(u)$, so $u$ does not.
+\end{proof}
+
+Under conjunctive semantics, $\sim_C$ is logical equivalence over the interpretations that obey constitutional entailment. An admissible set is exactly such an interpretation: the set of glyphs declared true of one individual, closed under the rule.
+
+\begin{theorem}[Normal form]\label{thm:normal-form}
+Let $\max C(w)$ be the set of maximal elements of $C(w)$ under $|$. Every string is $\sim_C$-equivalent to the conjunction of $\max C(w)$, and that set is the unique irredundant set of glyphs with the same content. Equivalently, the irredundant predicates are the antichains of $(S,|)$.
+\end{theorem}
+\begin{proof}
+If $a|b$ and $a\neq b$ and both glyphs occur in a conjunctive predicate, then $P_a\land P_b$ is equivalent to $P_b$, so $a$ may be deleted. Each deletion preserves $C$, because $\mathrm{Down}(a)\subseteq\mathrm{Down}(b)$. The process stops at an antichain $A$ of written glyphs with $C=\bigcup_{a\in A}\mathrm{Down}(a)$.
+
+Every element of $A$ is maximal in $C$. If $a\in A$ and $a|c$ for some $c\in C$, then $c|b$ for some $b\in A$, so $a|b$. The set $A$ is an antichain, so $a=b$, and then $a|c|a$ gives $a=c$ by antisymmetry. Conversely, every maximal element of $C$ lies in $A$: a maximal $m$ satisfies $m|a$ for some $a\in A$, and $a\in C$, so maximality forces $m=a$. Thus $A=\max C(w)$.
+
+A finite down-set is the down-closure of its maximal elements, and those maximal elements form an antichain. Distinct antichains have distinct down-closures. So each $\sim_C$-class has exactly one irredundant representative, and the irredundant predicates are exactly the antichains.
+\end{proof}
+
+Deleting, from $\text{物獸犬馬貓白黑}$, every glyph strictly constituted by another glyph in the string leaves $\text{犬馬貓白黑}$. The same deletion takes $\text{白馬獸物}$ to $\text{白馬}$. The content of $\text{白馬}$ still contains four glyphs, $\text{白}$, $\text{馬}$, $\text{獸}$, and $\text{物}$, and the normal form keeps two of them.
+
+\subsection{How many conjunctive predicates}
+
+The normal form answers a counting question. Given a universe of $n$ glyphs, how many genuinely different conjunctive predicates can be written?
+
+The answer is the number of antichains of $(S,|)$, including the empty antichain. By the theorem, that is also the number of down-sets. It is $2^n$ only when no two glyphs are comparable.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{Xc}
+Constitution of $n$ glyphs & Distinct predicates \\
+\hline
+All glyphs incomparable & $2^n$ \\
+All glyphs in a single chain & $n+1$ \\
+A least glyph, with $n-1$ incomparable glyphs above it & $2^{n-1}+1$ \\
+An arbitrary finite partial order & the number of down-sets \\
+\end{tabularx}
+\end{center}
+
+The empty predicate is included, and it denotes truth. In the third row, a down-set is either empty or contains the least glyph together with an arbitrary subset of the $n-1$ glyphs above it.
+
+In this universe there are seven glyphs, so $2^7=128$ subsets. The down-sets are fewer. On $\{\text{物},\text{獸},\text{犬},\text{馬},\text{貓}\}$ a down-set is empty, or $\{\text{物}\}$, or $\{\text{物},\text{獸}\}$ together with any subset of $\{\text{犬},\text{馬},\text{貓}\}$: ten possibilities. $\text{白}$ and $\text{黑}$ may each be added freely, which multiplies by four. There are $40$ distinct conjunctive predicates.
+
+The constitution order is what decides the expressive capacity of the language. Two alphabets of the same size can have very different numbers of logically distinct words.
+
+\subsection{Composition is not conjunction}
+
+String concatenation was read as conjunction. Glyphic composition is a different operation. The join example has $\text{杏}=\text{木}*\text{口}$ and $\text{呆}=\text{口}*\text{木}$, and neither constitutes the other. Reading $*$ as conjunction would give
+\[
+P_{\text{杏}}\iff P_{\text{木}}\land P_{\text{口}}\iff P_{\text{呆}},
+\]
+and the two glyphs would be logically identical. The same reading collapses repetition. If $\text{林}=\text{木}*\text{木}$, then
+\[
+P_{\text{林}}\iff P_{\text{木}}\land P_{\text{木}}\iff P_{\text{木}}.
+\]
+
+\begin{theorem}[Products are not Boolean meets]\label{thm:no-boolean}
+Let $f$ send the elements of a siumatgwoon to the elements of a Boolean algebra, and suppose $f(a*b)=f(a)\land f(b)$ whenever $a*b$ exists. If $a*a$ exists and $a*a\neq a$, then $f$ is not injective. If $a*b$ and $b*a$ both exist and are distinct, then again $f$ is not injective.
+\end{theorem}
+\begin{proof}
+Meets are idempotent and commutative, so $f(a*a)=f(a)\land f(a)=f(a)$, and $f(a*b)=f(a)\land f(b)=f(b*a)$.
+\end{proof}
+
+Composition cannot be conjunction in every case if distinct glyphs are to remain distinct after the interpretation. Concatenation can still be conjunction. The string $\text{木木}$ is a conjunction, so $P_{\text{木木}}\iff P_{\text{木}}$. The glyph $\text{林}$ is a product. The next theorem says that the product is free to be a new predicate.
+
+\begin{theorem}[A product is stronger than the conjunction of its factors]\label{thm:product-stronger}
+Suppose $c=a*b$ exists. Constitutional entailment gives $P_c(x)\Rightarrow P_a(x)\land P_b(x)$. The converse does not follow. There is an admissible set in which $a$ and $b$ hold and $c$ does not.
+\end{theorem}
+\begin{proof}
+Axiom \ref{ax:comp-const} gives $a|c$ and $b|c$, so $\mathrm{Down}(a)\cup\mathrm{Down}(b)\subseteq\mathrm{Down}(c)$, and entailment supplies the implication.
+
+For the converse, take the admissible set $I=\mathrm{Down}(a)\cup\mathrm{Down}(b)$. Then $\mathrm{Down}(a)\subseteq I$ and $\mathrm{Down}(b)\subseteq I$, so $a$ and $b$ hold in $I$. It remains to keep $c$ out of $I$. If $c|a$, then $a|c$ and $c|a$, so antisymmetry gives $c=a$, contradicting Lemma \ref{lem:no-self-factor}. The same holds with $b$ in place of $a$. So $c\notin I$. Since $c\in\mathrm{Down}(c)$, the glyph $c$ does not hold in $I$.
+\end{proof}
+
+The admissible set in the proof satisfies both factor predicates and fails the product. The compound brings in a predicate that the simultaneous presence of its factors does not guarantee. That is compositional novelty, read as a failure of logical equivalence.
+
+\subsection{Two contents}
+
+The conjunctive calculus so far uses $|$ and forgets $\mathrel{|_0}$. Restore it.
+
+\begin{definition}[Factorial content and emergent content]\label{def:factorial-content}
+For a string $w=a_1\cdots a_n$,
+\begin{align*}
+F(w)&=\bigcup_i\mathrm{Down}_0(a_i),\\
+E(w)&=C(w)\setminus F(w).
+\end{align*}
+$F(w)$ is the factorial content of $w$, and $E(w)$ is its emergent content. The empty string has both empty. Since $\mathrel{|_0}$ is contained in $|$, one has $F(w)\subseteq C(w)$.
+\end{definition}
+
+$E(w)$ collects the concepts present in the predicate that no written factor accounts for. It is a set of glyphs attached to a string. It is not the emergence gap $\mathrm{Em}(x)$, which is a set of objects attached to one glyph.
+
+Return to $\text{雲}=\text{雨}*\text{云}$ with an extra constitution $\text{水}|\text{雲}$, in which $\text{水}$ is not a factor, and with no further constitutions. Then $\mathrm{Down}(\text{雲})=\{\text{雲},\text{雨},\text{云},\text{水}\}$ and $\mathrm{Down}_0(\text{雲})=\{\text{雲},\text{雨},\text{云}\}$, while $\mathrm{Down}(\text{水})=\mathrm{Down}_0(\text{水})=\{\text{水}\}$.
+
+\begin{center}
+\begin{tabular}{lcc}
+& $\text{雲}$ & $\text{水雲}$ \\
+\hline
+$C(w)$ & $\text{雲}$、$\text{雨}$、$\text{云}$、$\text{水}$ & $\text{雲}$、$\text{雨}$、$\text{云}$、$\text{水}$ \\
+$F(w)$ & $\text{雲}$、$\text{雨}$、$\text{云}$ & $\text{雲}$、$\text{雨}$、$\text{云}$、$\text{水}$ \\
+$E(w)$ & $\text{水}$ & $\emptyset$ \\
+\end{tabular}
+\end{center}
+
+The two strings have the same constitutional content. In $\text{雲}$, the glyph $\text{水}$ is emergent. In $\text{水雲}$ it is written, hence factorial. Under pure constitutional equivalence the added $\text{水}$ was redundant. With factorial content recorded, writing it changes the predicate: an implicit constituent has been made explicit.
+
+\begin{definition}[Three equivalences]\label{def:three-equivalences}
+$u\sim_C v$ when $C(u)=C(v)$, as before. Write $u\sim_F v$ when $F(u)=F(v)$, and $u\sim v$ when both hold.
+\end{definition}
+
+Two words can express the same constitutional predicate while differing in how much of that predicate is accounted for by factors. Ordinary predicate logic, which sees only truth conditions, identifies them. The two contents keep them apart.
+
+\subsection{Implicit content under concatenation}
+
+Concatenation acts by unions:
+\[
+C(uv)=C(u)\cup C(v), \qquad F(uv)=F(u)\cup F(v).
+\]
+
+\begin{lemma}[Emergence under concatenation]\label{lem:emergence-arithmetic}
+\[
+E(uv)=\bigl(E(u)\setminus F(v)\bigr)\cup\bigl(E(v)\setminus F(u)\bigr).
+\]
+In particular $E(uv)\subseteq E(u)\cup E(v)$.
+\end{lemma}
+\begin{proof}
+\begin{align*}
+E(uv)
+&= \bigl(C(u)\cup C(v)\bigr)\setminus\bigl(F(u)\cup F(v)\bigr)\\
+&= \bigl(C(u)\setminus(F(u)\cup F(v))\bigr)\cup\bigl(C(v)\setminus(F(u)\cup F(v))\bigr)\\
+&= \bigl((C(u)\setminus F(u))\setminus F(v)\bigr)\cup\bigl((C(v)\setminus F(v))\setminus F(u)\bigr).
+\end{align*}
+The last line is the claim. The inclusion is immediate from it.
+\end{proof}
+
+The hidden content of one predicate can be cancelled by the factorial content of the other. Nothing new appears: concatenation combines and absorbs emergence, and it does not create any.
+
+Here is a second stipulated universe, in which $E(\text{河})=\{\text{水}\}$ and $E(\text{焰})=\{\text{火}\}$, the glyph $\text{水}$ is not a factor of $\text{焰}$, and $\text{火}$ is not a factor of $\text{河}$. Then
+\[
+E(\text{河焰})=\{\text{水},\text{火}\}.
+\]
+Writing the redundant $\text{水}$ in front cancels one of those,
+\[
+E(\text{水河焰})=\{\text{火}\},
+\]
+and writing both cancels the remainder,
+\[
+E(\text{水火河焰})=\emptyset.
+\]
+Throughout, $\text{水}$ is already in $C(\text{河})$ and $\text{火}$ is already in $C(\text{焰})$, so the constitutional content does not change. Only the division between implicit and explicit content changes.
+
+The product $*$ behaves differently. Theorem \ref{thm:product-stronger} produces, from $a$ and $b$, a constituent $c$ that lies in neither $\mathrm{Down}(a)$ nor $\mathrm{Down}(b)$. Concatenation has no such move.
+
+\begin{center}
+\begin{tabular}{lp{0.62\textwidth}}
+Operation & What it can do \\
+\hline
+Concatenation $uv$ & Combine existing contents, and cancel implicit content that the other string already factors. \\
+Composition $a*b$ & Introduce a predicate strictly stronger than the conjunction of the predicates of $a$ and of $b$. \\
+\end{tabular}
+\end{center}
+
+Concatenation is conservative. Composition can be creative.
+
+\subsection{Expressions of one meaning}
+
+Fix a down-set $I$, thought of as a constitutional content that some string expresses. Let $A=\max I$, the constitutional normal form of any such string.
+
+\begin{lemma}[The least factorial content]\label{lem:fmin}
+Every string $w$ with $C(w)=I$ satisfies
+\[
+F_{\min}(I)\subseteq F(w)\subseteq I,
+\]
+where $F_{\min}(I)=\bigcup_{a\in A}\mathrm{Down}_0(a)$. Both bounds are achieved.
+\end{lemma}
+\begin{proof}
+$F(w)\subseteq C(w)=I$ because every factor is a constituent.
+
+Each $a\in A$ is written in $w$. Indeed $a\in C(w)$, so $a|a_i$ for some glyph $a_i$ of $w$, and $a_i\in C(w)=I$. Maximality of $a$ in $I$ forces $a=a_i$. Therefore $\mathrm{Down}_0(a)\subseteq F(w)$ for every $a\in A$.
+
+The lower bound is achieved by writing the glyphs of $A$ and nothing else: Theorem \ref{thm:normal-form} gives content $I$, and the factorial content is exactly $F_{\min}(I)$. The upper bound is achieved by writing every glyph of $I$. Each glyph factors itself, so the factorial content is all of $I$, and the content is $I$ because $I$ is already a down-set.
+\end{proof}
+
+Between the two bounds there is a range of expressions with the same constitutional content and different factorial contents.
+
+\begin{theorem}[Representation count]\label{thm:representation-count}
+Let $I$ be a finite down-set, and let $Q=I\setminus F_{\min}(I)$, ordered by $\mathrel{|_0}$. The distinct values of $F(w)$ among strings with $C(w)=I$ are in bijection with the down-sets of $Q$.
+\end{theorem}
+\begin{proof}
+$F_{\min}(I)$ is a down-set under $\mathrel{|_0}$, being a union of principal ones. Any factorial content of a string is a down-set under $\mathrel{|_0}$. By the previous lemma, the possible values of $F(w)$ are among the factor-down-sets $J$ with $F_{\min}(I)\subseteq J\subseteq I$.
+
+Each such $J$ occurs. Let $B$ be the set of maximal elements of $J$ under $\mathrel{|_0}$, and let $w$ be any string that writes each element of $B$ once. Then $F(w)=J$, because $J$ is the factor-down-closure of $B$. Also $A\subseteq F_{\min}(I)\subseteq J$, and each element of $A$ is maximal in $I$ under $|$, hence maximal in $J$ under $\mathrel{|_0}$, since a strict factor would be a strict constituent. So $A\subseteq B$, the string writes every element of $A$, and $C(w)=I$.
+
+It remains to match these sets $J$ with the down-sets of $Q$. Nothing in $Q$ is a factor of anything in $F_{\min}(I)$: a factor of an element of $F_{\min}(I)$ would already lie in $F_{\min}(I)$. Therefore $D\subseteq Q$ is a down-set of $Q$ if and only if $F_{\min}(I)\cup D$ is a factor-down-set between $F_{\min}(I)$ and $I$. Sending $D$ to $F_{\min}(I)\cup D$ is the bijection.
+\end{proof}
+
+Suppose a glyph $\xi$ is elemental, and $a$, $b$, $c$ are three atomic glyphs, each constituting $\xi$, none of them a factor of $\xi$, and with no further constitutions. Then $I=\mathrm{Down}(\xi)=\{\xi,a,b,c\}$, the normal form is $\{\xi\}$, and $F_{\min}(I)=\{\xi\}$. The remainder $Q=\{a,b,c\}$ is an antichain under factorhood, so it has $2^3=8$ down-sets. The eight strings
+\[
+\xi,\quad a\xi,\quad b\xi,\quad c\xi,\quad ab\xi,\quad ac\xi,\quad bc\xi,\quad abc\xi
+\]
+all have constitutional content $I$, and all eight factorial contents are distinct. If instead $a$, $b$, $c$ form a chain under factorhood, $Q$ has four down-sets, and only four of those factorial contents survive.
+
+For $n$ hidden constituents forming an antichain under factorhood, one constitutional meaning has $2^n$ distinct factorial contents. These are systematically related ways of exposing or concealing structure that the truth condition does not see.
+
+\subsection{One content determines the other}
+
+Define, for an arbitrary set $X$ of glyphs,
+\[
+\kappa(X)=\{a:\text{there is }b\in X\text{ with }a|b\}=\bigcup_{b\in X}\mathrm{Down}(b).
+\]
+This is the down-closure of $X$ under constitution.
+
+\begin{lemma}[Factorial content determines constitutional content]\label{lem:kappa}
+For every string $w$, $C(w)=\kappa\bigl(F(w)\bigr)$. The operator $\kappa$ is a closure operator, and it preserves unions:
+\begin{align*}
+X&\subseteq\kappa(X),\\
+X\subseteq Y&\implies\kappa(X)\subseteq\kappa(Y),\\
+\kappa(\kappa(X))&=\kappa(X),\\
+\kappa(X\cup Y)&=\kappa(X)\cup\kappa(Y).
+\end{align*}
+It need not preserve intersections.
+\end{lemma}
+\begin{proof}
+Every written glyph factors itself, so the glyphs of $w$ lie in $F(w)$, and $C(w)=\kappa$ of the set of written glyphs is contained in $\kappa(F(w))$. In the other direction $F(w)\subseteq C(w)$ and $C(w)$ is already a down-set, so $\kappa(F(w))\subseteq C(w)$.
+
+The four identities are the corresponding facts about down-closure in a preorder. Extensivity is reflexivity of $|$. Monotonicity and the union identity are immediate from the definition. Idempotence is transitivity.
+
+For the intersection, let $a$ constitute two distinct elementals $b$ and $c$, factor neither, and suppose $\mathrm{Down}(b)=\{a,b\}$ and $\mathrm{Down}(c)=\{a,c\}$. Then
+\[
+\kappa(\{b\})\cap\kappa(\{c\})=\{a\}, \qquad \kappa(\{b\}\cap\{c\})=\kappa(\emptyset)=\emptyset.
+\]
+\end{proof}
+
+The converse of $C=\kappa(F)$ is false: $\text{雲}$ and $\text{水雲}$ have the same constitutional content and different factorial contents. What the lemma says is that once the factorial content is known, the constitutional content is known. Knowing the constitutional content leaves the factorial content free inside the range of Theorem \ref{thm:representation-count}.
+
+Let $\mathcal{D}_F$ be the set of down-sets of $(S,\mathrel{|_0})$, and $\mathcal{D}_C$ the set of down-sets of $(S,|)$. Factorhood is contained in constitution, so every constitutionally closed set is factorially closed: $\mathcal{D}_C\subseteq\mathcal{D}_F$. The operator $\kappa$ sends $\mathcal{D}_F$ onto $\mathcal{D}_C$, and its fixed points are exactly $\mathcal{D}_C$.
+
+The conjunctive calculus of the first subsections sees $\mathcal{D}_C$. Recording factorial content sees the finer family $\mathcal{D}_F$, and $\kappa$ is the passage from a representation to its truth condition. The passage preserves the unions that concatenation creates. The intersection calculation shows that it does not preserve common content: $b$ and $c$ share the constituent $a$, and they share no factor. Both lie in $\langle a\rangle$. Overlapping 系 are this phenomenon read off the glyphs rather than off the sets.
+
+\subsection{Individuals and names}
+
+An individual, in this interpretation, is not an extra object brought in from outside $S$. It is specified completely by the glyphs that hold of it. If $\text{馬}$ holds, then $\text{獸}$ and $\text{物}$ hold. The set of glyphs true of an individual is admissible. Take the domain to be
+\[
+D=\mathcal{D}_C.
+\]
+Each down-set is a possible positive descriptive type. For a string $w$ and an individual $I$,
+\[
+I\models w \iff C(w)\subseteq I.
+\]
+The possible predicates, up to $\sim_C$, and the possible individuals are then the same family of sets.
+
+\begin{definition}[Canonical inhabitant]\label{def:canonical}
+For a string $w$, let $n_w=C(w)$.
+\end{definition}
+
+\begin{theorem}[The least inhabitant]\label{thm:least-inhabitant}
+$n_w\models w$. If $I\models w$, then $n_w\subseteq I$. Furthermore $n_u=n_v$ if and only if $u\sim_C v$.
+\end{theorem}
+\begin{proof}
+$C(w)\subseteq C(w)$. If $C(w)\subseteq I$, then $n_w\subseteq I$. The last clause is $C(u)=C(v)$.
+\end{proof}
+
+So $n_w$ is the least descriptively committed inhabitant of $w$. Interpreting the name $\text{白馬}$ as $n_{\text{白馬}}$ makes the following analytic:
+\[
+\text{白}(\text{白馬}),\quad \text{馬}(\text{白馬}),\quad \text{獸}(\text{白馬}),\quad \text{物}(\text{白馬}).
+\]
+Nothing further is stipulated about the individual. The name determines its minimal positive nature. By the same theorem the names $\text{白馬}$, $\text{白獸馬}$, and $\text{物白馬}$ designate that same inhabitant.
+
+A second white horse is not a second down-set. Distinguishing $\text{白馬}_1$, $\text{白馬}_2$, and $\text{白馬}_3$ requires an index independent of descriptive content. This is the same device as the phonophore read as an index: $\text{江}$ was treated as $\text{水}_{\text{工}}$ rather than as a product $\text{水}*\text{工}$, precisely so that distinct objects could share their proper constituents. Distinct elementals can emerge from one 系 with the same proper constituents. Distinct individuals can carry one descriptive profile and remain distinct by an index.
+
+\subsection{Counting a population}
+
+The previous construction allows one inhabitant of each descriptive type, the type itself. Relax that. Let $m(I)$ be the number of individuals whose set of true glyphs is exactly the down-set $I$, and let $N(J)$ be the number of individuals satisfying a predicate of constitutional content $J$. An individual satisfying $J$ may have further properties, so
+\[
+N(J)=\sum_{I\supseteq J}m(I),
+\]
+the sum running over down-sets.
+
+\begin{theorem}[Recovery of exact profiles]\label{thm:mobius}
+On the finite poset $(\mathcal{D}_C,\subseteq)$,
+\[
+m(J)=\sum_{I\supseteq J}\mu(J,I)\,N(I),
+\]
+where $\mu$ is the Möbius function of that poset.
+\end{theorem}
+\begin{proof}
+The function $N$ is the zeta transform of $m$ on $(\mathcal{D}_C,\subseteq)$. Möbius inversion on a finite poset recovers $m$.
+\end{proof}
+
+When the only glyphs are the incomparable pair $\text{白}$ and $\text{馬}$, the down-sets are $\emptyset$, $\{\text{白}\}$, $\{\text{馬}\}$, and $\{\text{白},\text{馬}\}$, and the inversion is ordinary inclusion-exclusion:
+\begin{align*}
+m(\{\text{白},\text{馬}\})&=N(\{\text{白},\text{馬}\}),\\
+m(\{\text{白}\})&=N(\{\text{白}\})-N(\{\text{白},\text{馬}\}),\\
+m(\{\text{馬}\})&=N(\{\text{馬}\})-N(\{\text{白},\text{馬}\}),\\
+m(\emptyset)&=N(\emptyset)-N(\{\text{白}\})-N(\{\text{馬}\})+N(\{\text{白},\text{馬}\}).
+\end{align*}
+On a richer constitution order the same inversion runs along the down-sets, and the constitutional dependencies are what the values of $\mu$ record.
+
+\subsection{Relational concatenation}
+
+Conjunction made predicate strings commutative and idempotent. A different reading of concatenation does neither.
+
+Let $\text{父}$ denote a binary relation $R_{\text{父}}$, with $R_{\text{父}}(x,y)$ when $x$ is the father of $y$, and likewise $\text{母}$. Read concatenation as relational composition,
+\[
+R_{ab}(x,z)\iff \exists y\ \bigl(R_a(x,y)\land R_b(y,z)\bigr).
+\]
+Then $R_{\text{父父}}$ is the paternal-grandfather relation, and it is not $R_{\text{父}}$. The two orders differ as well. $R_{\text{父母}}(x,z)$ holds when $x$ is the father of the mother of $z$, and $R_{\text{母父}}(x,z)$ holds when $x$ is the mother of the father of $z$.
+
+Descriptive glyphs fit the same algebra if each is read as a restricted identity, the device used for tests in a Kleene algebra with tests. Set
+\[
+R_{\text{白}}=\{(x,x):P_{\text{白}}(x)\}.
+\]
+Composition with a test restricts a relation. The string $\text{白父}$ relates $x$ to $z$ when $x$ is white and $x$ is the father of $z$. The string $\text{父白}$ relates $x$ to $z$ when $x$ is the father of $z$ and $z$ is white. The position of $\text{白}$ matters. The descriptive test is still idempotent: $R_{\text{白白}}=R_{\text{白}}$.
+
+\begin{center}
+\begin{tabular}{ll}
+Descriptive concatenation & Relational concatenation \\
+\hline
+$\text{白馬}$ & $\text{父父}$ \\
+Conjunction & Composition of relations \\
+Commutative & Not commutative in general \\
+Idempotent & Not idempotent in general \\
+A down-set of glyphs & A relational path \\
+\end{tabular}
+\end{center}
+
+The two readings can live in one algebra of binary relations, with descriptive glyphs as tests and relational glyphs as general relations. Relation algebra, and Kleene algebra with tests, are the existing homes of that mixture. What they do not supply is the pair of orders $|$ and $\mathrel{|_0}$. Those orders are what make constitutional substitution, lexical entailment, and emergent content available inside the same calculus. This section does not build that calculus. The conjunctive theory above is independent of it, and the relational reading is a second interpretation of concatenation rather than a consequence of the first.
+
+\subsection{What the two contents separate}
+
+The entailment rule, the reading of concatenation as conjunction, and the reading of individuals as down-sets are interpretations added on top of a siumatgwoon. They are not consequences of the axioms alone.
+
+Several questions split apart cleanly, and each can be asked of a finite simple siumatgwoon without assembling the others into one system.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+Question & What is being counted or decided \\
+\hline
+Reduction & The shortest string with a given constitutional content. By Theorem \ref{thm:normal-form} its length is the number of maximal elements. \\
+Expansion & The number of factorial contents of one constitutional content. Theorem \ref{thm:representation-count} counts them by the down-sets of the remainder $Q$. \\
+Compression & When a single new glyph $c=a*b$ can stand in for a string. Theorem \ref{thm:product-stronger} says $c$ is strictly stronger than the conjunction of its factors, so the replacement changes the truth condition. \\
+Cancellation & When writing a constitutionally redundant glyph shrinks $E$. Lemma \ref{lem:emergence-arithmetic} gives the exact remainder. \\
+Shared content & When $\kappa(X)\cap\kappa(Y)$ meets neither $X$ nor $Y$. Lemma \ref{lem:kappa} gives the shape: a shared constituent that factors neither side. \\
+Individuation & When $n_u=n_v$ while the individuals are to be distinct. Theorem \ref{thm:least-inhabitant} says this happens exactly for $\sim_C$, and the distinction then requires an index. \\
+Mixed concatenation & How a descriptive test and a relational glyph interact under composition. The strings $\text{白父}$ and $\text{父白}$ are the smallest case. \\
+\end{tabularx}
+\end{center}
+
+The pair to keep in view is
+\[
+\text{雲}\sim_C\text{水雲}, \qquad \text{雲}\not\sim_F\text{水雲}.
+\]
+A redundant assertion contributes nothing to the truth condition. It can still change the internal division of the predicate, by turning an implicit constituent into an explicit one, and by emptying an emergent content without changing which individuals satisfy the string. The conjunctive theory records both facts. One is an equivalence of truth conditions. The other is an equivalence of representations. The siumatgwoon is what makes them come apart.

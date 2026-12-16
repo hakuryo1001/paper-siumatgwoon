@@ -1,3 +1,7 @@
--- This module serves as the root of the `LeanSiumatgwoon` library.
--- Import modules here that should be built as part of the library.
 import LeanSiumatgwoon.Basic
+import LeanSiumatgwoon.Element
+import LeanSiumatgwoon.Hai
+import LeanSiumatgwoon.Order
+import LeanSiumatgwoon.Free
+import LeanSiumatgwoon.Synonym
+import LeanSiumatgwoon.Examples
